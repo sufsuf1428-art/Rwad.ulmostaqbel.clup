@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المشارك | رواد المستقبل</title>
+    <meta name="description" content="صفحة عرض نقاط ومشاركة الطلاب في برنامج رواد المستقبل.">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link class="apple-touch-icon" href="./images/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="css/redesign.css">
+
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(191, 201, 195, 0.25);
+        }
+        body.dark-theme .glass-card {
+            background: rgba(17, 34, 31, 0.85);
+            border-color: rgba(250, 220, 172, 0.08);
+        }
+
+        /* Custom scrollbar for survey modal list */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #003527;
+            border-radius: 999px;
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen font-body-md antialiased overflow-x-hidden">
+
+    <!-- Top mobile Header bar -->
+    <div class="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-outline-variant/30 flex items-center justify-between px-4 z-40">
+        <div class="flex items-center gap-2">
+            <img class="h-9 w-auto bg-white p-1 rounded-lg border border-outline-variant/10" src="images/logo.png" alt="شعار رواد المستقبل">
+            <span class="font-bold text-base text-primary">رواد المستقبل</span>
+        </div>
+        <button id="mobile-sidebar-toggle" class="p-2 text-primary hover:bg-black/5 rounded-xl transition-all">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+
+    <!-- Responsive Sidebar (RTL right side, permanent for desktop) -->
+    <aside id="sidebar-container" class="fixed right-0 top-0 h-screen w-64 bg-surface-container-lowest border-l border-outline-variant flex flex-col p-stack-sm gap-base z-50 transition-transform duration-300 transform translate-x-full lg:translate-x-0 pt-20 lg:pt-8">
+        
+        <!-- Sidebar Header -->
+        <div class="flex justify-between items-center mb-8 px-4">
+            <div class="flex items-center gap-2.5">
+                <img class="h-10 w-auto bg-white p-1 rounded-xl border border-outline-variant/20 shadow-sm" src="images/logo.png" alt="شعار رواد المستقبل">
+                <span class="font-headline-md text-headline-md font-bold text-primary">بوابة المشارك</span>
+            </div>
+            <!-- Close Button for Mobile -->
+            <button id="mobile-sidebar-close" class="lg:hidden p-1 hover:bg-black/5 rounded-lg text-on-surface-variant">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation Links -->
+        <nav class="flex-grow flex flex-col gap-1 px-2">
+            <a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-lg font-bold shadow-sm" href="participant.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                <span class="font-label-md">لوحة التحكم</span>
+            </a>
+            <a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <span class="font-label-md">الرئيسية</span>
+            </a>
+            <a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="leaderboard.html">
+                <span class="material-symbols-outlined">military_tech</span>
+                <span class="font-label-md">لوحة الصدارة</span>
+            </a>
+            <a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="media.html">
+                <span class="material-symbols-outlined">photo_library</span>
+                <span class="font-label-md">معرض الأنشطة</span>
+            </a>
+        </nav>
+
+        <!-- Profile & Action Card at Bottom of Sidebar -->
+        <div class="mt-auto pt-6 border-t border-outline-variant/20 space-y-4 px-2">
+            
+            <!-- Student Mini Info -->
+            <div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-2xl border border-outline-variant/10">
+                <div class="relative flex-shrink-0">
+                    <div id="profile-avatar" class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center text-lg text-primary border border-primary/20 overflow-hidden cursor-pointer" onclick="openProfileModal()" title="تعديل صورتك الشخصية">
+                        <span id="avatar-placeholder" class="material-symbols-outlined align-middle text-primary" style="font-size: 1.4rem;">person</span>
+                        <img id="avatar-img" src="" alt="صورتك" class="hidden w-full h-full object-cover rounded-full">
+                    </div>
+                    <div class="absolute -bottom-1 -left-1 bg-secondary-container text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] border border-white cursor-pointer" onclick="openProfileModal()">
+                        <span class="material-symbols-outlined text-[12px] font-bold">edit</span>
+                    </div>
+                </div>
+                <div class="overflow-hidden text-right">
+                    <p class="font-bold text-xs text-on-surface truncate" id="student-sidebar-name">جاري التحميل...</p>
+                    <p class="text-[10px] text-on-surface-variant/70 mt-0.5" id="student-sidebar-code">تحميل كود الدخول...</p>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="openProfileModal()" class="py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-xs rounded-xl transition-all">
+                    تعديل البيانات
+                </button>
+                <button id="logout-btn" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-[#dc2626] font-bold text-xs rounded-xl transition-all border border-rose-200/40">
+                    تسجيل خروج
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow lg:mr-64 min-h-screen p-margin-mobile md:p-margin-desktop bg-background custom-scrollbar overflow-y-auto pt-24 lg:pt-8 text-right">
+        
+        <!-- Announcements Banner Container -->
+        <div id="participant-announcements-container" class="hidden mb-6"></div>
+
+        <!-- Welcome Banner -->
+        <header class="relative overflow-hidden bg-deep-forest rounded-2xl p-stack-lg mb-gutter flex flex-col md:flex-row md:items-center justify-between text-white shadow-xl">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <!-- Abstract Design SVG -->
+            </div>
+            <div class="relative z-10 space-y-2">
+                <div class="flex items-center gap-4 flex-wrap mb-2">
+                    <h1 class="font-headline-lg text-headline-lg" id="welcome-message">أهلاً بك يا بطل!</h1>
+                    <span id="division-badge" class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">مسار هامات</span>
+                </div>
+                <p class="font-body-md text-body-md opacity-90 leading-relaxed max-w-xl">سعداء بمشاركتك وتفاعلك المميز في برنامج رواد المستقبل. استمر في التألق!</p>
+            </div>
+            <div class="relative z-10 mt-6 md:mt-0 flex gap-gutter">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 text-center min-w-[120px]">
+                    <p class="text-xs opacity-70 mb-1">البرنامج الصيفي</p>
+                    <p class="text-lg font-bold text-warning-gold">رواد المستقبل</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bento Stats Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+            
+            <!-- Star Balance Card -->
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-primary shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-primary-container/10 rounded-xl text-primary">
+                        <span class="material-symbols-outlined text-2xl font-bold" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    </div>
+                    <button id="toggle-stars-visibility" class="text-on-surface-variant hover:text-primary p-1.5 hover:bg-black/5 rounded-xl transition-all" onclick="toggleStarsVisibility()" title="إظهار / إخفاء عدد النجوم">
+                        <span class="material-symbols-outlined text-xl" id="stars-eye-icon">visibility</span>
+                    </button>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface-variant mb-1">رصيد النجوم الإجمالي</h3>
+                    <p class="font-display-lg text-display-lg text-primary font-black" id="stars-count">0</p>
+                </div>
+                <div class="mt-4 flex items-center gap-2 text-success-green">
+                    <span class="material-symbols-outlined text-sm font-bold">verified</span>
+                    <span class="text-xs font-bold">النجوم المكتسبة خلال الفترة الحالية</span>
+                </div>
+            </div>
+
+            <!-- Lucky Wheel Spins -->
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-secondary-container shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-secondary-container/10 rounded-xl text-secondary">
+                        <span class="material-symbols-outlined text-2xl">casino</span>
+                    </div>
+                    <span class="bg-success-green/10 text-success-green text-[10px] px-2.5 py-1 rounded-full font-bold">نشط</span>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface-variant mb-1">لفات عجلة الحظ المتاحة</h3>
+                    <p class="font-display-lg text-display-lg text-secondary font-black" id="spins-count">0</p>
+                </div>
+                <div class="mt-4 text-xs text-on-surface-variant/60 font-semibold leading-relaxed">
+                    تمنح لفات عجلة الحظ بواسطة منظمي البرنامج
+                </div>
+            </div>
+
+            <!-- Rank Card -->
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-warning-gold shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-warning-gold/10 rounded-xl text-warning-gold">
+                        <span class="material-symbols-outlined text-2xl font-bold" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+                    </div>
+                    <a href="leaderboard.html" class="text-xs text-primary hover:underline font-bold flex items-center gap-1">عرض الترتيب الكامل <span class="material-symbols-outlined align-middle" style="font-size:1rem;">arrow_left</span></a>
+                </div>
+                <div>
+                    <h3 class="font-label-md text-label-md text-on-surface-variant mb-1">الترتيب العام الحالي</h3>
+                    <p class="font-display-lg text-display-lg text-on-surface font-black" id="rank-display">--</p>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs font-semibold text-on-surface-variant" id="rank-total-info">
+                    جاري حساب الترتيب...
+                </div>
+            </div>
+        </section>
+
+        <!-- Surveys Section -->
+        <section class="glass-card rounded-2xl overflow-hidden shadow-sm border border-outline-variant/35">
+            <div class="p-6 bg-surface-muted border-b border-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-2xl">poll</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface font-black">الاستبيانات المطلوبة</h2>
+                </div>
+                <span id="survey-count" class="bg-rose-50 text-[#dc2626] px-3.5 py-1 rounded-full text-xs font-bold">0 استبيان متاح</span>
+            </div>
+            
+            <!-- Surveys List Container -->
+            <div id="surveys-list" class="divide-y divide-outline-variant/15">
+                <p class="text-center text-on-surface-variant/70 py-10 text-sm">لا توجد استبيانات مطلوبة منك حالياً.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-stack-lg pt-gutter border-t border-outline-variant/30 text-center">
+            <p class="font-body-md text-body-md text-on-surface-variant">© 2026 رواد المستقبل. جميع الحقوق محفوظة لبرنامج رواد المستقبل.</p>
+        </footer>
+    </main>
+
+    <!-- Profile Edit Modal Overlay -->
+    <div id="profile-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 w-full max-w-[420px] shadow-2xl relative border border-outline-variant/30 animate-[bounceIn_0.4s_ease-out] text-right">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-6 border-b border-outline-variant/20 pb-4">
+                <h3 class="text-lg font-black text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">edit_note</span>
+                    تعديل البيانات الشخصية
+                </h3>
+                <button onclick="closeProfileModal()" class="text-on-surface-variant hover:text-primary p-1 hover:bg-black/5 rounded-lg">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+
+            <!-- Modal Body Form -->
+            <div class="text-center mb-6">
+                <!-- Inner upload avatar -->
+                <div class="relative inline-block">
+                    <div id="modal-photo-circle" class="w-20 h-20 rounded-full border-2 border-dashed border-primary bg-primary/5 flex items-center justify-center overflow-hidden cursor-pointer" onclick="document.getElementById('modal-photo-input').click()">
+                        <span id="modal-photo-placeholder" class="material-symbols-outlined text-2xl text-primary">add_a_photo</span>
+                        <img id="modal-photo-preview" src="" class="hidden w-full h-full object-cover rounded-full">
+                    </div>
+                    <input type="file" id="modal-photo-input" accept="image/*" class="hidden">
+                    <div class="absolute bottom-0 left-0 bg-secondary-container text-white w-6 h-6 rounded-full flex items-center justify-center border border-white cursor-pointer" onclick="document.getElementById('modal-photo-input').click()">
+                        <span class="material-symbols-outlined text-[14px]">photo_camera</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-on-surface-variant/75 mt-2">اضغط على الأيقونة لتغيير الصورة الشخصية</p>
+            </div>
+
+            <!-- Inputs -->
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] font-bold text-primary">العمر</label>
+                        <input type="number" id="modal-age" class="w-full bg-slate-50 border border-outline-variant/30 rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary outline-none transition-all" placeholder="العمر" min="7" max="20">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] font-bold text-primary">الصف الدراسي</label>
+                        <input type="text" id="modal-grade" class="w-full bg-slate-50 border border-outline-variant/30 rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary outline-none transition-all" placeholder="الثاني متوسط">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] font-bold text-primary">اسم المدرسة</label>
+                    <input type="text" id="modal-school" class="w-full bg-slate-50 border border-outline-variant/30 rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary outline-none transition-all" placeholder="اكتب اسم مدرستك">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] font-bold text-primary">رقم جوال الطالب</label>
+                    <input type="tel" id="modal-phone" class="w-full bg-slate-50 border border-outline-variant/30 rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary outline-none transition-all" placeholder="05xxxxxxxx" maxlength="10">
+                </div>
+
+                <button onclick="saveProfileFromModal()" class="w-full bg-[#fe932c] hover:bg-[#e68224] text-primary font-bold py-3 rounded-xl mt-4 active:scale-95 transition-all shadow-md">
+                    <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.2rem;margin-left:4px;">save</span> حفظ وإغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Detail Modal (Glassmorphism) -->
+    <div id="participant-announcement-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 md:p-8 w-full max-w-[500px] shadow-2xl relative border border-outline-variant/30 text-right">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-6 border-b border-outline-variant/20 pb-4">
+                <h3 id="participant-announcement-modal-title" class="text-base md:text-lg font-black text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary-container icon-filled">campaign</span>
+                    تفاصيل الإعلان
+                </h3>
+                <button onclick="closeParticipantAnnouncementModal()" class="text-on-surface-variant hover:text-primary p-1 hover:bg-black/5 rounded-lg">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            <!-- Modal Content -->
+            <div class="mb-6">
+                <p id="participant-announcement-modal-content" class="text-sm font-semibold text-on-surface-variant leading-relaxed whitespace-pre-wrap"></p>
+            </div>
+            <!-- Footer action -->
+            <div class="flex justify-end pt-4 border-t border-outline-variant/15">
+                <button onclick="closeParticipantAnnouncementModal()" class="py-2.5 bg-primary text-white hover:bg-primary/90 font-bold text-xs px-6 rounded-xl transition-all shadow-md">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Survey Form Modal Overlay -->
+    <div id="survey-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 w-full max-w-[550px] shadow-2xl relative border border-outline-variant/30 max-h-[90vh] flex flex-col text-right">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-5 border-b border-outline-variant/20 pb-4">
+                <h3 id="survey-modal-title" class="text-base md:text-lg font-black text-primary">تحميل الاستبيان...</h3>
+                <button onclick="closeSurveyModal()" class="text-on-surface-variant hover:text-primary p-1 hover:bg-black/5 rounded-lg">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+
+            <!-- Survey Form Scroll Container -->
+            <form id="survey-form" class="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-6">
+                <input type="hidden" id="modal-survey-id">
+                <div id="survey-questions-container" class="space-y-6">
+                    <!-- Loaded dynamically -->
+                </div>
+                
+                <!-- Submit -->
+                <div class="pt-4 border-t border-outline-variant/15">
+                    <button type="submit" class="w-full bg-[#fe932c] hover:bg-[#e68224] text-primary font-bold py-3.5 rounded-xl transition-all shadow-md">
+                        إرسال الإجابات والحل
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let currentStudent = null;
+        let starsVisible = true;
+        let originalStarsCount = 0;
+        let modalPhotoBase64 = null;
+
+        const eyeOpenSVG = `visibility`;
+        const eyeClosedSVG = `visibility_off`;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Sidebar responsiveness control
+            const sidebar = document.getElementById('sidebar-container');
+            const menuToggle = document.getElementById('mobile-sidebar-toggle');
+            const menuClose = document.getElementById('mobile-sidebar-close');
+
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.remove('translate-x-full');
+                });
+            }
+            if (menuClose && sidebar) {
+                menuClose.addEventListener('click', () => {
+                    sidebar.classList.add('translate-x-full');
+                });
+            }
+
+            // Close sidebar drawer on link click in mobile view
+            document.querySelectorAll('#sidebar-container nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        sidebar.classList.add('translate-x-full');
+                    }
+                });
+            });
+
+            // Guard: Check student session
+            const stored = localStorage.getItem('currentStudent') || sessionStorage.getItem('currentStudent');
+            if (!stored) {
+                window.location.href = 'login.html';
+                return;
+            }
+            currentStudent = JSON.parse(stored);
+
+            // Set basic details
+            document.getElementById('student-sidebar-name').textContent = currentStudent.name;
+            document.getElementById('student-sidebar-code').textContent = `رقم الطالب: #${currentStudent.activationCode}`;
+
+            // Load and draw stats / data
+            await reloadData();
+
+            // Logout execution
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                localStorage.removeItem('currentStudent');
+                sessionStorage.removeItem('currentStudent');
+                window.location.href = 'login.html';
+            });
+
+            // Handle survey form submission
+            const surveyForm = document.getElementById('survey-form');
+            surveyForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const surveyId = document.getElementById('modal-survey-id').value;
+                const questionsContainer = document.getElementById('survey-questions-container');
+                const questionDivs = questionsContainer.querySelectorAll('.survey-question-block');
+
+                const answers = {};
+                let allAnswered = true;
+
+                questionDivs.forEach(div => {
+                    const qId = div.getAttribute('data-qid');
+                    const textAnswer = div.querySelector('.survey-text-answer');
+                    
+                    if (textAnswer) {
+                        const val = textAnswer.value.trim();
+                        if (!val) allAnswered = false;
+                        answers[qId] = val;
+                    } else {
+                        const selectedOpt = div.querySelector('input[type="radio"]:checked');
+                        if (!selectedOpt) {
+                            allAnswered = false;
+                        } else {
+                            answers[qId] = selectedOpt.value;
+                        }
+                    }
+                });
+
+                if (!allAnswered) {
+                    showAlert('إجابات ناقصة', 'يرجى الإجابة على جميع أسئلة الاستبيان قبل الإرسال.', 'error');
+                    return;
+                }
+
+                // Save Response in database
+                const surveys = await db.get('surveys') || [];
+                const surveyIndex = surveys.findIndex(s => String(s.id) === String(surveyId));
+
+                if (surveyIndex !== -1) {
+                    if (!surveys[surveyIndex].responses) {
+                        surveys[surveyIndex].responses = [];
+                    }
+
+                    // Double-check if already answered
+                    const alreadyAnswered = surveys[surveyIndex].responses.some(r => String(r.studentCode) === String(currentStudent.activationCode));
+                    if (alreadyAnswered) {
+                        showAlert('تم الحل مسبقاً', 'لقد قمت بحل هذا الاستبيان بالفعل.', 'error');
+                        closeSurveyModal();
+                        return;
+                    }
+
+                    // Save student survey responses
+                    surveys[surveyIndex].responses.push({
+                        studentName: currentStudent.name,
+                        studentCode: currentStudent.activationCode,
+                        division: currentStudent.division,
+                        submittedAt: new Date().toISOString(),
+                        answers: answers
+                    });
+
+                    await db.set('surveys', surveys);
+                    showAlert('تم الإرسال بنجاح', 'شكراً لك! تم تسجيل إجاباتك بنجاح.', 'success');
+                    closeSurveyModal();
+                    await reloadData();
+                }
+            });
+        });
+
+        async function reloadData() {
+            // Load fresh student record
+            const registrations = await db.get('registrations') || [];
+            const student = registrations.find(r => String(r.id) === String(currentStudent.id)) || currentStudent;
+            
+            localStorage.setItem('currentStudent', JSON.stringify(student));
+            currentStudent = student;
+
+            // Load and render profile photo
+            const profile = await db.get(`profiles/student_${student.id}`);
+            if (profile && profile.photo) {
+                const avatarImg = document.getElementById('avatar-img');
+                const avatarPh  = document.getElementById('avatar-placeholder');
+                if (avatarImg) { avatarImg.src = profile.photo; avatarImg.classList.remove('hidden'); }
+                if (avatarPh)  { avatarPh.classList.add('hidden'); }
+                modalPhotoBase64 = profile.photo;
+            }
+
+            // Set welcome message and division text
+            document.getElementById('welcome-message').textContent = `أهلاً بك يا بطل: ${student.name}!`;
+            const divText = student.division === 'قمم' ? 'مسار قِمَمْ (الابتدائي) <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;">star</span>' : 'مسار هَامات (المتوسط/الثانوي) <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;">emoji_events</span>';
+            document.getElementById('division-badge').innerHTML = divText;
+            
+            // Set spins count
+            document.getElementById('spins-count').textContent = student.spins || 0;
+
+            // Stars Visibility Control
+            originalStarsCount = student.stars || 0;
+            const hideStarsAdminSetting = await db.get('hide_participant_stars') === true;
+            
+            const starsCountEl = document.getElementById('stars-count');
+            const toggleBtn = document.getElementById('toggle-stars-visibility');
+            const eyeIcon = document.getElementById('stars-eye-icon');
+            
+            if (hideStarsAdminSetting) {
+                starsCountEl.textContent = 'مخفي';
+                if (toggleBtn) toggleBtn.style.display = 'none';
+            } else {
+                if (toggleBtn) toggleBtn.style.display = 'inline-flex';
+                const starsVisibilityState = localStorage.getItem('stars_visibility_state') || 'visible';
+                starsVisible = starsVisibilityState === 'visible';
+                
+                if (starsVisible) {
+                    starsCountEl.textContent = originalStarsCount;
+                    if (eyeIcon) eyeIcon.textContent = eyeOpenSVG;
+                } else {
+                    starsCountEl.textContent = '•••';
+                    if (eyeIcon) eyeIcon.textContent = eyeClosedSVG;
+                }
+            }
+
+            // Leaderboard Rank Calculation
+            const showLeaderboard = await db.get('show_leaderboard') !== false;
+            if (!showLeaderboard) {
+                document.getElementById('rank-display').textContent = 'مخفي';
+                document.getElementById('rank-total-info').textContent = 'لوحة الصدارة مغلقة مؤقتاً';
+            } else {
+                const divisionStudents = registrations.filter(r => r.division === student.division && r.isConfirmed);
+                divisionStudents.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+
+                const rankIndex = divisionStudents.findIndex(r => String(r.id) === String(student.id));
+                if (rankIndex !== -1) {
+                    const rank = rankIndex + 1;
+                    document.getElementById('rank-display').textContent = `#${rank}`;
+                    document.getElementById('rank-total-info').textContent = `المركز ${rank} من أصل ${divisionStudents.length} مشارك بالمسار`;
+                } else {
+                    document.getElementById('rank-display').textContent = '--';
+                    document.getElementById('rank-total-info').textContent = 'لم يتم ترتيبك بعد';
+                }
+            }
+
+            // Load surveys list
+            await loadSurveys();
+        }
+
+        function toggleStarsVisibility() {
+            starsVisible = !starsVisible;
+            const starsCountEl = document.getElementById('stars-count');
+            const eyeIcon = document.getElementById('stars-eye-icon');
+
+            if (starsVisible) {
+                starsCountEl.textContent = originalStarsCount;
+                eyeIcon.textContent = eyeOpenSVG;
+            } else {
+                starsCountEl.textContent = '•••';
+                eyeIcon.textContent = eyeClosedSVG;
+            }
+            
+            localStorage.setItem('stars_visibility_state', starsVisible ? 'visible' : 'hidden');
+        }
+
+        // Profile Modal Logic
+        function openProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Prefill modal values from IndexedDB
+            db.get(`profiles/student_${currentStudent.id}`).then(profile => {
+                if (profile) {
+                    document.getElementById('modal-age').value   = profile.age   || currentStudent.age || '';
+                    document.getElementById('modal-grade').value  = profile.grade  || '';
+                    document.getElementById('modal-school').value = profile.school || '';
+                    document.getElementById('modal-phone').value  = profile.phone  || currentStudent.studentPhone || '';
+                    
+                    if (profile.photo) {
+                        const preview = document.getElementById('modal-photo-preview');
+                        const placeholder = document.getElementById('modal-photo-placeholder');
+                        preview.src = profile.photo;
+                        preview.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                        modalPhotoBase64 = profile.photo;
+                    }
+                }
+            });
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Profile Modal Photo input listener
+        document.getElementById('modal-photo-input').addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX = 200;
+                    let w = img.width, h = img.height;
+                    if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+                    else       { w = Math.round(w * MAX / h); h = MAX; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    
+                    modalPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+                    const preview = document.getElementById('modal-photo-preview');
+                    const placeholder = document.getElementById('modal-photo-placeholder');
+                    preview.src = modalPhotoBase64;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function saveProfileFromModal() {
+            const age    = parseInt(document.getElementById('modal-age').value);
+            const grade  = document.getElementById('modal-grade').value.trim();
+            const school = document.getElementById('modal-school').value.trim();
+            const phone  = document.getElementById('modal-phone').value.trim();
+
+            if (!grade || !school || isNaN(age)) {
+                showAlert('خطأ', 'يرجى ملء جميع الحقول المطلوبة.', 'error');
+                return;
+            }
+
+            const profileKey = `profiles/student_${currentStudent.id}`;
+            const existing = await db.get(profileKey) || {};
+            await db.set(profileKey, {
+                ...existing,
+                age, grade, school, phone,
+                photo: modalPhotoBase64 || existing.photo || null,
+                setupDone: true,
+                updatedAt: new Date().toISOString()
+            });
+
+            closeProfileModal();
+            showAlert('تم الحفظ', 'تم تحديث ملفك الشخصي بنجاح ✅', 'success');
+            await reloadData();
+        }
+
+        // Surveys lists rendering
+        async function loadSurveys() {
+            const surveys = await db.get('surveys') || [];
+            const surveysList = document.getElementById('surveys-list');
+            const surveyCountEl = document.getElementById('survey-count');
+            const now = new Date();
+
+            // Filter active unexpired surveys
+            const activeSurveys = surveys.filter(s => {
+                if (!s.expiresAt) return false;
+                return new Date(s.expiresAt) > now;
+            });
+
+            // Filter out already answered surveys
+            const pendingSurveys = activeSurveys.filter(s => {
+                if (!s.responses) return true;
+                return !s.responses.some(r => String(r.studentCode) === String(currentStudent.activationCode));
+            });
+
+            surveyCountEl.textContent = `${pendingSurveys.length} استبيان متاح`;
+
+            if (pendingSurveys.length === 0) {
+                surveysList.innerHTML = `
+                    <div class="p-8 text-center text-on-surface-variant/75 text-sm">
+                        <span class="material-symbols-outlined text-4xl block mb-2 text-slate-300">verified</span>
+                        لا توجد استبيانات نشطة مطلوبة منك حالياً.
+                    </div>
+                `;
+                return;
+            }
+
+            surveysList.innerHTML = '';
+            pendingSurveys.forEach(survey => {
+                const expiresDate = new Date(survey.expiresAt);
+                const diffMs = expiresDate - now;
+                const diffMins = Math.max(0, Math.floor(diffMs / 60000));
+
+                const item = document.createElement('div');
+                item.className = 'flex flex-col md:flex-row md:items-center justify-between p-6 gap-4 hover:bg-slate-50 transition-colors';
+                
+                item.innerHTML = `
+                    <div class="space-y-1 text-right">
+                        <h4 class="font-bold text-primary text-base">${survey.title}</h4>
+                        <div class="flex items-center gap-4 text-xs text-on-surface-variant/80">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> ينتهي خلال ${diffMins} دقيقة</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">list_alt</span> ${survey.questions ? survey.questions.length : 0} سؤال</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="bg-[#fe932c] text-primary font-bold px-6 py-2.5 rounded-xl hover:scale-105 active:scale-95 transition-all text-sm shadow-sm" onclick="openSurveyModal(${survey.id})">
+                            بدء حل الاستبيان
+                        </button>
+                    </div>
+                `;
+                surveysList.appendChild(item);
+            });
+        }
+
+        async function openSurveyModal(surveyId) {
+            const surveys = await db.get('surveys') || [];
+            const survey = surveys.find(s => String(s.id) === String(surveyId));
+
+            if (!survey) return;
+
+            document.getElementById('modal-survey-id').value = survey.id;
+            document.getElementById('survey-modal-title').textContent = `استبيان: ${survey.title}`;
+
+            const container = document.getElementById('survey-questions-container');
+            container.innerHTML = '';
+
+            survey.questions.forEach((q, idx) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'survey-question-block space-y-2 border-b border-[#bfc9c3]/15 pb-4 last:border-b-0 text-right';
+                questionDiv.setAttribute('data-qid', q.id);
+
+                let contentHtml = `<h4 class="font-bold text-sm text-primary">${idx + 1}. ${q.text}</h4>`;
+
+                if (q.type === 'choice') {
+                    contentHtml += `<div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">`;
+                    q.options.forEach(opt => {
+                        contentHtml += `
+                            <label class="flex items-center gap-3 p-3 bg-slate-50 border border-outline-variant/20 rounded-xl cursor-pointer hover:bg-slate-100 transition-all text-xs font-semibold text-on-surface">
+                                <input type="radio" name="question_${q.id}" value="${opt}" class="text-primary focus:ring-primary h-4.5 w-4.5 rounded-full border-slate-300" required>
+                                <span>${opt}</span>
+                            </label>
+                        `;
+                    });
+                    contentHtml += `</div>`;
+                } else {
+                    contentHtml += `
+                        <textarea class="survey-text-answer w-full bg-slate-50 border border-outline-variant/30 rounded-xl px-4 py-3 text-xs text-on-surface focus:border-primary outline-none transition-all mt-2" placeholder="اكتب إجابتك هنا بوضوح..." rows="3" required></textarea>
+                    `;
+                }
+
+                questionDiv.innerHTML = contentHtml;
+                container.appendChild(questionDiv);
+            });
+
+            const modal = document.getElementById('survey-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSurveyModal() {
+            const modal = document.getElementById('survey-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('survey-form').reset();
+        }
+
+        // --- Announcements Real-Time listener for Participants ---
+        let currentAnnouncement = null;
+
+        function closeParticipantAnnouncementModal() {
+            const modal = document.getElementById('participant-announcement-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openParticipantAnnouncementModal() {
+            if (!currentAnnouncement) return;
+            const modal = document.getElementById('participant-announcement-modal');
+            const titleEl = document.getElementById('participant-announcement-modal-title');
+            const contentEl = document.getElementById('participant-announcement-modal-content');
+            if (modal && titleEl && contentEl) {
+                titleEl.innerHTML = `
+                    <span class="material-symbols-outlined text-secondary-container">campaign</span>
+                    ${currentAnnouncement.title}
+                `;
+                contentEl.textContent = currentAnnouncement.content;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        db.listen('announcements', (data) => {
+            const container = document.getElementById('participant-announcements-container');
+            if (!container) return;
+
+            const list = Array.isArray(data) ? data : (data ? Object.values(data) : []);
+            // Filter for participants and check active period
+            const nowStr = new Date().toISOString().split('T')[0];
+            const participantAnnouncements = list.filter(ann => {
+                const matchesTarget = ann.target === 'all' || ann.target === 'participants';
+                if (!matchesTarget) return false;
+
+                // Active period check
+                if (ann.startDate && nowStr < ann.startDate) return false;
+                if (ann.endDate && nowStr > ann.endDate) return false;
+
+                return true;
+            });
+
+            if (participantAnnouncements.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                currentAnnouncement = null;
+                return;
+            }
+
+            // Sort descending by date (newest first)
+            participantAnnouncements.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const latest = participantAnnouncements[0];
+            currentAnnouncement = latest;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-primary to-primary-container text-white p-4 rounded-2xl shadow-md flex items-center justify-between gap-4 border border-outline-variant/20">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container text-2xl">campaign</span>
+                        <div class="text-right" style="direction: rtl;">
+                            <span class="bg-secondary-container/20 text-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full border border-secondary-container/30 inline-flex items-center gap-1"><span class="material-symbols-outlined align-middle icon-filled" style="font-size:0.8rem;">campaign</span> إعلان هام</span>
+                            <p class="text-sm font-bold mt-1 cursor-pointer hover:underline" onclick="openParticipantAnnouncementModal()">${latest.title}</p>
+                        </div>
+                    </div>
+                    <button class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all inline-flex items-center gap-1" onclick="openParticipantAnnouncementModal()">التفاصيل <span class="material-symbols-outlined align-middle" style="font-size:0.95rem;">visibility</span></button>
+                </div>
+            `;
+            container.classList.remove('hidden');
+        });
+
+        window.closeParticipantAnnouncementModal = closeParticipantAnnouncementModal;
+        window.openParticipantAnnouncementModal = openParticipantAnnouncementModal;
+
+        // Global functions attachment
+        window.openProfileModal = openProfileModal;
+        window.closeProfileModal = closeProfileModal;
+        window.saveProfileFromModal = saveProfileFromModal;
+        window.openSurveyModal = openSurveyModal;
+        window.closeSurveyModal = closeSurveyModal;
+    </script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>عجلة الحظ | رواد المستقبل</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link class="apple-touch-icon" href="./images/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="css/redesign.css">
+
+    <style>
+        /* Wheel Animation Transitions */
+        #wheel-canvas {
+            transition: transform 5s cubic-bezier(0.1, 0.8, 0.1, 1);
+        }
+
+        .celebration-bounce {
+            animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffdcc3;
+            top: -20px;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden font-body-md antialiased flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img class="h-12 w-auto bg-white p-1.5 rounded-xl border border-outline-variant/35 shadow-sm" src="images/logo.png" alt="شعار رواد المستقبل">
+                    <span class="font-headline-md text-headline-md font-bold text-primary">رواد المستقبل</span>
+                </a>
+            </div>
+            
+            <nav id="nav-menu" class="hidden md:flex items-center gap-gutter">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="index.html">الرئيسية</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="register.html">التسجيل</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="media.html">تقارير مرئية</a>
+            </nav>
+            
+            <div>
+                <a href="index.html" class="hidden md:inline-block border border-primary text-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side Navigation (Mobile Hidden, RTL right sidebar) -->
+    <aside class="hidden lg:flex flex-col p-stack-sm gap-base h-screen w-64 fixed right-0 top-0 bg-surface-container-lowest border-l border-outline-variant pt-24 z-40">
+        <div class="px-4 mb-8">
+            <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <div>
+                    <p class="font-label-md text-label-md text-primary">بوابة المنظم</p>
+                    <p class="text-[10px] text-on-surface-variant">إدارة عجلة الحظ</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex flex-col gap-1 px-2">
+            <a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors back-nav-btn" href="organizer.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md">لوحة التحكم</span>
+            </a>
+            <a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+                <span class="font-label-md">عجلة الحظ</span>
+            </a>
+            <a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="edit-wheel.html">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-label-md">تعديل قيم العجلة</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="lg:mr-64 lg:ml-0 pt-28 pb-12 min-h-screen flex flex-col items-center flex-grow">
+        <!-- Back Link -->
+        <div class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mb-8">
+            <a class="back-nav-btn inline-flex items-center gap-2 text-primary hover:text-secondary-container transition-colors font-label-md bg-white px-4 py-2.5 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200" href="organizer.html">
+                <span class="material-symbols-outlined">arrow_forward</span>
+                <span>رجوع للوحة التحكم</span>
+            </a>
+        </div>
+
+        <section class="flex flex-col items-center justify-center flex-1 w-full px-4 text-center">
+            <!-- Header -->
+            <div class="mb-12 space-y-4">
+                <span class="bg-secondary-container/10 text-secondary-container px-4 py-1.5 rounded-full font-bold text-xs inline-flex items-center gap-1.5"><span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.1rem;">casino</span> عجلة الحظ التفاعلية</span>
+                <h1 class="font-display-lg text-display-lg text-primary" id="student-display-name">جاري تحميل اسم الطالب...</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">قم بتدوير عجلة الحظ لمنح نقاط إضافية للطالب لتشجيعه على التميز والتقدم!</p>
+            </div>
+            
+            <!-- Lucky Wheel Component -->
+            <div class="relative flex flex-col items-center">
+                <!-- Pointer Arrow (pointing down into wheel) -->
+                <div class="relative z-20 mb-1">
+                    <svg width="44" height="52" viewBox="0 0 44 52" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
+                        <!-- White outline shape -->
+                        <path d="M22 50L2 4H42L22 50Z" fill="white" opacity="0.3"/>
+                        <!-- Main red pointer -->
+                        <path d="M22 50L4 6H40L22 50Z" fill="#ba1a1a"/>
+                        <!-- Highlight on pointer -->
+                        <path d="M22 48L6 8H22V48Z" fill="#dc2626" opacity="0.5"/>
+                        <!-- Base circle on top of pointer -->
+                        <circle cx="22" cy="6" r="6" fill="#ba1a1a"/>
+                        <circle cx="22" cy="6" r="4" fill="#fee2e2"/>
+                    </svg>
+                </div>
+
+                <!-- Wheel Container -->
+                <div class="relative w-[300px] h-[300px] md:w-[560px] md:h-[560px] flex items-center justify-center">
+                    <!-- Glow Ring -->
+                    <div class="absolute inset-0 rounded-full bg-secondary-container/10 blur-2xl pointer-events-none"></div>
+                    
+                    <!-- Physical Pointer/Arrow -->
+                    <div id="wheel-pointer" class="absolute -top-3 left-1/2 w-12 h-12 z-20 flex items-center justify-center origin-top pointer-events-none" style="transform: translate(-50%, -10%) rotate(0deg); transition: transform 0.08s ease-out;">
+                        <span class="material-symbols-outlined text-5xl md:text-6xl text-secondary-container icon-filled" style="font-variation-settings: 'FILL' 1; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));">arrow_drop_down</span>
+                    </div>
+
+                    <!-- Canvas Wheel (center pin drawn directly on canvas in drawWheel()) -->
+                    <canvas class="w-full h-full rounded-full border-8 border-deep-forest shadow-2xl bg-white" height="640" id="wheel-canvas" width="640"></canvas>
+                </div>
+            </div>
+            
+            <!-- Spin Action -->
+            <div class="mt-12 w-full max-w-xs px-4">
+                <button class="w-full py-5 bg-secondary-container text-on-secondary-container rounded-2xl font-headline-md text-headline-md font-bold shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center gap-3" id="spin-btn" onclick="spinWheel()" disabled>
+                    <span>تدوير العجلة!</span>
+                    <span class="material-symbols-outlined">casino</span>
+                </button>
+                <p class="mt-4 text-label-sm text-on-surface-variant/60 font-label-sm">سيتم إضافة الجائزة تلقائياً لملف الطالب الشخصي</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Results Section (Recent Spins) -->
+        <section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-20">
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-2xl shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-headline-md text-headline-md text-primary">آخر السحوبات</h3>
+                    <span class="px-3 py-1 bg-success-green/10 text-success-green rounded-full font-label-sm text-label-sm">مباشر</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="recent-spins-container">
+                    <div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-secondary-fixed transition-all cursor-default animate-pulse">
+                        <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                            <span class="material-symbols-outlined">military_tech</span>
+                        </div>
+                        <div>
+                            <p class="font-label-md text-label-md text-primary">جاري التحميل...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Celebration Overlay -->
+    <div class="fixed inset-0 z-[100] bg-deep-forest/95 backdrop-blur-xl hidden flex-col items-center justify-center text-white text-center p-8 overflow-hidden" id="celebration-overlay">
+        <div class="absolute inset-0 pointer-events-none" id="confetti-container"></div>
+        <div class="celebration-bounce relative z-10 max-w-lg">
+            <div class="mb-8 relative inline-block">
+                <div class="absolute inset-0 bg-warning-gold blur-2xl opacity-30 animate-pulse"></div>
+                <span class="material-symbols-outlined text-9xl text-warning-gold relative" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+            </div>
+            <h2 class="font-display-lg text-display-lg text-secondary-fixed mb-4">تهانينا للبطل!</h2>
+            <p class="font-body-lg text-body-lg text-white/80 mb-8 leading-relaxed">
+                حصل البطل <strong class="text-secondary-fixed-dim" id="winner-name">--</strong> على <br/>
+                <span class="text-5xl font-extrabold text-warning-gold inline-block my-2" id="win-stars">0</span> <br/>
+                نجمة إضافية! 🎉
+            </p>
+            <button class="px-12 py-4 bg-white text-deep-forest rounded-full font-headline-md text-headline-md font-bold hover:bg-secondary-fixed hover:text-deep-forest transition-colors shadow-2xl" onclick="closeCelebration()">
+                رائع! استمرار
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-stack-lg bg-deep-forest text-secondary-fixed mt-20 border-t border-outline-variant/10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="space-y-4">
+                <h4 class="font-headline-md text-headline-md text-white">رواد المستقبل</h4>
+                <p class="font-body-md text-body-md text-surface-variant/80 opacity-70">© 2026 رواد المستقبل. تمكين قادة الغد.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="index.html">الرئيسية</a>
+                <a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html">التسجيل</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="media.html">المعرض والتقارير</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const defaultWheelValues = [10, 15, 20, 30, 50, 75, 100, 150, 10, 25, 40, 50, 75, 100, 120, 150];
+        let cachedWheelValues = [];
+        let targetStudent = null;
+        let canvas, ctx;
+        let currentRotation = 0;
+        let isSpinning = false;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Guard: Check organizer login
+            const isLoggedIn = sessionStorage.getItem('organizerLoggedIn') === 'true' || localStorage.getItem('organizerLoggedIn') === 'true';
+            const isAdminLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true' || localStorage.getItem('adminLoggedIn') === 'true';
+            
+            if (!isLoggedIn && !isAdminLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Extract studentId from URL query string
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('studentId');
+
+            if (!studentId) {
+                alert('خطأ: لم يتم تحديد طالب لعجلة الحظ.');
+                window.location.href = 'organizer.html';
+                return;
+            }
+
+            // Pre-load wheel values
+            cachedWheelValues = await db.get('wheel_values') || defaultWheelValues;
+
+            // Load student details
+            const registrations = await db.get('registrations') || [];
+            targetStudent = registrations.find(r => String(r.id) === String(studentId));
+
+            if (!targetStudent || !targetStudent.isConfirmed) {
+                alert('خطأ: الطالب غير موجود أو لم يتم تأكيد اشتراكه بعد.');
+                window.location.href = 'organizer.html';
+                return;
+            }
+
+            // Set student name ONLY above the wheel
+            document.getElementById('student-display-name').textContent = targetStudent.name;
+
+            // Enable spin button
+            document.getElementById('spin-btn').disabled = false;
+
+            // Setup Canvas and draw
+            canvas = document.getElementById("wheel-canvas");
+            ctx = canvas.getContext("2d");
+            drawWheel();
+
+            // Set back path and sidebar buttons based on referrer
+            const backBtns = document.querySelectorAll('.back-nav-btn');
+            if (document.referrer.includes('dashboard.html')) {
+                backBtns.forEach(btn => {
+                    btn.setAttribute('href', 'admin/dashboard.html');
+                    const textSpan = btn.querySelector('span:not(.material-symbols-outlined)');
+                    if (textSpan) textSpan.textContent = 'رجوع للوحة الإدارة';
+                });
+            }
+
+            // Load recent spins UI
+            loadRecentSpins(registrations);
+
+            // Handle Responsive Canvas
+            const resize = () => {
+                const parent = canvas.parentElement;
+                const size = parent.offsetWidth;
+                canvas.style.width = size + 'px';
+                canvas.style.height = size + 'px';
+            };
+            window.onresize = resize;
+            resize();
+        });
+
+        function getWheelValues() {
+            return (cachedWheelValues && cachedWheelValues.length > 0) ? cachedWheelValues : defaultWheelValues;
+        }
+
+        function getWheelColors(length) {
+            const baseColors = ['#042F2E', '#fe932c', '#064e3b', '#ffdcc3'];
+            const colors = [];
+            for (let i = 0; i < length; i++) {
+                colors.push(baseColors[i % baseColors.length]);
+            }
+            return colors;
+        }
+
+        function getWheelTextColors(length) {
+            const textColors = ['#ffffff', '#042F2E', '#ffffff', '#042F2E'];
+            const colors = [];
+            for (let i = 0; i < length; i++) {
+                colors.push(textColors[i % textColors.length]);
+            }
+            return colors;
+        }
+
+        function drawWheel() {
+            if (!ctx) return;
+            const wVals = getWheelValues();
+            const wColors = getWheelColors(wVals.length);
+            const wTextColors = getWheelTextColors(wVals.length);
+            const wArc = Math.PI / (wVals.length / 2);
+
+            const cx = 320, cy = 320;
+            const outsideRadius = 300;
+            const insideRadius = 58;
+
+            ctx.clearRect(0, 0, 640, 640);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+
+            for (let i = 0; i < wVals.length; i++) {
+                const angle = i * wArc;
+                ctx.fillStyle = wColors[i];
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, outsideRadius, angle, angle + wArc, false);
+                ctx.arc(cx, cy, insideRadius, angle + wArc, angle, true);
+                ctx.stroke();
+                ctx.fill();
+
+                ctx.save();
+                ctx.fillStyle = wTextColors[i];
+                ctx.translate(cx, cy);
+                ctx.rotate(angle + wArc / 2);
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.font = 'bold 22px Cairo';
+                const text = wVals[i].toString();
+                ctx.fillText(text, 256, 0);
+                ctx.restore();
+            }
+
+            // ── Draw Center Pin (always stays centered, unaffected by CSS rotation) ──
+            // Outer dark ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, 50, 0, 2 * Math.PI);
+            ctx.fillStyle = '#042F2E';
+            ctx.fill();
+
+            // White border ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, 44, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+
+            // Refill center circle
+            ctx.beginPath();
+            ctx.arc(cx, cy, 40, 0, 2 * Math.PI);
+            ctx.fillStyle = '#042F2E';
+            ctx.fill();
+
+            // Inner golden dot
+            ctx.beginPath();
+            ctx.arc(cx, cy, 14, 0, 2 * Math.PI);
+            ctx.fillStyle = '#fe932c';
+            ctx.fill();
+
+            // Center highlight dot
+            ctx.beginPath();
+            ctx.arc(cx, cy, 6, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ffdcc3';
+            ctx.fill();
+        }
+
+        // Web Audio API Synthesizer for Mechanical Click
+        let audioCtx = null;
+        function playTickSound() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle'; // triangle waves have a nice mechanical plucky quality
+                osc.frequency.setValueAtTime(850, audioCtx.currentTime); // high frequency pluck
+                osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.035);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch(e) {
+                console.warn("Audio Synthesizer Error:", e);
+            }
+        }
+
+        function wobblePointer(direction = -1) {
+            const pointer = document.getElementById("wheel-pointer");
+            if (!pointer) return;
+            
+            // Wobble direction: rotate pointer by 20deg and release it
+            pointer.style.transform = `translate(-50%, -10%) rotate(${direction * 20}deg)`;
+            setTimeout(() => {
+                if (pointer) pointer.style.transform = 'translate(-50%, -10%) rotate(0deg)';
+            }, 60);
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const spinBtn = document.getElementById("spin-btn");
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const wVals = getWheelValues();
+            const length = wVals.length;
+            
+            const winnerIndex = Math.floor(Math.random() * length);
+            const wonStars = wVals[winnerIndex];
+
+            const wArcDeg = 360 / length;
+            const centerAngle = (winnerIndex + 0.5) * wArcDeg;
+
+            const targetDelta = (270 - centerAngle + 720) % 360;
+            const additionalRounds = 6 + Math.floor(Math.random() * 4);
+            const totalRotation = additionalRounds * 360 + targetDelta;
+
+            currentRotation += totalRotation;
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            // Start real-time rotation tracking for physical sound & wobble
+            let lastSectorIndex = -1;
+            function trackSpin() {
+                if (!isSpinning) return;
+                
+                const style = window.getComputedStyle(canvas);
+                const transform = style.transform || style.webkitTransform;
+                if (transform && transform !== 'none') {
+                    const values = transform.split('(')[1].split(')')[0].split(',');
+                    const a = parseFloat(values[0]);
+                    const b = parseFloat(values[1]);
+                    
+                    let rad = Math.atan2(b, a);
+                    let deg = rad * (180 / Math.PI);
+                    if (deg < 0) deg += 360;
+                    
+                    const sectorSize = 360 / length;
+                    const currentSectorIndex = Math.floor(deg / sectorSize);
+                    
+                    if (currentSectorIndex !== lastSectorIndex) {
+                        lastSectorIndex = currentSectorIndex;
+                        playTickSound();
+                        wobblePointer(-1); // physical pointer wiggles to the left
+                    }
+                }
+                requestAnimationFrame(trackSpin);
+            }
+            requestAnimationFrame(trackSpin);
+
+            setTimeout(async () => {
+                isSpinning = false; // Stop tracking loop once wheel completes rotation
+
+                const registrations = await db.get('registrations') || [];
+                const idx = registrations.findIndex(r => String(r.id) === String(targetStudent.id));
+
+                if (idx !== -1) {
+                    registrations[idx].stars = (registrations[idx].stars || 0) + wonStars;
+                    registrations[idx].spins = (registrations[idx].spins || 0) + 1;
+                    registrations[idx].lastSpinDate = new Date().toISOString();
+                    registrations[idx].lastSpinPrize = wonStars;
+                    await db.set('registrations', registrations);
+                    targetStudent = registrations[idx];
+                }
+
+                showCelebration(wonStars);
+                loadRecentSpins(registrations);
+            }, 5000);
+        }
+
+        function showCelebration(prize) {
+            document.getElementById('winner-name').textContent = targetStudent.name;
+            document.getElementById('win-stars').textContent = prize;
+            const overlay = document.getElementById('celebration-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            createConfetti();
+        }
+
+        function closeCelebration() {
+            const overlay = document.getElementById('celebration-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            
+            isSpinning = false;
+            const spinBtn = document.getElementById("spin-btn");
+            spinBtn.disabled = false;
+            spinBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            
+            document.getElementById('confetti-container').innerHTML = '';
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#fe932c', '#ffdcc3', '#ffffff', '#10B981', '#FBBF24'];
+            for (let i = 0; i < 80; i++) {
+                const div = document.createElement('div');
+                div.className = 'confetti-piece';
+                div.style.left = Math.random() * 100 + 'vw';
+                div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const size = 5 + Math.random() * 10;
+                div.style.width = size + 'px';
+                div.style.height = size + 'px';
+                div.style.animation = `fall ${2 + Math.random() * 3}s linear infinite`;
+                div.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(div);
+            }
+        }
+
+        function loadRecentSpins(registrations) {
+            const container = document.getElementById('recent-spins-container');
+            container.innerHTML = '';
+
+            const spunStudents = registrations
+                .filter(r => r.spins > 0 && r.lastSpinDate)
+                .sort((a, b) => new Date(b.lastSpinDate) - new Date(a.lastSpinDate))
+                .slice(0, 3);
+
+            if (spunStudents.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-on-surface-variant/60 font-label-md">
+                        لا توجد سحوبات سابقة بعد. ابدأ تدوير العجلة لتظهر النتائج هنا.
+                    </div>
+                `;
+                return;
+            }
+
+            spunStudents.forEach((student, index) => {
+                const opacityClass = index === 0 ? '' : index === 1 ? 'opacity-70' : 'opacity-40';
+                const prize = student.lastSpinPrize || 10;
+                
+                const spinCard = document.createElement('div');
+                spinCard.className = `flex items-center gap-4 p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-secondary-fixed transition-all cursor-default ${opacityClass}`;
+                spinCard.innerHTML = `
+                    <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                        <span class="material-symbols-outlined">military_tech</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-primary font-bold truncate max-w-[150px]">${student.name}</p>
+                        <p class="text-on-surface-variant font-label-sm text-label-sm">حصل على ${prize} نجمة</p>
+                    </div>
+                `;
+                container.appendChild(spinCard);
+            });
+        }
+    </script>
+</body>
+</html>

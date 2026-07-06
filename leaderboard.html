@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>لوحة الصدارة والترتيب | رواد المستقبل</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link class="apple-touch-icon" href="./images/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="css/redesign.css">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .podium-bounce {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+
+    <!-- Ambient Background Blobs -->
+    <div class="ambient-blobs-container">
+        <div class="ambient-blob blob-1"></div>
+        <div class="ambient-blob blob-2"></div>
+        <div class="ambient-blob blob-3"></div>
+    </div>
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img class="h-12 w-auto bg-white p-1.5 rounded-xl border border-outline-variant/35 shadow-sm" src="images/logo.png" alt="شعار رواد المستقبل">
+                    <span class="font-headline-md text-headline-md font-bold text-primary">رواد المستقبل</span>
+                </a>
+            </div>
+            
+            <nav id="nav-menu" class="hidden md:flex items-center gap-gutter">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="index.html">الرئيسية</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="register.html">التسجيل</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="media.html">تقارير مرئية</a>
+            </nav>
+            
+            <div>
+                <a href="login.html" class="hidden md:inline-block bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95">
+                    تسجيل الدخول
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <!-- Header Section -->
+        <header class="text-center mb-stack-lg">
+            <h1 class="font-display-lg text-display-lg text-deep-forest mb-4 flex items-center justify-center gap-2"><span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.8rem;">emoji_events</span> لوحة صدارة رواد المستقبل</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                تكريم المبدعين والأبطال المتميزين في برامجنا التربوية. من يتربع على القمة هذا الأسبوع؟
+            </p>
+        </header>
+
+        <!-- Main Content Wrapper -->
+        <div id="leaderboard-content-wrapper" class="w-full">
+            
+            <!-- Active Leaderboard Screen -->
+            <div id="active-leaderboard" style="display: none;" class="space-y-12">
+                
+                <!-- Track Tab Switchers -->
+                <div class="flex justify-center gap-4 mb-stack-lg max-w-md mx-auto">
+                    <button id="tab-qimam" onclick="switchTrack('قمم')" class="px-8 py-3 rounded-full font-label-md transition-all duration-300 bg-deep-forest text-on-primary shadow-md inline-flex items-center gap-2">
+                        قِمَمْ (الابتدائي) <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.1rem;">star</span>
+                    </button>
+                    <button id="tab-hamat" onclick="switchTrack('هامات')" class="px-8 py-3 rounded-full font-label-md transition-all duration-300 bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-high inline-flex items-center gap-2">
+                        هَامات (المتوسط/الثانوي) <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.1rem;">emoji_events</span>
+                    </button>
+                </div>
+
+                <!-- Three-dimensional Podium Section -->
+                <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-end mb-stack-lg max-w-4xl mx-auto px-4 md:px-0" id="podium-section">
+                    <!-- Loaded dynamically via JS -->
+                </section>
+
+                <!-- Detailed Rankings Table -->
+                <section class="bg-surface-container-lowest rounded-2xl shadow-md border border-outline-variant overflow-hidden max-w-4xl mx-auto">
+                    <div class="p-stack-md border-b border-outline-variant bg-surface-muted flex justify-between items-center px-6 py-5">
+                        <h2 class="font-headline-md text-headline-md text-deep-forest">جدول الترتيب العام</h2>
+                        <div class="flex gap-2">
+                            <span class="text-label-sm text-on-surface-variant">تحديث مباشر للمجموع</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="bg-surface-container-low text-on-surface-variant font-label-md border-b border-outline-variant">
+                                    <th class="py-4 px-6 text-center w-24">الترتيب</th>
+                                    <th class="py-4 px-6">البطل</th>
+                                    <th class="py-4 px-6 text-center w-36">النقاط <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;">star</span></th>
+                                    <th class="py-4 px-6 text-center w-32">اللفات <span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.15rem;">casino</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-table-body" class="divide-y divide-outline-variant">
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Hidden Leaderboard Fallback Screen -->
+            <div id="hidden-leaderboard-fallback" style="display: none;" class="bg-surface-container-lowest rounded-2xl p-12 text-center border border-outline-variant shadow-sm max-w-xl mx-auto">
+                <div class="text-6xl mb-6 animate-bounce"><span class="material-symbols-outlined icon-filled icon-red" style="font-size:4rem;">lock</span></div>
+                <h2 class="font-headline-lg text-headline-lg text-primary mb-3">لوحة الصدارة مغلقة حالياً</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    تم إخفاء الترتيب العام وصندوق الصدارة مؤقتاً بطلب من إدارة البرامج. سيتم تحديث النتائج وعرضها قريباً.
+                </p>
+                <a href="index.html" class="inline-block bg-primary text-on-primary px-8 py-3.5 rounded-xl font-label-md text-label-md font-bold shadow-md hover:bg-primary-container transition-all">
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+
+        <!-- ═══════════ Winners History - مدرج الفائزين ═══════════ -->
+        <section id="winners-history-section" class="mt-16 max-w-4xl mx-auto" style="display:none;">
+            <div class="bg-surface-container-lowest rounded-2xl shadow-md border border-outline-variant overflow-hidden">
+                <!-- Header -->
+                <div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between bg-gradient-to-l from-deep-forest/5 to-transparent">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary-container text-xl" style="font-variation-settings: 'FILL' 1;">casino</span>
+                        </div>
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-deep-forest font-black flex items-center gap-2"><span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.35rem;">casino</span> مدرج الفائزين بعجلة الحظ</h2>
+                            <p class="text-xs text-on-surface-variant font-semibold">أحدث سحوبات عجلة الحظ وجوائزها</p>
+                        </div>
+                    </div>
+                    <span id="winners-count-badge" class="bg-secondary-container/20 text-secondary-container text-xs font-black px-3 py-1 rounded-full border border-secondary-container/30">0 فائز</span>
+                </div>
+
+                <!-- Winners List -->
+                <div id="winners-history-list" class="divide-y divide-outline-variant/40">
+                    <!-- JS rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Call To Action (Join Rowad) -->
+        <section class="mt-20 rounded-2xl bg-deep-forest text-center relative overflow-hidden py-12 px-6 shadow-xl max-w-4xl mx-auto">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_#fe932c_0%,_transparent_40%)]"></div>
+            <div class="relative z-10 space-y-4 max-w-xl mx-auto text-white">
+                <h2 class="font-headline-lg text-headline-lg text-white">هل تريد أن تكون بطلنا القادم؟</h2>
+                <p class="font-body-lg text-body-lg text-[#cbdbf5]/85 mb-6">سجل الآن في برامجنا التربوية وابدأ رحلتك نحو القمة والتميز.</p>
+                <a href="register.html" class="inline-block bg-secondary-container text-on-secondary-container font-bold px-8 py-3.5 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-md">
+                    انضم لرواد المستقبل
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-forest text-secondary-fixed py-stack-lg mt-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-right">
+            <div class="flex flex-col gap-base">
+                <span class="font-headline-md text-headline-md text-secondary-fixed mb-2">رواد المستقبل</span>
+                <p class="font-body-md text-body-md text-surface-variant/80">
+                    برنامج تربوي يعنى ببناء الفكر والسلوك وتنمية المهارات لدى الأجيال الناشئة من سن 7 إلى 18 سنة.
+                </p>
+                <div class="flex gap-4 mt-4">
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="https://www.youtube.com/channel/UCdWBSYGZAxj5lT_SwKe-9jg" target="_blank">YT</a>
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="#">TW</a>
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="#">IG</a>
+                </div>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">روابط سريعة</h3>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html">تسجيل طالب جديد</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="media.html">التقارير المرئية والمعرض</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">المسارات</h3>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html?division=qimam">مسار قِمَمْ (الابتدائي)</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html?division=hamat">مسار هَامات (المتوسط/الثانوي)</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">تواصل معنا</h3>
+                <div class="flex flex-col gap-4 text-surface-variant/80">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">location_on</span>
+                        <p class="text-body-md">مكة المكرمة - أم الكتاد، مقر الأنشطة الطلابية بجمعية ريادة</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">call</span>
+                        <p class="text-body-md">0545818270</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">mail</span>
+                        <p class="text-body-md">info@rowad-future.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-stack-lg pt-base border-t border-white/10 text-center px-margin-mobile md:px-margin-desktop">
+            <p class="font-body-md text-body-md text-surface-variant/60">
+                جميع الحقوق محفوظة لبرنامج رواد المستقبل © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let currentTrack = 'قمم';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAndLoadLeaderboard();
+            await loadWinnersHistory();
+        });
+
+        // ══════════════════════════════════════════════════════
+        //  مدرج الفائزين بعجلة الحظ
+        // ══════════════════════════════════════════════════════
+        async function loadWinnersHistory() {
+            const registrations = await db.get('registrations') || [];
+            
+            // Filter students who have spun the wheel at least once
+            const winners = registrations
+                .filter(r => r.spins > 0 && r.lastSpinDate)
+                .sort((a, b) => new Date(b.lastSpinDate) - new Date(a.lastSpinDate));
+
+            const section = document.getElementById('winners-history-section');
+            const list = document.getElementById('winners-history-list');
+            const badge = document.getElementById('winners-count-badge');
+
+            if (!section || !list) return;
+
+            if (winners.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            badge.textContent = `${winners.length} فائز`;
+            list.innerHTML = '';
+
+            const medalColors = [
+                { bg: 'bg-warning-gold/10', border: 'border-warning-gold/30', text: 'text-warning-gold', medal: '<span class="material-symbols-outlined icon-filled icon-gold" style="font-size:2rem;">workspace_premium</span>', label: 'الفائز الأول' },
+                { bg: 'bg-slate-100', border: 'border-slate-200', text: 'text-slate-500', medal: '<span class="material-symbols-outlined icon-filled icon-silver" style="font-size:2rem;">workspace_premium</span>', label: 'الفائز الثاني' },
+                { bg: 'bg-[#ffddb4]/10', border: 'border-[#d4aa71]/20', text: 'text-[#d4aa71]', medal: '<span class="material-symbols-outlined icon-filled icon-bronze" style="font-size:2rem;">workspace_premium</span>', label: 'الفائز الثالث' },
+            ];
+
+            winners.forEach((student, idx) => {
+                const isTop3 = idx < 3;
+                const medal = isTop3 ? medalColors[idx] : null;
+                const prizeStars = student.lastSpinPrize || '؟';
+                const divisionTag = student.division === 'قمم'
+                    ? `<span class="bg-secondary-container/20 text-secondary-container text-[10px] font-black px-2 py-0.5 rounded-full">قِمَم</span>`
+                    : `<span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-0.5 rounded-full">هَامات</span>`;
+
+                // Format date
+                let dateStr = '';
+                try {
+                    const d = new Date(student.lastSpinDate);
+                    dateStr = d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
+                } catch(e) { dateStr = '—'; }
+
+                // Total spins
+                const totalSpins = student.spins || 0;
+
+                const row = document.createElement('div');
+                row.className = `flex items-center gap-4 px-6 py-4 hover:bg-surface-container-low transition-all ${isTop3 ? medal.bg + ' border-r-4 ' + medal.border : ''}`;
+                row.innerHTML = `
+                    <!-- Rank indicator -->
+                    <div class="flex-shrink-0 w-10 text-center">
+                        ${isTop3
+                            ? `<span class="text-2xl flex justify-center">${medal.medal}</span>`
+                            : `<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-on-surface-variant text-sm mx-auto">${idx + 1}</span>`
+                        }
+                    </div>
+
+                    <!-- Student info -->
+                    <div class="flex-grow min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <p class="font-bold text-on-surface text-sm truncate">${student.name}</p>
+                            ${divisionTag}
+                        </div>
+                        <div class="flex items-center gap-3 mt-1 text-xs text-on-surface-variant">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">calendar_today</span>
+                                ${dateStr}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">casino</span>
+                                ${totalSpins} ${totalSpins === 1 ? 'لفة' : 'لفات'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Prize badge -->
+                    <div class="flex-shrink-0 text-center">
+                        <div class="bg-secondary-container/15 border border-secondary-container/30 rounded-xl px-3 py-2 flex flex-col items-center min-w-[70px]">
+                            <span class="text-lg font-black text-secondary-container leading-none">${prizeStars}</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold mt-0.5">آخر جائزة <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:0.9rem;">star</span></span>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        async function checkAndLoadLeaderboard() {
+            const showLeaderboard = await db.get('show_leaderboard') !== false;
+
+            if (!showLeaderboard) {
+                document.getElementById('hidden-leaderboard-fallback').style.display = 'block';
+                document.getElementById('active-leaderboard').style.display = 'none';
+            } else {
+                document.getElementById('hidden-leaderboard-fallback').style.display = 'none';
+                document.getElementById('active-leaderboard').style.display = 'block';
+                await loadTrackData();
+            }
+        }
+
+        async function switchTrack(track) {
+            currentTrack = track;
+            
+            const tabQimam = document.getElementById('tab-qimam');
+            const tabHamat = document.getElementById('tab-hamat');
+
+            if (track === 'قمم') {
+                tabQimam.className = 'px-8 py-3 rounded-full bg-deep-forest text-on-primary font-label-md shadow-md transition-all duration-300';
+                tabHamat.className = 'px-8 py-3 rounded-full bg-surface-container-lowest text-primary font-label-md border border-outline-variant hover:bg-surface-container-high transition-all duration-300';
+            } else {
+                tabHamat.className = 'px-8 py-3 rounded-full bg-deep-forest text-on-primary font-label-md shadow-md transition-all duration-300';
+                tabQimam.className = 'px-8 py-3 rounded-full bg-surface-container-lowest text-primary font-label-md border border-outline-variant hover:bg-surface-container-high transition-all duration-300';
+            }
+
+            await loadTrackData();
+        }
+
+        async function loadTrackData() {
+            const registrations = await db.get('registrations') || [];
+            const trackStudents = registrations.filter(r => r.division === currentTrack && r.isConfirmed);
+            trackStudents.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+
+            const podiumContainer = document.getElementById('podium-section');
+            const tableBody = document.getElementById('leaderboard-table-body');
+
+            podiumContainer.innerHTML = '';
+            tableBody.innerHTML = '';
+
+            if (trackStudents.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-on-surface-variant/70">لا توجد بيانات طلاب مسجلين في هذا المسار حالياً.</td></tr>`;
+                return;
+            }
+
+            const podiumStudents = trackStudents.slice(0, 3);
+            const remainingStudents = trackStudents.slice(3);
+
+            // Render Podium
+            
+            // 2nd Place card
+            if (podiumStudents.length > 1) {
+                const s2 = podiumStudents[1];
+                const studentImgHtml = s2.photo ? 
+                    `<img class="w-full h-full object-cover" src="${s2.photo}" alt="${s2.name}"/>` : 
+                    `<span class="material-symbols-outlined text-slate-400" style="font-size:3rem;display:flex;align-items:center;justify-content:center;height:100%;">person</span>`;
+
+                const block = document.createElement('div');
+                block.className = 'podium-second order-2 md:order-1 podium-bounce flex flex-col items-center group w-full';
+                block.innerHTML = `
+                    <div class="relative mb-4">
+                        <div class="w-24 h-24 rounded-full border-4 border-slate-300 dark:border-[#cbdbf5] avatar-glow-2 overflow-hidden shadow-lg bg-[#bfc9c3]/20 flex items-center justify-center font-bold text-xl relative z-10">
+                            ${studentImgHtml}
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-slate-300 text-primary w-9 h-9 rounded-full flex items-center justify-center font-bold text-base shadow-md border-2 border-white dark:border-[#11221f] z-20">2</div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <h3 class="font-bold text-deep-forest dark:text-white text-base truncate max-w-[150px] mx-auto">${s2.name}</h3>
+                        <div class="flex items-center justify-center gap-1 text-[#fe932c]">
+                            <span class="material-symbols-outlined text-sm font-bold" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs font-bold">${s2.stars || 0} نجمة</span>
+                        </div>
+                    </div>
+                    <div class="podium-block w-full h-28 bg-slate-200 dark:bg-black/20 rounded-t-2xl flex items-center justify-center border-x border-t border-[#bfc9c3]/20 shadow-inner group-hover:bg-slate-300 dark:group-hover:bg-black/35 transition-colors">
+                        <span class="material-symbols-outlined icon-filled icon-silver" style="font-size:2.5rem;">workspace_premium</span>
+                    </div>
+                `;
+                podiumContainer.appendChild(block);
+            }
+
+            // 1st Place card
+            if (podiumStudents.length > 0) {
+                const s1 = podiumStudents[0];
+                const studentImgHtml = s1.photo ? 
+                    `<img class="w-full h-full object-cover" src="${s1.photo}" alt="${s1.name}"/>` : 
+                    `<span class="material-symbols-outlined icon-gold icon-filled" style="font-size:3.5rem;display:flex;align-items:center;justify-content:center;height:100%;">crown</span>`;
+
+                const block = document.createElement('div');
+                block.className = 'podium-first order-1 md:order-2 podium-bounce flex flex-col items-center group w-full scale-105 md:-mt-8';
+                block.innerHTML = `
+                    <div class="relative mb-5 scale-110">
+                        <div class="w-28 h-28 rounded-full border-4 border-warning-gold avatar-glow-1 overflow-hidden shadow-2xl bg-[#bfc9c3]/20 flex items-center justify-center font-bold text-2xl relative z-10">
+                            ${studentImgHtml}
+                        </div>
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-warning-gold animate-bounce z-20">
+                            <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-warning-gold text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-base shadow-lg border-4 border-white dark:border-[#11221f] z-20">1</div>
+                    </div>
+                    <div class="text-center mb-5">
+                        <h3 class="font-black text-primary dark:text-white text-lg truncate max-w-[180px] mx-auto">${s1.name}</h3>
+                        <div class="inline-flex items-center justify-center gap-1 text-[#fe932c] bg-secondary-container/10 px-3.5 py-1 rounded-full mt-1.5 border border-secondary-container/20">
+                            <span class="material-symbols-outlined text-sm font-bold" style="font-variation-settings: 'FILL' 1;">stars</span>
+                            <span class="text-xs font-black">${s1.stars || 0} نجمة</span>
+                        </div>
+                    </div>
+                    <div class="podium-block w-full h-36 bg-primary dark:bg-[#fe932c] rounded-t-2xl flex items-center justify-center shadow-lg relative overflow-hidden group-hover:bg-primary-container transition-colors">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#fff_0%,_transparent_50%)]"></div>
+                        <span class="material-symbols-outlined icon-filled icon-gold" style="font-size:3rem;">workspace_premium</span>
+                    </div>
+                `;
+                podiumContainer.appendChild(block);
+            }
+
+            // 3rd Place card
+            if (podiumStudents.length > 2) {
+                const s3 = podiumStudents[2];
+                const studentImgHtml = s3.photo ? 
+                    `<img class="w-full h-full object-cover" src="${s3.photo}" alt="${s3.name}"/>` : 
+                    `<span class="material-symbols-outlined text-[#d4aa71]" style="font-size:3rem;display:flex;align-items:center;justify-content:center;height:100%;">person</span>`;
+
+                const block = document.createElement('div');
+                block.className = 'podium-third order-3 md:order-3 podium-bounce flex flex-col items-center group w-full';
+                block.innerHTML = `
+                    <div class="relative mb-4">
+                        <div class="w-24 h-24 rounded-full border-4 border-[#ffddb4]/60 avatar-glow-3 overflow-hidden shadow-lg bg-[#bfc9c3]/20 flex items-center justify-center font-bold text-xl relative z-10">
+                            ${studentImgHtml}
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-[#d4aa71]/70 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold text-base shadow-md border-2 border-white dark:border-[#11221f] z-20">3</div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <h3 class="font-bold text-deep-forest dark:text-white text-base truncate max-w-[150px] mx-auto">${s3.name}</h3>
+                        <div class="flex items-center justify-center gap-1 text-[#d4aa71]">
+                            <span class="material-symbols-outlined text-sm font-bold" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs font-bold">${s3.stars || 0} نجمة</span>
+                        </div>
+                    </div>
+                    <div class="podium-block w-full h-24 bg-[#ffdcc3]/40 dark:bg-black/10 rounded-t-2xl flex items-center justify-center border-x border-t border-[#bfc9c3]/20 shadow-inner group-hover:bg-[#ffdcc3]/60 dark:group-hover:bg-black/25 transition-colors">
+                        <span class="material-symbols-outlined icon-filled icon-bronze" style="font-size:2.5rem;">workspace_premium</span>
+                    </div>
+                `;
+                podiumContainer.appendChild(block);
+            }
+
+            // Render all students in table (starts from rank 1)
+            if (trackStudents.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-on-surface-variant/70">هؤلاء هم جميع الأبطال في لوحة الصدارة حالياً!</td></tr>`;
+            } else {
+                trackStudents.forEach((student, idx) => {
+                    const rank = idx + 1;
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-surface-container-low transition-colors cursor-pointer border-b border-outline-variant';
+                    tr.innerHTML = `
+                        <td class="py-4 px-6 text-center">
+                            <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-sm mx-auto">${rank}</span>
+                        </td>
+                        <td class="py-4 px-6 font-bold text-deep-forest">
+                            ${student.name}
+                        </td>
+                        <td class="py-4 px-6 text-center text-primary font-black">
+                            <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;margin-left:4px;">star</span> ${student.stars || 0}
+                        </td>
+                        <td class="py-4 px-6 text-center text-on-surface-variant">
+                            ${student.spins || 0}
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
