@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقارير مرئية ومعرض الأنشطة | رواد المستقبل</title>
+    <meta name="description" content="شاهد التغطيات المصورة والتقارير المرئية لفعاليات ومعسكرات ومحاضرات برنامج رواد المستقبل.">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/redesign.css">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#003527",
+                        "primary-container": "#064e3b",
+                        "secondary-container": "#fe932c",
+                        "success-green": "#10B981",
+                        "warning-gold": "#FBBF24",
+                        "deep-forest": "#042F2E",
+                        background: "#f8f9ff",
+                        surface: "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-surface-variant": "#404944",
+                    },
+                    fontFamily: {
+                        sans: ["Cairo", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Gallery Filter custom styling */
+        .filter-btn {
+            background-color: #ffffff;
+            border: 1px solid rgba(191, 201, 195, 0.5);
+            color: #404944;
+            font-weight: 600;
+            padding: 8px 24px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #003527;
+            color: #ffffff;
+            border-color: #003527;
+            box-shadow: 0 4px 10px rgba(0, 53, 39, 0.15);
+        }
+
+        /* Dark Theme overrides for filter button */
+        body.dark-theme .filter-btn {
+            background-color: #11221f;
+            border-color: rgba(250, 220, 172, 0.15);
+            color: #cbd5e1;
+        }
+        body.dark-theme .filter-btn:hover, body.dark-theme .filter-btn.active {
+            background-color: #fe932c;
+            color: #0b1c30;
+            border-color: #fe932c;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-background/85 backdrop-blur-md border-b border-[#bfc9c3]/30 shadow-sm transition-all duration-300">
+        <div class="flex justify-between items-center h-20 px-4 md:px-12 max-w-[1280px] mx-auto">
+            
+            <!-- Logo & Brand Name -->
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img class="h-14 w-auto bg-white p-2 rounded-xl border border-[#bfc9c3]/20 shadow-sm" src="images/logo.png" alt="شعار رواد المستقبل">
+                    <span class="font-black text-xl md:text-2xl text-primary">رواد المستقبل</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav id="nav-menu" class="hidden md:flex items-center gap-2">
+                <a href="index.html" class="nav-link font-semibold text-base text-on-surface-variant hover:text-secondary-container transition-colors duration-200 px-4 py-2">الرئيسية</a>
+                <a href="register.html" class="nav-link font-semibold text-base text-on-surface-variant hover:text-secondary-container transition-colors duration-200 px-4 py-2">التسجيل</a>
+                <a href="media.html" class="nav-link font-bold text-base text-primary border-b-2 border-secondary-container pb-1 px-4">تقارير مرئية</a>
+                
+                <!-- Mobile only login button helper (inside drawer) -->
+                <a href="login.html" class="md:hidden w-full bg-primary text-white py-3.5 rounded-xl font-bold text-center mt-6 block hover:bg-primary-container transition-all">تسجيل الدخول</a>
+            </nav>
+
+            <!-- Login Button & Hamburger Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="login.html" class="hidden md:inline-flex bg-primary text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-primary-container hover:shadow-md hover:scale-[1.02] active:scale-95 transition-all">
+                    تسجيل الدخول
+                </a>
+                
+                <!-- Hamburger Toggle Button -->
+                <button id="menu-toggle" class="md:hidden text-2xl text-primary focus:outline-none p-2 rounded-xl hover:bg-black/5 active:scale-95 transition-all">
+                    ☰
+                </button>
+            </div>
+            
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+        <!-- Page Title Header -->
+        <section class="relative min-h-[220px] flex items-center justify-center hero-mesh overflow-hidden py-10 px-4 text-center">
+            <div class="relative z-10 max-w-4xl">
+                <h1 class="text-3xl md:text-5xl font-black text-white mb-3">معرض <span class="text-secondary-container">التقارير المرئية</span></h1>
+                <p class="text-sm md:text-base text-[#cbdbf5]/90 max-w-xl mx-auto leading-relaxed">
+                    شاهد توثيقاً حياً لأنشطة ومخيمات ومحاضرات أبنائنا في برنامج رواد المستقبل.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-12 px-4 md:px-12 max-w-[1280px] mx-auto">
+            
+            <!-- Filter Controls -->
+            <div class="flex justify-center items-center gap-3 mb-10">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="photo">معرض الصور</button>
+                <button class="filter-btn" data-filter="video">تغطيات الفيديو</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Item 1: Camp Activities (Photo) -->
+                <div class="gallery-item photo bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-[16/10.5] overflow-hidden bg-black cursor-zoom-in">
+                        <img src="images/camp_activities.png" alt="الأنشطة الخلوية والمخيمات" class="expandable-img w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">صور الأنشطة</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">الأنشطة الخلوية والمخيمات الكشفية</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">جانب من المعسكر الخلوي لتنمية الاعتماد على النفس والتعايش الإيجابي لطلاب مسار هامات.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Workshops (Photo) -->
+                <div class="gallery-item photo bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-[16/10.5] overflow-hidden bg-black cursor-zoom-in">
+                        <img src="images/workshops.png" alt="ورش عمل تطبيقية" class="expandable-img w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">صور ورش العمل</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">ورش عمل البرمجة والروبوت الذكي</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">صور تبرز تفاعل الطلاب مع ورش العمل التقنية لتنمية التفكير الإبداعي ومهارات المستقبل.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Lectures (Photo) -->
+                <div class="gallery-item photo bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-[16/10.5] overflow-hidden bg-black cursor-zoom-in">
+                        <img src="images/lectures.png" alt="المحاضرات التربوية" class="expandable-img w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">صور المحاضرات</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">المحاضرات التربوية والتوجيه القيمي</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">لقطات من اللقاءات الحوارية التفاعلية الهادفة إلى تعديل السلوك وتعزيز الفكر الواعي.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Group Events (Photo) -->
+                <div class="gallery-item photo bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-[16/10.5] overflow-hidden bg-black cursor-zoom-in">
+                        <img src="images/group_events.png" alt="الفعاليات الجماعية والتطوعية" class="expandable-img w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">صور الفعاليات</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">الفعاليات الجماعية وحفلات التكريم</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">توزيع الجوائز وشهادات التقدير على الرواد المتميزين في ختام مسابقات الفصل الدراسي الأول.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Local Video 1 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/التقرير الختامي للصيفي.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">التقرير الصيفي الختامي</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">اللقاء الختامي وحصاد البرامج الصيفية</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">تغطية شاملة لختام المعسكرات الصيفية وحفلات تكريم الطلاب المتميزين بالبرنامج.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Local Video 2 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/تقرير الفصل الدراسي الثاني.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">حصاد الفصل الدراسي</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">تقرير الفصل الدراسي الثاني</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">ملخص الأنشطة واللقاءات الأسبوعية والرحلات التربوية المنفذة خلال الفصل الدراسي الثاني.</p>
+                    </div>
+                </div>
+
+                <!-- Item 7: Local Video 3 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/تقرير الترم الثاني.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">تغطية الأنشطة</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">ملخص فعاليات وأنشطة الترم الثاني للرواد</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">استعراض سريع لأبرز ورش العمل التطبيقية والمحاضرات القيمية المقدمة خلال الترم الثاني.</p>
+                    </div>
+                </div>
+
+                <!-- Item 8: Local Video 4 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/فديو النجوم.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">حفلات التكريم</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">حفل تكريم الرواد المتميزين (نجوم البرنامج)</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">تغطية كواليس وتوزيع الهدايا والدروع التذكارية على الطلاب المتفوقين دراسياً وسلوكياً بالبرنامج.</p>
+                    </div>
+                </div>
+
+                <!-- Item 9: Local Video 5 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/جاهز.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">ورش العمل والابتكار</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">تقرير جاهز للأنشطة والفعاليات</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">تغطية مرئية شاملة تلخص جاهزية الطلاب والأنشطة والمهارات المنفذة في المقر.</p>
+                    </div>
+                </div>
+
+                <!-- Item 10: Local Video 6 (Video) -->
+                <div class="gallery-item video bg-white rounded-3xl overflow-hidden border border-[#bfc9c3]/30 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="relative aspect-video bg-deep-forest overflow-hidden">
+                        <video controls class="w-full h-full object-cover">
+                            <source src="vedio/أ.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-secondary-container bg-secondary-container/10 px-3 py-1 rounded-full inline-block mb-3">مسيرة الرواد</span>
+                        <h3 class="text-lg font-bold text-primary mb-2">تقرير مسيرة الرواد والبدايات</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">تغطية وثائقية لبدايات الطلاب في مساري قمم وهامات وتطور مهاراتهم التربوية والقيادية.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal Container -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img src="" alt="صورة مكبرة" class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-deep-forest text-[#cbdbf5] pt-16 pb-8 border-t border-white/10 mt-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-4 md:px-12 max-w-[1280px] mx-auto mb-12">
+            <div class="flex flex-col gap-4">
+                <span class="font-extrabold text-2xl text-white mb-2">رواد المستقبل</span>
+                <p class="text-sm text-[#cbdbf5]/80 leading-relaxed">
+                    برنامج تربوي يعنى ببناء الفكر والسلوك وتنمية المهارات لدى الأجيال الناشئة من سن 7 إلى 18 سنة.
+                </p>
+                <div class="flex gap-4 mt-2">
+                    <a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-surface transition-all font-bold" href="https://www.youtube.com/channel/UCdWBSYGZAxj5lT_SwKe-9jg" target="_blank" title="يوتيوب">YT</a>
+                    <a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-surface transition-all font-bold" href="#" title="تويتر">TW</a>
+                    <a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-surface transition-all font-bold" href="#" title="إنستغرام">IG</a>
+                </div>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h3 class="text-base font-bold text-white mb-2">روابط سريعة</h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a class="hover:text-secondary-container transition-colors" href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a class="hover:text-secondary-container transition-colors" href="register.html">تسجيل طالب جديد</a></li>
+                    <li><a class="hover:text-secondary-container transition-colors" href="media.html">التقارير المرئية والمعرض</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h3 class="text-base font-bold text-white mb-2">المسارات</h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a class="hover:text-secondary-container transition-colors" href="register.html?division=qimam">مسار قِمَمْ (الابتدائي)</a></li>
+                    <li><a class="hover:text-secondary-container transition-colors" href="register.html?division=hamat">مسار هَامات (المتوسط/الثانوي)</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h3 class="text-base font-bold text-white mb-2">تواصل معنا</h3>
+                <div class="flex flex-col gap-3 text-sm text-[#cbdbf5]/80">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">location_on</span>
+                        <p>مكة المكرمة - أم الكتاد، مقر الأنشطة الطلابية بجمعية ريادة</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">call</span>
+                        <p>0545818270</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">mail</span>
+                        <p>info@rowad-future.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/5 text-center px-4">
+            <p class="text-xs text-[#cbdbf5]/60">
+                جميع الحقوق محفوظة لبرنامج رواد المستقبل © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Smooth header shadow and styling on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'bg-background/95');
+                header.classList.remove('bg-background/85');
+            } else {
+                header.classList.remove('shadow-md', 'bg-background/95');
+                header.classList.add('bg-background/85');
+            }
+        });
+
+        // Gallery Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.style.display = 'block';
+                    } else if (item.classList.contains(filterValue)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox Modal Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        // Open lightbox when clicking expandable image
+        document.querySelectorAll('.expandable-img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close lightbox
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', () => {
+                lightbox.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        // Close lightbox on click outside image
+        if (lightbox) {
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

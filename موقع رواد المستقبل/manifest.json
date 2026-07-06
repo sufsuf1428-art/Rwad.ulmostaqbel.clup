@@ -1,0 +1,52 @@
+{
+  "name": "رواد المستقبل",
+  "short_name": "رواد المستقبل",
+  "description": "برنامج تربوي يهدف إلى بناء جيل واعٍ ومتميز من خلال الأنشطة التعليمية والتربوية والمهارية.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#065446",
+  "theme_color": "#065446",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/screenshot.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تسجيل طالب",
+      "short_name": "تسجيل",
+      "description": "تسجيل طالب جديد في البرنامج",
+      "url": "./register.html",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تسجيل الدخول",
+      "short_name": "دخول",
+      "description": "تسجيل دخول المشاركين والمنظمين",
+      "url": "./login.html",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | رواد المستقبل</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link class="apple-touch-icon" href="../images/icon-192.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="../css/redesign.css">
+
+    <style>
+        /* Dashboard panel visibility logic */
+        .dashboard-panel {
+            display: none;
+        }
+        .dashboard-panel.active {
+            display: block;
+        }
+
+        /* Sidebar transitions for mobile */
+        @media (max-width: 1024px) {
+            #admin-sidebar {
+                transform: translateX(100%);
+            }
+            #admin-sidebar.active {
+                transform: translateX(0);
+            }
+        }
+
+        /* Sidebar link active state overrides and liquid indicator */
+        .sidebar-link {
+            position: relative;
+            z-index: 10;
+            transition: color 0.28s ease, background-color 0.28s ease;
+        }
+        .sidebar-link.active {
+            background-color: transparent !important;
+            color: #003527 !important;
+            font-weight: 700;
+        }
+        #sidebar-indicator {
+            position: absolute;
+            right: 16px;
+            left: 16px;
+            background-color: #fe932c;
+            border-radius: 12px;
+            transition: top 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05), 
+                        height 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05), 
+                        transform 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05);
+            transform-origin: center center;
+            z-index: 0;
+            box-shadow: 0 4px 12px rgba(254, 147, 44, 0.25);
+        }
+        #sidebar-indicator.moving-down {
+            transform: scaleY(1.18) scaleX(0.93);
+            transform-origin: top center;
+        }
+        #sidebar-indicator.moving-up {
+            transform: scaleY(1.18) scaleX(0.93);
+            transform-origin: bottom center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(191, 201, 195, 0.25);
+        }
+
+        /* Customize scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #003527;
+            border-radius: 4px;
+        }
+
+        .admin-modal {
+            display: none; /* Default hidden */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-modal.show {
+            display: flex !important;
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex flex-col lg:flex-row min-h-screen font-body-md antialiased overflow-x-hidden">
+
+    <!-- Dashboard Splash Screen -->
+    <div id="dashboard-splash" style="position:fixed; top:0; left:0; width:100%; height:100%; background-color:#ffffff; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.6s ease, visibility 0.6s ease; direction:rtl;">
+        <div style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:20px; animation:scaleUp 0.6s ease;">
+            <img src="../images/logo.png" alt="رواد المستقبل" style="height:120px; width:auto; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.05));">
+            <h1 style="font-family:'Cairo', sans-serif; font-size:2rem; font-weight:800; color:#003527; margin:0;">رواد المستقبل</h1>
+            <p style="font-family:'Cairo', sans-serif; font-size:1rem; font-weight:600; color:#fe932c; margin:0;">لوحة تحكم الإدارة</p>
+            <div style="margin-top:15px; width:40px; height:40px; border:4px solid rgba(0,53,39,0.1); border-top-color:#003527; border-radius:50%; animation:spin 0.8s linear infinite;"></div>
+        </div>
+    </div>
+    <style>
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    @keyframes scaleUp {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    </style>
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-primary text-white flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-40">
+        <div class="logo">
+            <a href="../index.html" class="flex items-center gap-2">
+                <img src="../images/logo.png" alt="شعار رواد المستقبل" class="h-10 w-auto bg-white p-1 rounded-lg">
+                <span class="font-bold text-sm text-white hidden sm:inline">رواد المستقبل - الإدارة</span>
+            </a>
+        </div>
+        <button class="text-white focus:outline-none p-2 rounded-xl hover:bg-white/10 transition-all" id="admin-hamburger">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+
+    <div class="flex w-full">
+        <!-- Sidebar -->
+        <aside id="admin-sidebar" class="w-72 bg-surface-container-lowest border-l border-outline-variant fixed lg:sticky top-0 right-0 z-50 lg:z-30 transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-2xl lg:shadow-none h-screen pt-12 lg:pt-0">
+            <div>
+                <!-- Header inside sidebar -->
+                <div class="p-6 border-b border-outline-variant/30 flex flex-col items-center relative">
+                    <img src="../images/logo.png" alt="شعار رواد المستقبل" class="h-14 w-auto bg-white p-1 rounded-xl shadow-sm mb-2">
+                    <h1 class="text-lg font-bold text-primary">رواد المستقبل</h1>
+                    <p class="text-[10px] text-on-surface-variant font-bold">لوحة تحكم المشرف</p>
+                    
+                    <!-- Close button for mobile sidebar -->
+                    <button class="lg:hidden absolute left-4 top-4 text-primary p-1.5 hover:bg-black/5 rounded-xl" onclick="document.getElementById('admin-sidebar').classList.remove('active')">
+                        <span class="material-symbols-outlined text-xl">close</span>
+                    </button>
+                </div>
+                
+                <!-- Menu -->
+                <nav class="p-4 space-y-1.5 sidebar-menu text-right relative">
+                    <!-- Floating Liquid Active Indicator -->
+                    <div id="sidebar-indicator"></div>
+
+                    <div class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-home">
+                        <span class="material-symbols-outlined text-lg">monitoring</span> الإحصائيات العامة
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-registrations">
+                        <span class="material-symbols-outlined text-lg">group</span> الطلاب المسجلون
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-organizers">
+                        <span class="material-symbols-outlined text-lg">shield</span> المنظمون والقبول
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-surveys">
+                        <span class="material-symbols-outlined text-lg">quiz</span> إدارة الاستبيانات
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-attendance">
+                        <span class="material-symbols-outlined text-lg">calendar_today</span> دفتر التحضير اليومي
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-wheel">
+                        <span class="material-symbols-outlined text-lg">casino</span> عجلة الحظ للمشرف
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-leaderboard">
+                        <span class="material-symbols-outlined text-lg">emoji_events</span> ترتيب ولوحة الصدارة
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-announcements">
+                        <span class="material-symbols-outlined text-lg">campaign</span> إدارة الإعلانات
+                    </div>
+                    <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer transition-all duration-200 font-bold" data-target="panel-settings">
+                        <span class="material-symbols-outlined text-lg">settings</span> إعدادات التسجيل والموقع
+                    </div>
+                    
+                    <div style="height:1px; background:rgba(0,0,0,0.06); margin:8px 16px;"></div>
+                    
+                    <a href="../organizer.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 text-primary hover:text-primary-dark cursor-pointer transition-all duration-200 font-bold border border-primary/10 mt-1">
+                        <span class="material-symbols-outlined text-lg text-secondary-container">dashboard</span> لوحة شاشات المنظمين
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Footer inside sidebar -->
+            <div class="p-4 border-t border-outline-variant/30">
+                <button class="w-full bg-rose-50 hover:bg-rose-100 text-[#dc2626] font-bold py-3 px-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2" id="admin-logout-btn">
+                    <span class="material-symbols-outlined text-lg">logout</span> تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow min-h-screen p-margin-mobile md:p-margin-desktop overflow-x-hidden text-right lg:max-w-[calc(100%-288px)] w-full" id="admin-main-content">
+            
+            <!-- Desktop Header -->
+            <header class="hidden lg:flex items-center justify-between mb-8 pb-6 border-b border-outline-variant/30">
+                <div>
+                    <h1 id="admin-welcome-title" class="font-headline-lg text-headline-lg text-primary mb-1">مرحباً بك في لوحة الإدارة</h1>
+                    <p class="text-xs text-on-surface-variant/80 font-bold">تتم مزامنة هذه البيانات محلياً مع متصفحك عبر قاعدة البيانات الآمنة.</p>
+                </div>
+                
+                <div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-secondary-container text-primary font-bold text-lg flex items-center justify-center transition-all duration-300">A</div>
+                    <div class="text-right">
+                        <div class="font-bold text-primary text-sm">المشرف العام</div>
+                        <div class="text-[10px] text-on-surface-variant font-bold">مدير النظام</div>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- ═══════════ STATS CHARTS GRID (always visible) ═══════════ -->
+            <div id="stats-charts-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 mb-8">
+                
+                <!-- Donut Chart Card: Total Registrations -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-primary to-primary-container"></div>
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+                        <svg viewBox="0 0 44 44" class="w-16 h-16 sm:w-20 sm:h-20 -rotate-90">
+                            <circle cx="22" cy="22" r="18" fill="none" stroke="#e5eeff" stroke-width="4"/>
+                            <circle id="chart-total-ring" cx="22" cy="22" r="18" fill="none" stroke="#003527" stroke-width="4" stroke-linecap="round"
+                                stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="stat-total-regs" class="text-base sm:text-lg font-black text-primary leading-none">0</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">إجمالي المسجلين</p>
+                </div>
+
+                <!-- Donut Chart Card: Qimam Registrations -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-secondary-container to-secondary"></div>
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+                        <svg viewBox="0 0 44 44" class="w-16 h-16 sm:w-20 sm:h-20 -rotate-90">
+                            <circle cx="22" cy="22" r="18" fill="none" stroke="#fff3e0" stroke-width="4"/>
+                            <circle id="chart-qimam-ring" cx="22" cy="22" r="18" fill="none" stroke="#fe932c" stroke-width="4" stroke-linecap="round"
+                                stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="stat-qimam-regs" class="text-base sm:text-lg font-black text-secondary-container leading-none">0</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">مسجلو قِمَم</p>
+                </div>
+
+                <!-- Donut Chart Card: Hamat Registrations -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-primary-container to-primary"></div>
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+                        <svg viewBox="0 0 44 44" class="w-16 h-16 sm:w-20 sm:h-20 -rotate-90">
+                            <circle cx="22" cy="22" r="18" fill="none" stroke="#e5eeff" stroke-width="4"/>
+                            <circle id="chart-hamat-ring" cx="22" cy="22" r="18" fill="none" stroke="#064e3b" stroke-width="4" stroke-linecap="round"
+                                stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="stat-hamat-regs" class="text-base sm:text-lg font-black text-primary leading-none">0</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">مسجلو هَامات</p>
+                </div>
+
+                <!-- Donut Chart Card: Confirmed Qimam -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-success-green to-success-green/60"></div>
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+                        <svg viewBox="0 0 44 44" class="w-16 h-16 sm:w-20 sm:h-20 -rotate-90">
+                            <circle cx="22" cy="22" r="18" fill="none" stroke="#d1fae5" stroke-width="4"/>
+                            <circle id="chart-qimam-sub-ring" cx="22" cy="22" r="18" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"
+                                stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="stat-qimam-subscribers" class="text-base sm:text-lg font-black text-success-green leading-none">0</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">مؤكدو قِمَم</p>
+                </div>
+
+                <!-- Donut Chart Card: Confirmed Hamat -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-warning-gold to-warning-gold/60"></div>
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+                        <svg viewBox="0 0 44 44" class="w-16 h-16 sm:w-20 sm:h-20 -rotate-90">
+                            <circle cx="22" cy="22" r="18" fill="none" stroke="#fef3c7" stroke-width="4"/>
+                            <circle id="chart-hamat-sub-ring" cx="22" cy="22" r="18" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"
+                                stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="stat-hamat-subscribers" class="text-base sm:text-lg font-black text-warning-gold leading-none">0</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">مؤكدو هَامات</p>
+                </div>
+
+                <!-- Revenue Card: Qimam -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-secondary-container/80 to-secondary-container"></div>
+                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-secondary-container/10 border-4 border-secondary-container/30 flex items-center justify-center mt-1 text-primary">
+                        <span class="material-symbols-outlined text-xl sm:text-2xl icon-orange icon-filled">paid</span>
+                    </div>
+                    <div class="text-center">
+                        <span id="stat-qimam-revenue" class="block text-xs sm:text-sm font-black text-secondary-container leading-tight">0 ر.س</span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">رسوم قِمَم</p>
+                </div>
+
+                <!-- Revenue Card: Hamat -->
+                <div class="bg-surface-container-lowest rounded-2xl p-3 sm:p-4 shadow-sm border border-outline-variant/20 flex flex-col items-center gap-2 relative overflow-hidden group hover:shadow-md transition-all">
+                    <div class="absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-l from-primary/80 to-primary"></div>
+                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-primary/10 border-4 border-primary/30 flex items-center justify-center mt-1 text-primary">
+                        <span class="material-symbols-outlined text-xl sm:text-2xl icon-teal icon-filled">payments</span>
+                    </div>
+                    <div class="text-center">
+                        <span id="stat-hamat-revenue" class="block text-xs sm:text-sm font-black text-primary leading-tight">0 ر.س</span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-on-surface-variant font-bold text-center leading-tight">رسوم هَامات</p>
+                </div>
+
+            </div>
+
+            <!-- ================= PANEL: HOME ================= -->
+            <div class="dashboard-panel panel-home active space-y-6" id="panel-home">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Quick Links Card -->
+                    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-primary font-bold text-base mb-6 text-right flex items-center gap-2 border-b border-outline-variant/15 pb-4">
+                                <span class="material-symbols-outlined">grid_view</span>
+                                <span>روابط سريعة</span>
+                            </h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="switchPanel('panel-leaderboard')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-secondary-container">trophy</span>
+                                    <span class="text-xs font-bold text-on-surface">ترتيب الطلاب</span>
+                                </button>
+                                <button onclick="switchPanel('panel-registrations')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-primary">group</span>
+                                    <span class="text-xs font-bold text-on-surface">إدارة الطلاب</span>
+                                </button>
+                                <button onclick="switchPanel('panel-wheel')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-primary">casino</span>
+                                    <span class="text-xs font-bold text-on-surface">عجلة الحظ</span>
+                                </button>
+                                <button onclick="switchPanel('panel-attendance')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-primary">event_available</span>
+                                    <span class="text-xs font-bold text-on-surface">التحضير اليومي</span>
+                                </button>
+                                <button onclick="switchPanel('panel-surveys')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-primary">edit_document</span>
+                                    <span class="text-xs font-bold text-on-surface">إنشاء استبيان</span>
+                                </button>
+                                <button onclick="switchPanel('panel-organizers')" class="flex flex-col items-center justify-center p-4 bg-surface-container-low border border-outline-variant/30 rounded-xl hover:bg-primary/10 hover:text-primary transition-all gap-2">
+                                    <span class="material-symbols-outlined text-2xl text-primary">security</span>
+                                    <span class="text-xs font-bold text-on-surface">المنظمون</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Status Card -->
+                    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-primary font-bold text-base mb-6 text-right flex items-center gap-2 border-b border-outline-variant/15 pb-4">
+                                <span class="material-symbols-outlined text-secondary-container">bolt</span>
+                                <span>حالة النظام</span>
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-success-green" id="status-dot-reg"></span>
+                                        <span class="text-sm font-bold text-on-surface">التسجيل</span>
+                                    </div>
+                                    <span id="status-badge-reg" class="bg-success-green/10 text-success-green text-xs font-black px-3.5 py-1.5 rounded-lg">التسجيل متاح</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-gray-400" id="status-dot-leaderboard"></span>
+                                        <span class="text-sm font-bold text-on-surface">الترتيب العام</span>
+                                    </div>
+                                    <span id="status-badge-leaderboard" class="bg-gray-150 text-gray-600 text-xs font-black px-3.5 py-1.5 rounded-lg">معطل</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-success-green" id="status-dot-stars"></span>
+                                        <span class="text-sm font-bold text-on-surface">إخفاء النجوم</span>
+                                    </div>
+                                    <span id="status-badge-stars" class="bg-success-green/10 text-success-green text-xs font-black px-3.5 py-1.5 rounded-lg">مفعل</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="switchPanel('panel-settings')" class="w-full bg-surface-container-low hover:bg-primary/10 border border-outline-variant/30 text-primary font-bold py-3.5 px-4 rounded-xl shadow-sm transition-all duration-200 mt-6 flex items-center justify-center gap-2 text-sm">
+                            <span class="material-symbols-outlined text-sm">settings</span>
+                            <span>إعدادات النظام</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Tracks Distribution Card -->
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <h3 class="text-primary font-bold text-base mb-6 text-right flex items-center gap-2 border-b border-outline-variant/15 pb-4">
+                        <span class="material-symbols-outlined">schedule</span>
+                        <span>توزيع المسارات</span>
+                    </h3>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                        <!-- Donut Chart -->
+                        <div class="relative w-44 h-44 flex-shrink-0">
+                            <svg viewBox="0 0 44 44" class="w-44 h-44 -rotate-90">
+                                <circle cx="22" cy="22" r="18" fill="none" stroke="#e5eeff" stroke-width="4"/>
+                                <!-- Hamat Segment (green) -->
+                                <circle id="dist-hamat-ring" cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"
+                                    stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                                <!-- Qimam Segment (orange) -->
+                                <circle id="dist-qimam-ring" cx="22" cy="22" r="18" fill="none" stroke="#fe932c" stroke-width="4" stroke-linecap="round"
+                                    stroke-dasharray="113" stroke-dashoffset="113" style="transition: stroke-dashoffset 1.2s ease-in-out;"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                <span id="dist-total-val" class="text-3xl font-black text-primary leading-none">0</span>
+                                <span class="text-[10px] text-on-surface-variant font-bold mt-1">إجمالي</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bars -->
+                        <div class="w-full max-w-md space-y-6">
+                            <!-- Qimam Progress -->
+                            <div class="space-y-2 text-right">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#fe932c]"></span>
+                                        <span class="text-on-surface">مسار قمم (ابتدائي)</span>
+                                    </div>
+                                    <span id="dist-qimam-text" class="text-[#fe932c] font-black">0 طالب</span>
+                                </div>
+                                <div class="w-full bg-surface-container-low rounded-full h-3 overflow-hidden">
+                                    <div id="dist-qimam-bar" class="bg-[#fe932c] h-3 rounded-full" style="width: 0%; transition: width 1.2s ease-in-out;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hamat Progress -->
+                            <div class="space-y-2 text-right">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+                                        <span class="text-on-surface">مسار هامات (متوسط/ثانوي)</span>
+                                    </div>
+                                    <span id="dist-hamat-text" class="text-[#10b981] font-black">0 طلاب</span>
+                                </div>
+                                <div class="w-full bg-surface-container-low rounded-full h-3 overflow-hidden">
+                                    <div id="dist-hamat-bar" class="bg-[#10b981] h-3 rounded-full" style="width: 0%; transition: width 1.2s ease-in-out;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ================= PANEL: REGISTRATIONS ================= -->
+            <div class="dashboard-panel panel-registrations" id="panel-registrations">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-outline-variant/15 pb-4">
+                        <h2 class="font-headline-md text-headline-md text-primary font-black">إدارة طلبات الطلاب المسجلين</h2>
+                        <div class="flex gap-2">
+                            <button class="bg-[#003527] text-white hover:bg-[#064e3b] font-bold px-5 py-2.5 rounded-xl transition-all shadow hover:shadow-md active:scale-95 flex items-center gap-2 text-sm" id="admin-sync-sheets-btn" onclick="syncSheetsFromAdmin()">
+                                <span class="material-symbols-outlined text-sm">sync</span>
+                                <span>مزامنة مع Excel (جوجل شيت)</span>
+                            </button>
+                            <button class="bg-secondary-container text-primary font-bold px-5 py-2.5 rounded-xl transition-all shadow hover:shadow-md active:scale-95 flex items-center gap-2 text-sm" id="export-registrations-btn">
+                                <span class="material-symbols-outlined text-sm">download</span>
+                                <span>تصدير إلى Excel (CSV)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <div class="flex-grow">
+                            <input type="text" id="reg-search" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-semibold" placeholder="🔍 ابحث باسم الطالب أو رقم الهاتف...">
+                        </div>
+                        <div class="flex gap-4">
+                            <select id="reg-filter-division" class="px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-bold">
+                                <option value="">كل المسارات</option>
+                                <option value="قمم">مسار قمم (ابتدائي)</option>
+                                <option value="هامات">مسار هامات (متوسط/ثانوي)</option>
+                            </select>
+                            <select id="reg-filter-stage" class="px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-bold">
+                                <option value="">كل المراحل</option>
+                                <option value="ابتدائي">ابتدائي</option>
+                                <option value="متوسط">متوسط</option>
+                                <option value="ثانوي">ثانوي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                        <table class="w-full text-right border-collapse min-w-[1200px]" id="registrations-table">
+                            <thead>
+                                <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="name">الاسم الرباعي ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="age">العمر ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="stage">المرحلة الدراسية ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="residence">السكن/الحي ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="studentPhone">جوال الطالب ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="parentPhone">جوال ولي الأمر ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="healthIssues">مشاكل صحية ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="division">المسار ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="isConfirmed">تأكيد الاشتراك ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="activationCode">كود التفعيل ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="paidAmount">المبلغ المدفوع ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="isPaid">حالة الدفع ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="notes">الملاحظات ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="rank">الترتيب ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="stars">النجوم ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="spins">اللفات ↕</th>
+                                    <th class="p-4 cursor-pointer hover:bg-primary-container" data-sort="attendanceDays">أيام الحضور ↕</th>
+                                    <th class="p-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registrations-table-body" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                <!-- Injected dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: ORGANIZERS ================= -->
+            <div class="dashboard-panel panel-organizers" id="panel-organizers">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4">إدارة المنظمين والقبول والصلاحيات</h2>
+                    
+                    <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                        <table class="w-full text-right border-collapse min-w-[900px]" id="organizers-table">
+                            <thead>
+                                <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                    <th class="p-4">اسم المنظم</th>
+                                    <th class="p-4">البريد الإلكتروني</th>
+                                    <th class="p-4">الحالة</th>
+                                    <th class="p-4">صلاحية: نجوم قمم</th>
+                                    <th class="p-4">صلاحية: نجوم هامات</th>
+                                    <th class="p-4">صلاحية: القبول والتسجيل</th>
+                                    <th class="p-4">صلاحية: الاستبيانات</th>
+                                    <th class="p-4 text-center">تحضير قمم</th>
+                                    <th class="p-4 text-center">تحضير هامات</th>
+                                    <th class="p-4 text-center">إصدار الإعلانات</th>
+                                    <th class="p-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="organizers-table-body" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: SURVEYS ================= -->
+            <div class="dashboard-panel panel-surveys" id="panel-surveys">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <!-- Create Survey Form -->
+                    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">add_box</span>
+                            <span>إنشاء استبيان جديد للمشاركين</span>
+                        </h3>
+                        <form id="admin-create-survey-form" onsubmit="adminCreateSurvey(event)" class="space-y-4 text-right">
+                            <div>
+                                <label class="block text-xs font-bold text-primary mb-2">عنوان الاستبيان <span>*</span></label>
+                                <input type="text" id="admin-survey-title" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: استبيان تقييم المرحلة الأولى من البرنامج" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-primary mb-2">مدة صلاحية الاستبيان بالدقائق <span>*</span></label>
+                                <input type="number" id="admin-survey-duration" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: 60" min="1" required>
+                            </div>
+                            
+                            <div id="admin-survey-questions-build-container" class="space-y-4 pt-4 border-t border-outline-variant/15 text-right">
+                                <h4 class="text-primary font-bold text-sm mb-2">الأسئلة:</h4>
+                                <!-- Questions built here -->
+                            </div>
+
+                            <button type="button" class="w-full bg-primary-bg hover:bg-primary-bg/80 text-primary font-bold py-3 px-4 rounded-xl border border-dashed border-primary/20 transition-all duration-200 flex items-center justify-center gap-2 text-sm" onclick="adminAddNewQuestionToSurvey()">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                                <span>إضافة سؤال</span>
+                            </button>
+                            <button type="submit" class="w-full bg-secondary-container text-primary font-bold py-3.5 px-4 rounded-xl shadow hover:shadow-md transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 text-sm">
+                                <span class="material-symbols-outlined text-sm">rocket_launch</span>
+                                <span>إصدار الاستبيان للطلاب</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Existing Surveys list & responses -->
+                    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">analytics</span>
+                            <span>الاستبيانات المصدرة والنتائج</span>
+                        </h3>
+                        <div id="admin-surveys-stats-container" class="space-y-4">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Survey responses detail wrapper -->
+                <div id="admin-survey-details-view-box" class="mt-8"></div>
+            </div>
+
+            <!-- ================= PANEL: ATTENDANCE ================= -->
+            <div class="dashboard-panel panel-attendance" id="panel-attendance">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-outline-variant/15 pb-4">
+                        <h2 class="font-headline-md text-headline-md text-primary font-bold">📅 دفتر التحضير والغياب اليومي</h2>
+                        <div class="flex gap-3">
+                            <button class="bg-primary hover:bg-primary/95 text-white font-bold px-5 py-2.5 rounded-xl transition-all shadow hover:shadow-md active:scale-95 flex items-center gap-2 text-sm" id="admin-save-attendance-btn" onclick="saveAdminAttendance()">
+                                <span class="material-symbols-outlined text-sm">save</span>
+                                <span>حفظ التحضير</span>
+                            </button>
+                            <button class="bg-secondary-container text-primary font-bold px-5 py-2.5 rounded-xl transition-all shadow hover:shadow-md active:scale-95 flex items-center gap-2 text-sm" id="export-attendance-btn">
+                                <span class="material-symbols-outlined text-sm">download</span>
+                                <span>تصدير سجل التحضير</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Program Switcher Tabs -->
+                    <div class="flex gap-2 p-1 bg-surface-container rounded-xl mb-6 max-w-md" id="admin-attendance-program-tabs">
+                        <button class="flex-1 py-3 text-sm font-bold rounded-lg transition-all duration-200 bg-white text-primary shadow" id="admin-att-tab-qimam" onclick="switchAdminAttendanceTab('قمم')">
+                            مسار قِمَمْ <span class="material-symbols-outlined text-xs align-middle icon-gold icon-filled">star</span>
+                        </button>
+                        <button class="flex-1 py-3 text-sm font-bold rounded-lg transition-all duration-200 text-on-surface-variant hover:text-primary" id="admin-att-tab-hamat" onclick="switchAdminAttendanceTab('هامات')">
+                            مسار هَامات <span class="material-symbols-outlined text-xs align-middle icon-gold icon-filled">emoji_events</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Date selector and summary -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 p-4 bg-primary-bg rounded-xl border border-outline-variant/20">
+                        <div class="flex items-center gap-3">
+                            <label for="admin-attendance-date" class="font-bold text-primary text-sm">اختر التاريخ:</label>
+                            <input type="date" id="admin-attendance-date" class="px-4 py-2 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold">
+                        </div>
+                        <div class="flex gap-6 font-bold text-xs md:text-sm text-primary" id="admin-attendance-summary">
+                            <span>الحاضرين: <span id="admin-att-present-count" class="font-black text-secondary">0</span></span>
+                            <span>الغائبين: <span id="admin-att-absent-count" class="font-black text-error">0</span></span>
+                            <span>نسبة الحضور: <span id="admin-att-ratio" class="font-black text-secondary">0%</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Table -->
+                    <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                        <table class="w-full text-right border-collapse min-w-[700px]" id="admin-attendance-table">
+                            <thead>
+                                <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                    <th class="p-4">اسم الطالب</th>
+                                    <th class="p-4">المسار</th>
+                                    <th class="p-4">المرحلة</th>
+                                    <th class="p-4">حالة الحضور</th>
+                                    <th class="p-4">سُجل بواسطة</th>
+                                    <th class="p-4">تاريخ التسجيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-attendance-tbody" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: WHEEL ================= -->
+            <div class="dashboard-panel panel-wheel" id="panel-wheel">
+                <div class="max-w-xl mx-auto">
+                    <!-- Wheel UI -->
+                    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border-t-8 border-primary border border-outline-variant/20 relative overflow-hidden">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">casino</span>
+                            <span>عجلة الحظ للمشاركين</span>
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-spin-student-select" class="block text-xs font-bold text-primary mb-2">اختر الطالب المستهدف <span>*</span></label>
+                                <div class="relative w-full mb-3">
+                                    <input type="text" id="admin-spin-student-search" class="w-full pl-4 pr-10 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold text-right" placeholder="اكتب اسم الطالب للبحث السريع..." oninput="loadAdminWheelStudents(this.value)">
+                                    <span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant text-lg">search</span>
+                                </div>
+                                <select id="admin-spin-student-select" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-bold" onchange="onAdminStudentSelectChange()">
+                                    <option value="" disabled selected>اختر طالباً من القائمة</option>
+                                </select>
+                            </div>
+
+                            <div id="admin-selected-student-stats" class="p-4 bg-primary-bg rounded-2xl border border-outline-variant/20 hidden">
+                                <h4 class="text-primary font-bold text-sm mb-2" id="admin-selected-student-name">--</h4>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-on-surface-variant">
+                                    <p>المسار: <strong id="admin-selected-student-div">--</strong></p>
+                                    <p>النجوم: <strong id="admin-selected-student-stars">0</strong> <span class="material-symbols-outlined text-xs align-middle icon-gold icon-filled">star</span></p>
+                                    <p>اللفات: <strong id="admin-selected-student-spins">0</strong> <span class="material-symbols-outlined text-xs align-middle icon-teal icon-filled">casino</span></p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-3 pt-4">
+                                <button id="admin-go-to-wheel-btn" class="w-full bg-secondary-container text-primary font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow hover:shadow-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm" disabled onclick="goToAdminWheelPage()">
+                                    <span>الانتقال لصفحة العجلة <span class="material-symbols-outlined text-sm align-middle icon-filled">casino</span></span>
+                                </button>
+                                <a href="../edit-wheel.html" class="w-full bg-white hover:bg-gray-50 border border-outline-variant/40 text-on-surface-variant hover:text-primary font-bold py-3 px-6 rounded-xl transition-all duration-200 text-center flex items-center justify-center gap-2 shadow-sm text-sm">
+                                    <span><span class="material-symbols-outlined text-sm align-middle">settings</span> تعديل قيم وجوائز العجلة</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: LEADERBOARD ================= -->
+            <div class="dashboard-panel panel-leaderboard" id="panel-leaderboard">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-xl icon-gold icon-filled">emoji_events</span>
+                        <span>الترتيب العام للطلاب حسب عدد النجوم</span>
+                    </h2>
+                    
+                    <!-- Podium for top 3 -->
+                    <div class="podium-wrapper flex justify-center items-end gap-6 mb-8 pt-10" id="admin-leaderboard-podium">
+                        <!-- Dynamic rendering -->
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 p-4 bg-primary-bg rounded-2xl border border-outline-variant/20">
+                        <div class="flex-grow w-full relative">
+                            <input type="text" id="admin-leaderboard-search" class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold text-right" placeholder="البحث باسم الطالب..." oninput="filterAdminLeaderboard()">
+                            <span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant text-lg">search</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="bg-primary text-white font-bold px-4 py-2.5 rounded-xl text-xs active" id="btn-admin-lbl-all" onclick="setAdminLeaderboardFilter('all')">الجميع</button>
+                            <button class="bg-white hover:bg-gray-50 border border-outline-variant/40 text-on-surface-variant hover:text-primary font-bold px-4 py-2.5 rounded-xl text-xs" id="btn-admin-lbl-qimam" onclick="setAdminLeaderboardFilter('قمم')">مسار قمم <span class="material-symbols-outlined text-xs align-middle icon-gold icon-filled">star</span></button>
+                            <button class="bg-white hover:bg-gray-50 border border-outline-variant/40 text-on-surface-variant hover:text-primary font-bold px-4 py-2.5 rounded-xl text-xs" id="btn-admin-lbl-hamat" onclick="setAdminLeaderboardFilter('هامات')">مسار هامات <span class="material-symbols-outlined text-xs align-middle icon-teal icon-filled">emoji_events</span></button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                        <table class="w-full text-right border-collapse min-w-[600px]" id="admin-leaderboard-table">
+                            <thead>
+                                <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                    <th class="p-4 text-center w-24">الترتيب</th>
+                                    <th class="p-4">اسم الطالب</th>
+                                    <th class="p-4">المسار</th>
+                                    <th class="p-4">المرحلة</th>
+                                    <th class="p-4 text-center w-32">النجوم <span class="material-symbols-outlined text-xs align-middle icon-gold icon-filled">star</span></th>
+                                    <th class="p-4 text-center w-32">اللفات <span class="material-symbols-outlined text-xs align-middle icon-teal icon-filled">casino</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-leaderboard-tbody" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: SETTINGS ================= -->
+            <div class="dashboard-panel panel-settings" id="panel-settings">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4">إعدادات موقع وتطبيق رواد المستقبل</h2>
+                    
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        <!-- Right settings form column -->
+                        <div class="xl:col-span-2 space-y-6">
+                            <div class="border border-outline-variant/20 rounded-2xl p-6 space-y-6">
+                                <h3 class="text-primary font-bold text-lg mb-4 border-b border-outline-variant/15 pb-2">بوابة التسجيل للطلاب</h3>
+                                
+                                <!-- Toggle Status -->
+                                <div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+                                    <div>
+                                        <span class="block text-sm font-bold text-primary">تفعيل التسجيل العام للطلاب</span>
+                                        <span class="text-xs text-on-surface-variant font-semibold">فتح أو إغلاق استمارة التسجيل على الصفحة الرئيسية والموقع العام.</span>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="settings-reg-status-checkbox" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+                                    </label>
+                                </div>
+
+                                <!-- Toggle Leaderboard -->
+                                <div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+                                    <div>
+                                        <span class="block text-sm font-bold text-primary">تفعيل وإظهار الترتيب العام للطلاب</span>
+                                        <span class="text-xs text-on-surface-variant font-semibold">إظهار أو إخفاء لوحة الصدارة وتصنيف الطلاب بالنجوم على شاشات المنظمين والمشاركين.</span>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="settings-leaderboard-checkbox" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+                                    </label>
+                                </div>
+
+                                <!-- Toggle Stars visibility for participants -->
+                                <div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+                                    <div>
+                                        <span class="block text-sm font-bold text-primary">إخفاء عدد النجوم في لوحة الطلاب</span>
+                                        <span class="text-xs text-on-surface-variant font-semibold">عند التفعيل، سيتم إخفاء رصيد النجوم في صفحة المشاركين واستبدالها بعبارة "مخفي".</span>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="settings-hide-stars-checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+                                    </label>
+                                </div>
+
+                                <!-- Instruction warning -->
+                                <div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 text-primary text-xs md:text-sm leading-relaxed flex gap-2">
+                                    <span class="material-symbols-outlined text-sm font-bold">info</span>
+                                    <div>
+                                        <strong>ملاحظة هامة للمسؤول:</strong>
+                                        <p class="mt-1 text-[11px] text-on-surface-variant/80 font-bold">عند إغلاق التسجيل، سيتم تحويل الزوار على صفحة التسجيل إلى رسالة اعتذار وتعطيل استمارة التعبئة تلقائياً لمنع إدخال بيانات جديدة خارج فترة القبول.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end pt-4 border-t border-outline-variant/15">
+                                    <button class="bg-primary hover:bg-primary/95 text-white font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition-all text-sm" id="save-settings-btn">حفظ الإعدادات 💾</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Left settings info column -->
+                        <div class="border-2 border-dashed border-outline-variant/50 rounded-3xl p-6 bg-surface-container-low flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-primary font-bold text-base mb-3">دليل لوحة التحكم التجريبية</h3>
+                                <p class="text-xs text-on-surface-variant leading-relaxed font-bold mb-3">لوحة تحكم "رواد المستقبل" تعمل بالكامل بدون الحاجة لخادم خلفي (Serverless) لتسهيل العرض التجريبي والسرعة.</p>
+                                <p class="text-xs text-on-surface-variant leading-relaxed font-bold mb-3">تُحفظ كافة التغييرات على المسجلين وإعدادات التسجيل في الـ <strong>IndexedDB</strong> لمتصفحك الحالي، مما يعني بقاء التعديلات حتى بعد إعادة تحميل الصفحة.</p>
+                                <p class="text-xs text-on-surface-variant leading-relaxed font-bold">لتصفير البيانات بالكامل والعودة لوضع البداية الأصلي، يمكنك استخدام زر تصفير البيانات أدناه:</p>
+                            </div>
+                            <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 shadow active:scale-[0.98] mt-6 text-xs" id="reset-database-btn">
+                                ⚠️ إعادة تهيئة قاعدة البيانات المحلية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manage Registration Form Questions Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 mt-8 space-y-4">
+                        <div class="flex justify-between items-center border-b border-outline-variant/15 pb-4">
+                            <h3 class="text-base md:text-lg font-black text-primary">📋 تخصيص أسئلة استمارة التسجيل الإضافية</h3>
+                            <button class="bg-secondary-container text-primary font-bold text-xs md:text-sm px-4 py-2 rounded-xl transition-all shadow hover:shadow-md" onclick="openAddQuestionModal()">
+                                إضافة سؤال جديد ＋
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                            <table class="w-full text-right border-collapse min-w-[700px]">
+                                <thead>
+                                    <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                        <th class="p-4">نص السؤال</th>
+                                        <th class="p-4">نوع الإجابة</th>
+                                        <th class="p-4">الخيارات المتاحة</th>
+                                        <th class="p-4 text-center">إجباري؟</th>
+                                        <th class="p-4 text-center">الحالة</th>
+                                        <th class="p-4">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-questions-tbody" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                    <!-- Injected dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Manage Registration Popup Announcement Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 mt-8 space-y-4">
+                        <h3 class="text-base md:text-lg font-black text-primary border-b border-outline-variant/15 pb-4">📢 الإعلان المنبثق لاستمارة التسجيل (Popup)</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="settings-popup-enabled" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+                                </label>
+                                <span class="font-bold text-primary text-sm">تفعيل ظهور الإعلان المنبثق للطلاب عند فتح صفحة التسجيل</span>
+                            </div>
+                            
+                            <div>
+                                <label for="settings-popup-title" class="block text-xs font-bold text-primary mb-2">عنوان الإعلان</label>
+                                <input type="text" id="settings-popup-title" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: تنويه هام بخصوص مواعيد البداية والقبول">
+                            </div>
+                            
+                            <div>
+                                <label for="settings-popup-content" class="block text-xs font-bold text-primary mb-2">محتوى الإعلان (يدعم الأسطر المتعددة)</label>
+                                <textarea id="settings-popup-content" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold h-32 text-right" placeholder="اكتب التعليمات أو الإعلان هنا..."></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end pt-4 border-t border-outline-variant/15">
+                                <button class="bg-primary hover:bg-primary/95 text-white font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition-all text-sm" id="save-popup-settings-btn">حفظ إعدادات المنبثقة 💾</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program Capacity Limits Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 mt-8 space-y-4">
+                        <h3 class="text-base md:text-lg font-black text-primary border-b border-outline-variant/15 pb-4">🚫 سعة البرامج والتسجيل التلقائي (الحد الأقصى)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="settings-qimam-limit" class="block text-xs font-bold text-primary mb-2">الحد الأقصى لمسار قِمَمْ (الابتدائي)</label>
+                                <input type="number" id="settings-qimam-limit" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: 50 (اتركه فارغاً ليكون غير محدود)" min="0">
+                            </div>
+                            <div>
+                                <label for="settings-hamat-limit" class="block text-xs font-bold text-primary mb-2">الحد الأقصى لمسار هَامات (المتوسط/ثانوي)</label>
+                                <input type="number" id="settings-hamat-limit" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: 50 (اتركه فارغاً ليكون غير محدود)" min="0">
+                            </div>
+                            <div class="md:col-span-2 flex justify-end pt-4 border-t border-outline-variant/15">
+                                <button class="bg-primary hover:bg-primary/95 text-white font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition-all text-sm" id="save-limits-settings-btn">حفظ حدود التسجيل 💾</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Registration Policy/Acknowledgment Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 mt-8 space-y-4">
+                        <h3 class="text-base md:text-lg font-black text-primary border-b border-outline-variant/15 pb-4">📝 إدارة بنود الإقرار وشروط التسجيل</h3>
+                        <div class="space-y-4 text-right">
+                            <div>
+                                <label for="settings-policy-title" class="block text-xs font-bold text-primary mb-2">عنوان قائمة الشروط</label>
+                                <input type="text" id="settings-policy-title" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: شروط وبنود التسجيل في برنامج رواد المستقبل:">
+                            </div>
+
+                            <div>
+                                <label for="settings-policy-agree-text" class="block text-xs font-bold text-primary mb-2">نص التعهد والموافقة (بجانب مربع الاختيار)</label>
+                                <input type="text" id="settings-policy-agree-text" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold" placeholder="مثال: أقر بصفتي ولي أمر الطالب المذكور، بموافقتي على كافة الشروط...">
+                            </div>
+
+                            <!-- Rules management section -->
+                            <div class="pt-4 border-t border-outline-variant/15 text-right">
+                                <label class="block text-xs font-bold text-primary mb-3">بنود الشروط والتعهدات الحالية:</label>
+                                <div id="settings-policy-rules-list" class="space-y-2 mb-4">
+                                    <!-- Dynamically loaded rules -->
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="settings-policy-new-rule" class="flex-grow px-4 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold" placeholder="اكتب بنداً جديداً لإضافته...">
+                                    <button type="button" class="bg-secondary-container text-primary font-bold px-6 py-2.5 rounded-xl transition-all shadow hover:shadow-md text-xs shrink-0" onclick="addPolicyRule()">إضافة بند ＋</button>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end pt-4 border-t border-outline-variant/15">
+                                <button class="bg-primary hover:bg-primary/95 text-white font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition-all text-sm" id="save-policy-settings-btn">حفظ بنود الإقرار 💾</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PANEL: ANNOUNCEMENTS ================= -->
+            <div class="dashboard-panel panel-announcements" id="panel-announcements">
+                <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-6 border-b border-outline-variant/15 pb-4">📢 إدارة ونشر الإعلانات العامة</h2>
+                    
+                    <!-- New Announcement Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 space-y-4">
+                        <h3 class="text-base md:text-lg font-black text-primary border-b border-outline-variant/15 pb-4">إصدار إعلان جديد</h3>
+                        <form id="admin-announcement-form" class="space-y-4" onsubmit="event.preventDefault(); publishAnnouncement();">
+                            <div>
+                                <label for="announcement-title" class="block text-xs font-bold text-primary mb-2">عنوان الإعلان (شريط التنبيه)</label>
+                                <input type="text" id="announcement-title" required class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold text-right" placeholder="مثال: تنويه هام بخصوص الصلاة اليوم">
+                            </div>
+                            
+                            <div>
+                                <label for="announcement-content" class="block text-xs font-bold text-primary mb-2">تفاصيل الإعلان (يظهر داخل النافذة المنبثقة عند النقر)</label>
+                                <textarea id="announcement-content" required class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold h-32 text-right" placeholder="اكتب تفاصيل الإعلان الكاملة هنا..."></textarea>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="announcement-start-date" class="block text-xs font-bold text-primary mb-2">تاريخ البداية (من تاريخ)</label>
+                                    <input type="date" id="announcement-start-date" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold text-right">
+                                </div>
+                                <div>
+                                    <label for="announcement-end-date" class="block text-xs font-bold text-primary mb-2">تاريخ النهاية (إلى تاريخ)</label>
+                                    <input type="date" id="announcement-end-date" class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary transition-all font-semibold text-right">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="announcement-target" class="block text-xs font-bold text-primary mb-2">الفئة المستهدفة</label>
+                                <select id="announcement-target" required class="w-full px-4 py-3 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-bold">
+                                    <option value="all">الجميع (منظمون ومشاركون)</option>
+                                    <option value="organizers">المنظمون فقط</option>
+                                    <option value="participants">المشاركون (الطلاب) فقط</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex justify-end pt-4 border-t border-outline-variant/15">
+                                <button type="submit" class="bg-primary hover:bg-primary/95 text-white font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition-all text-sm flex items-center gap-2">
+                                    <span>نشر الإعلان</span> 📢
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Active Announcements Card -->
+                    <div class="border border-outline-variant/20 rounded-3xl p-6 md:p-8 mt-8 space-y-4">
+                        <h3 class="text-base md:text-lg font-black text-primary border-b border-outline-variant/15 pb-4">الإعلانات النشطة حالياً</h3>
+                        <div class="overflow-x-auto border border-outline-variant/20 rounded-2xl shadow-inner">
+                            <table class="w-full text-right border-collapse min-w-[700px]">
+                                <thead>
+                                    <tr class="bg-primary text-white text-xs font-bold border-b border-primary/20">
+                                        <th class="p-4">تاريخ النشر</th>
+                                        <th class="p-4">العنوان</th>
+                                        <th class="p-4">الفترة (من - إلى)</th>
+                                        <th class="p-4">المستهدف</th>
+                                        <th class="p-4 text-center">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-announcements-tbody" class="text-xs font-semibold divide-y divide-outline-variant/10 bg-white">
+                                    <!-- Injected dynamically via JS -->
+                                    <tr>
+                                        <td colspan="4" class="p-4 text-center text-on-surface-variant">لا توجد إعلانات نشطة حالياً</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Detailed Modal View for Health notes / Notes -->
+    <div class="admin-modal" id="admin-detail-modal">
+        <div class="bg-white rounded-3xl max-w-lg w-[90%] p-6 md:p-8 shadow-2xl relative border border-outline-variant/20 text-right">
+            <div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-4">
+                <h3 class="text-lg font-black text-primary" id="modal-title">تفاصيل إضافية</h3>
+                <span class="text-gray-400 hover:text-gray-600 text-3xl cursor-pointer" id="modal-close-btn">&times;</span>
+            </div>
+            <div class="text-sm font-semibold text-on-surface-variant leading-relaxed mb-6 space-y-3" id="modal-body-content">
+                <!-- Injected via JS -->
+            </div>
+            <div class="flex justify-end border-t border-outline-variant/15 pt-4">
+                <button class="bg-primary hover:bg-primary/95 text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow text-sm" id="modal-ok-btn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel Export Columns Selector Modal -->
+    <div class="admin-modal" id="export-columns-modal" style="display: none; align-items: center; justify-content: center; z-index: 1300;">
+        <div class="bg-white rounded-3xl max-w-md w-[90%] p-6 md:p-8 shadow-2xl relative border border-outline-variant/20 text-right">
+            <div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-4">
+                <h3 class="text-lg font-black text-primary">📊 تحديد الأعمدة للتصدير لـ Excel</h3>
+                <span class="text-gray-400 hover:text-gray-600 text-3xl cursor-pointer" onclick="document.getElementById('export-columns-modal').classList.remove('show')">&times;</span>
+            </div>
+            <div class="space-y-4">
+                <div class="p-3 bg-primary-bg rounded-xl">
+                    <label class="flex items-center gap-2 font-bold text-primary cursor-pointer text-xs">
+                        <input type="checkbox" id="export-select-all-cols" checked class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary">
+                        تحديد الكل / إلغاء التحديد
+                    </label>
+                </div>
+                <div id="export-columns-list" class="overflow-y-auto border border-outline-variant/20 rounded-2xl p-4 bg-gray-50 space-y-2.5 max-h-60 text-xs">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 border-t border-outline-variant/15 pt-4 mt-6">
+                <button class="bg-white hover:bg-gray-50 border border-outline-variant/40 text-on-surface-variant font-bold px-5 py-2 rounded-xl transition-all text-xs" onclick="document.getElementById('export-columns-modal').classList.remove('show')">إلغاء</button>
+                <button class="bg-[#fe932c] text-primary font-bold px-6 py-2 rounded-xl transition-all shadow text-xs" id="btn-confirm-export">تصدير 📥</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Question Modal -->
+    <div class="admin-modal" id="admin-question-modal" style="display: none; align-items: center; justify-content: center; z-index: 1300;">
+        <div class="bg-white rounded-3xl max-w-md w-[90%] p-6 md:p-8 shadow-2xl relative border border-outline-variant/20 text-right">
+            <div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-4">
+                <h3 class="text-lg font-black text-primary" id="question-modal-title">إضافة سؤال جديد</h3>
+                <span class="text-gray-400 hover:text-gray-600 text-3xl cursor-pointer" onclick="closeQuestionModal()">&times;</span>
+            </div>
+            <div class="space-y-4">
+                <input type="hidden" id="modal-question-id">
+                
+                <div>
+                    <label for="question-text" class="block text-xs font-bold text-primary mb-2">نص السؤال <span>*</span></label>
+                    <input type="text" id="question-text" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold" placeholder="مثال: هل تعاني من أي أمراض مزمنة؟" required>
+                </div>
+                
+                <div>
+                    <label for="question-type" class="block text-xs font-bold text-primary mb-2">نوع الإجابة <span>*</span></label>
+                    <select id="question-type" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-bold" onchange="onQuestionTypeChange()" required>
+                        <option value="text">نص مفتوح (مكتوب)</option>
+                        <option value="select">خيارات متعددة (قائمة منسدلة)</option>
+                    </select>
+                </div>
+                
+                <div id="question-options-group" style="display: none;">
+                    <label for="question-options" class="block text-xs font-bold text-primary mb-2">الخيارات المتاحة (افصل بين الخيارات بفاصلة ٫) <span>*</span></label>
+                    <input type="text" id="question-options" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/45 focus:border-primary font-semibold" placeholder="مثال: نعم، لا، أحياناً">
+                </div>
+                
+                <div class="flex items-center gap-2 pt-2">
+                    <input type="checkbox" id="question-required" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary cursor-pointer">
+                    <label for="question-required" class="text-xs font-bold text-primary cursor-pointer select-none">سؤال إجباري (يمنع التسجيل بدون إجابة)</label>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="question-status" checked class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary accent-primary cursor-pointer">
+                    <label for="question-status" class="text-xs font-bold text-primary cursor-pointer select-none">تفعيل السؤال في استمارة التسجيل</label>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 border-t border-outline-variant/20 pt-4 mt-6">
+                <button class="bg-white hover:bg-gray-50 border border-outline-variant/40 text-on-surface-variant font-bold px-5 py-2 rounded-xl transition-all text-xs" onclick="closeQuestionModal()">إلغاء</button>
+                <button class="bg-primary hover:bg-primary/95 text-white font-bold px-6 py-2 rounded-xl transition-all shadow text-xs" onclick="saveQuestion()">حفظ السؤال 💾</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

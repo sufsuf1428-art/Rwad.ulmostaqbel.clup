@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>تسجيل طالب جديد | رواد المستقبل</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link class="apple-touch-icon" href="./images/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="css/redesign.css">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scrollbar-custom::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-custom::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .scrollbar-custom::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 10px;
+        }
+        .step-progress-item .step-number {
+            transition: all 0.3s ease;
+        }
+        /* Color themes for active and completed steps */
+        .step-progress-item.active .step-number {
+            background-color: #003527;
+            border-color: #003527;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(0, 53, 39, 0.25);
+        }
+        .step-progress-item.completed .step-number {
+            background-color: #fe932c;
+            border-color: #fe932c;
+            color: #0b1c30;
+        }
+        .step-progress-item.active .step-label {
+            color: #003527;
+            font-weight: 700;
+        }
+        .step-progress-item.completed .step-label {
+            color: #fe932c;
+        }
+        .step-progress-line.active {
+            background-color: #003527;
+        }
+        .step-progress-line.completed {
+            background-color: #fe932c;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img class="h-12 w-auto bg-white p-1.5 rounded-xl border border-outline-variant/35 shadow-sm" src="images/logo.png" alt="شعار رواد المستقبل">
+                    <span class="font-headline-md text-headline-md font-bold text-primary">رواد المستقبل</span>
+                </a>
+            </div>
+            
+            <nav id="nav-menu" class="hidden md:flex items-center gap-gutter">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="index.html">الرئيسية</a>
+                <a class="font-label-md text-label-md text-primary font-bold border-b-2 border-secondary-container py-1" href="register.html">التسجيل</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary-container transition-colors duration-200" href="media.html">تقارير مرئية</a>
+            </nav>
+            
+            <div>
+                <a href="index.html" class="hidden md:inline-block border border-primary text-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-stack-lg min-h-screen">
+        <div class="max-w-[720px] mx-auto px-margin-mobile md:px-0">
+            <!-- Page Title -->
+            <div class="text-center mb-stack-md">
+                <h1 class="font-display-lg text-display-lg text-deep-forest mb-2">تسجيل طالب جديد</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">انضم إلى برنامج رواد المستقبل التربوي</p>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mb-stack-md border border-outline-variant">
+                <div class="flex items-center justify-between gap-2 max-w-[650px] mx-auto">
+                    <div class="step-progress-item active flex flex-col items-center flex-1" id="progress-step-1">
+                        <span class="step-number w-10 h-10 rounded-full bg-white border-2 border-[#bfc9c3]/50 flex items-center justify-center font-bold text-base text-on-surface-variant">١</span>
+                        <span class="step-label text-xs font-bold text-on-surface-variant mt-2 whitespace-nowrap">الإقرار والتعهد</span>
+                    </div>
+                    <div class="step-progress-line h-0.5 bg-[#bfc9c3]/30 flex-grow -mt-6 mx-2" id="line-step-1"></div>
+                    
+                    <div class="step-progress-item flex flex-col items-center flex-1" id="progress-step-2">
+                        <span class="step-number w-10 h-10 rounded-full bg-white border-2 border-[#bfc9c3]/50 flex items-center justify-center font-bold text-base text-on-surface-variant">٢</span>
+                        <span class="step-label text-xs font-bold text-on-surface-variant mt-2 whitespace-nowrap">البيانات الشخصية</span>
+                    </div>
+                    <div class="step-progress-line h-0.5 bg-[#bfc9c3]/30 flex-grow -mt-6 mx-2" id="line-step-2"></div>
+                    
+                    <div class="step-progress-item flex flex-col items-center flex-1" id="progress-step-3">
+                        <span class="step-number w-10 h-10 rounded-full bg-white border-2 border-[#bfc9c3]/50 flex items-center justify-center font-bold text-base text-on-surface-variant">٣</span>
+                        <span class="step-label text-xs font-bold text-on-surface-variant mt-2 whitespace-nowrap">اختيار المسار</span>
+                    </div>
+                    <div class="step-progress-line h-0.5 bg-[#bfc9c3]/30 flex-grow -mt-6 mx-2" id="line-step-3" style="display: none;"></div>
+                    
+                    <div class="step-progress-item flex flex-col items-center flex-1" id="progress-step-4" style="display: none;">
+                        <span class="step-number w-10 h-10 rounded-full bg-white border-2 border-[#bfc9c3]/50 flex items-center justify-center font-bold text-base text-on-surface-variant">٤</span>
+                        <span class="step-label text-xs font-bold text-on-surface-variant mt-2 whitespace-nowrap">أسئلة إضافية</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Registration Form Container -->
+            <div class="bg-surface-container-lowest rounded-2xl shadow-md border border-outline-variant overflow-hidden">
+                <form id="registration-form" novalidate>
+                    <!-- Step 1: Consent -->
+                    <div class="step-container active p-stack-md md:p-8 space-y-6" id="step-1">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-2xl">description</span>
+                            <h2 class="font-headline-md text-headline-md text-deep-forest">إقرار وتعهد ولي الأمر</h2>
+                        </div>
+                        <div class="consent-box scrollbar-custom max-h-[320px] overflow-y-auto bg-surface-muted p-6 rounded-xl border border-outline-variant leading-relaxed text-on-surface-variant text-right">
+                            <h4 class="font-bold text-deep-forest mb-4">شروط وبنود التسجيل في برنامج رواد المستقبل:</h4>
+                            <ul class="list-decimal pr-6 space-y-3 font-body-md text-body-md text-sm">
+                                <li>التزام الطالب التام بحضور الأنشطة الأسبوعية واللقاءات المقررة في المواعيد المحددة.</li>
+                                <li>المحافظة على السلوك القويم والآداب الإسلامية العامة، واحترام الزملاء والمشرفين القائمين على البرنامج.</li>
+                                <li>التعاون والمشاركة الفعالة في الأنشطة الأسبوعية المهارية والتربوية والرياضية.</li>
+                                <li>سداد مبلغ الاشتراك الرمزي المخصص لكل مسار للمساهمة في تغطية تكاليف الأنشطة والمستلزمات.</li>
+                                <li>يحق لإدارة البرنامج اتخاذ الإجراءات التربوية المناسبة في حال تكرار الغياب بدون عذر مقبول أو الإخلال بالنظام.</li>
+                                <li>موافقة ولي الأمر على تصوير لقطات من مشاركات الطالب لاستخدامها في التقارير الدورية والفيديوهات التوثيقية للبرنامج.</li>
+                            </ul>
+                        </div>
+                        <label class="flex items-start gap-4 p-4 rounded-lg bg-primary-container/10 border border-primary/20 cursor-pointer hover:bg-primary-container/20 transition-colors">
+                            <input class="mt-1 w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" id="acknowledgment-check" type="checkbox"/>
+                            <span class="font-label-md text-label-md text-on-surface">أقر بصفتي ولي أمر الطالب المذكور، بموافقتي على كافة الشروط والالتزامات الواردة أعلاه والالتزام بمتطلباتها. *</span>
+                        </label>
+                        <div class="flex justify-end pt-4 border-t border-outline-variant">
+                            <button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md text-label-md font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:shadow-lg flex items-center gap-2" disabled="" id="btn-next-1" type="button">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Personal Details -->
+                    <div class="step-container p-stack-md md:p-8 space-y-6 hidden" id="step-2">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-2xl">person</span>
+                            <h2 class="font-headline-md text-headline-md text-deep-forest">البيانات الشخصية للطالب</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter text-right">
+                            <div class="col-span-full space-y-1">
+                                <label for="full-name" class="block font-label-md text-label-md text-on-surface-variant">الاسم الرباعي للطالب *</label>
+                                <input id="full-name" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3" placeholder="أدخل الاسم الرباعي كاملاً" type="text" required/>
+                            </div>
+                            <div class="space-y-1">
+                                <label for="age" class="block font-label-md text-label-md text-on-surface-variant">عمر الطالب *</label>
+                                <input id="age" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3" placeholder="مثال: 12" type="number" min="7" max="18" required/>
+                            </div>
+                            <div class="space-y-1">
+                                <label for="stage" class="block font-label-md text-label-md text-on-surface-variant">المرحلة الدراسية *</label>
+                                <select id="stage" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3 cursor-pointer" required>
+                                    <option value="" disabled selected>اختر المرحلة الدراسية</option>
+                                    <option value="ابتدائي">ابتدائي</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="ثانوي">ثانوي</option>
+                                </select>
+                            </div>
+                            <div class="col-span-full space-y-1">
+                                <label for="residence" class="block font-label-md text-label-md text-on-surface-variant">مكان السكن / الحي *</label>
+                                <input id="residence" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3" placeholder="مكة المكرمة - حي الشوقية" type="text" required/>
+                            </div>
+                            <div class="space-y-1">
+                                <label for="student-phone" class="block font-label-md text-label-md text-on-surface-variant">رقم جوال الطالب (اختياري)</label>
+                                <input id="student-phone" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3" placeholder="05xxxxxxxx" type="tel" maxlength="10"/>
+                            </div>
+                            <div class="space-y-1">
+                                <label for="parent-phone" class="block font-label-md text-label-md text-on-surface-variant">رقم جوال ولي الأمر *</label>
+                                <input id="parent-phone" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3" placeholder="05xxxxxxxx" type="tel" maxlength="10" required/>
+                            </div>
+                            <div class="col-span-full space-y-1">
+                                <label for="health-issues" class="block font-label-md text-label-md text-on-surface-variant">المشاكل الصحية (إن وجدت)</label>
+                                <textarea id="health-issues" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 p-3 min-h-[90px] resize-y" placeholder="يرجى ذكر أي مشاكل صحية، حساسية، أو أدوية يحتاجها الطالب أثناء فترة البرنامج"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-outline-variant">
+                            <button class="border border-[#bfc9c3] text-on-surface px-6 py-2.5 rounded-xl font-semibold hover:bg-black/5 active:scale-95 transition-all" id="btn-prev-2" type="button">
+                                السابق
+                            </button>
+                            <button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md text-label-md font-bold transition-all hover:shadow-lg" id="btn-next-2" type="button">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Choose Program -->
+                    <div class="step-container p-stack-md md:p-8 space-y-6 hidden" id="step-3">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-2xl">route</span>
+                            <h2 class="font-headline-md text-headline-md text-deep-forest">اختيار مسار البرنامج</h2>
+                        </div>
+                        <div class="space-y-4 text-right">
+                            <div class="font-bold text-sm text-on-surface">اختر مسار البرنامج المطلوب *</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Qimam Card -->
+                                <label class="radio-card flex items-start gap-4 border border-[#bfc9c3]/70 p-5 rounded-2xl cursor-pointer hover:border-primary hover:bg-primary/5 transition-all select-none">
+                                    <input type="radio" name="division" id="div-qimam" value="قمم" class="w-5 h-5 text-primary focus:ring-primary border-[#bfc9c3] mt-1" checked>
+                                    <div class="radio-card-content flex flex-col gap-1">
+                                        <span class="radio-card-title font-bold text-base text-primary">برنامج قِمَمْ (الابتدائي)</span>
+                                        <span class="radio-card-desc text-xs text-on-surface-variant leading-relaxed">للطلاب من سن 7 إلى 11 سنة (الصف الأول إلى الخامس الابتدائي)</span>
+                                    </div>
+                                </label>
+                                <!-- Hamat Card -->
+                                <label class="radio-card flex items-start gap-4 border border-[#bfc9c3]/70 p-5 rounded-2xl cursor-pointer hover:border-primary hover:bg-primary/5 transition-all select-none">
+                                    <input type="radio" name="division" id="div-hamat" value="هامات" class="w-5 h-5 text-primary focus:ring-primary border-[#bfc9c3] mt-1">
+                                    <div class="radio-card-content flex flex-col gap-1">
+                                        <span class="radio-card-title font-bold text-base text-primary">برنامج هَامات (المتوسط/الثانوي)</span>
+                                        <span class="radio-card-desc text-xs text-on-surface-variant leading-relaxed">للطلاب من سن 12 إلى 18 سنة (الصف السادس والتعليم العام المتقدم)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-outline-variant">
+                            <button class="border border-[#bfc9c3] text-on-surface px-6 py-2.5 rounded-xl font-semibold hover:bg-black/5 active:scale-95 transition-all" id="btn-prev-3" type="button">
+                                السابق
+                            </button>
+                            <div class="flex gap-3">
+                                <button type="submit" class="bg-secondary-container text-on-secondary-container px-8 py-3 rounded-xl font-bold hover:bg-secondary-hover active:scale-95 transition-all hidden" id="btn-submit-direct">
+                                    إرسال استمارة التسجيل
+                                </button>
+                                <button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md text-label-md font-bold transition-all hover:shadow-lg" id="btn-next-3" type="button">
+                                    التالي
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Custom Questions -->
+                    <div class="step-container p-stack-md md:p-8 space-y-6 hidden" id="step-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-2xl">quiz</span>
+                            <h2 class="font-headline-md text-headline-md text-deep-forest">أسئلة إضافية</h2>
+                        </div>
+                        <div id="custom-questions-placeholder" class="space-y-6 text-right">
+                            <!-- Loaded dynamically via JS -->
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-outline-variant">
+                            <button class="border border-[#bfc9c3] text-on-surface px-6 py-2.5 rounded-xl font-semibold hover:bg-black/5 active:scale-95 transition-all" id="btn-prev-4" type="button">
+                                السابق
+                            </button>
+                            <button class="bg-secondary-container text-on-secondary-container px-8 py-3 rounded-xl font-bold hover:bg-secondary-container/90 active:scale-95 transition-all shadow-sm" type="submit">
+                                إرسال استمارة التسجيل
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Announcement Popup Modal -->
+    <div class="fixed inset-0 z-50 overflow-auto bg-black/60 hidden items-center justify-center p-4 backdrop-blur-sm transition-all" id="announcement-popup-modal">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[550px] border-t-8 border-secondary-container overflow-hidden scale-95 transition-transform duration-300">
+            <div class="flex justify-between items-center p-6 border-b border-[#bfc9c3]/30 bg-primary/5">
+                <h3 id="announcement-title" class="font-black text-lg text-primary flex items-center gap-2"><span class="material-symbols-outlined align-middle icon-orange" style="font-size: 1.4rem;">campaign</span> إعلان هام</h3>
+                <button class="text-2xl font-bold text-on-surface-variant hover:text-red-600 focus:outline-none p-1" onclick="closeAnnouncementPopup()">&times;</button>
+            </div>
+            <div id="announcement-content" class="p-6 text-sm leading-relaxed text-on-surface-variant max-h-[300px] overflow-y-auto whitespace-pre-line text-right">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="flex justify-end p-6 border-t border-[#bfc9c3]/20 bg-primary/5">
+                <button class="bg-secondary-container text-on-secondary-container px-8 py-2.5 rounded-xl font-bold hover:bg-secondary-container/90 active:scale-95 transition-all" onclick="closeAnnouncementPopup()">
+                    موافق، الانتقال للتسجيل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-deep-forest text-secondary-fixed py-stack-lg mt-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-right">
+            <div class="flex flex-col gap-base">
+                <span class="font-headline-md text-headline-md text-secondary-fixed mb-2">رواد المستقبل</span>
+                <p class="font-body-md text-body-md text-surface-variant/80">
+                    برنامج تربوي يعنى ببناء الفكر والسلوك وتنمية المهارات لدى الأجيال الناشئة من سن 7 إلى 18 سنة.
+                </p>
+                <div class="flex gap-4 mt-4">
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="https://www.youtube.com/channel/UCdWBSYGZAxj5lT_SwKe-9jg" target="_blank">YT</a>
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="#">TW</a>
+                    <a class="w-10 h-10 rounded-full border border-surface-variant/30 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-container transition-all font-bold" href="#">IG</a>
+                </div>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">روابط سريعة</h3>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html">تسجيل طالب جديد</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="media.html">التقارير المرئية والمعرض</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">المسارات</h3>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html?division=qimam">مسار قِمَمْ (الابتدائي)</a></li>
+                    <li><a class="text-surface-variant/80 hover:text-secondary-container transition-colors" href="register.html?division=hamat">مسار هَامات (المتوسط/الثانوي)</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-base">
+                <h3 class="font-label-md text-label-md text-secondary-fixed font-bold mb-2">تواصل معنا</h3>
+                <div class="flex flex-col gap-4 text-surface-variant/80">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">location_on</span>
+                        <p class="text-body-md">مكة المكرمة - أم الكتاد، مقر الأنشطة الطلابية بجمعية ريادة</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">call</span>
+                        <p class="text-body-md">0545818270</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">mail</span>
+                        <p class="text-body-md">info@rowad-future.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-stack-lg pt-base border-t border-white/10 text-center px-margin-mobile md:px-margin-desktop">
+            <p class="font-body-md text-body-md text-surface-variant/60">
+                جميع الحقوق محفوظة لبرنامج رواد المستقبل © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function closeAnnouncementPopup() {
+            document.getElementById('announcement-popup-modal').style.display = 'none';
+            document.getElementById('announcement-popup-modal').classList.add('hidden');
+            document.getElementById('announcement-popup-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

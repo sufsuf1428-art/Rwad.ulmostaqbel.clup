@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المنظم | رواد المستقبل</title>
+    <meta name="description" content="بوابة المنظمين لتوزيع النجوم وإدارة الأنشطة لرواد المستقبل.">
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#003527">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد المستقبل">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Redesign CSS -->
+    <link rel="stylesheet" href="css/redesign.css">
+    <style>
+        .org-sidebar-link {
+            position: relative;
+            z-index: 10;
+            transition: color 0.28s ease, background-color 0.28s ease !important;
+        }
+        .org-sidebar-link.active {
+            color: #003527 !important;
+            font-weight: 700 !important;
+        }
+        #org-sidebar-indicator {
+            position: absolute;
+            right: 10px;
+            left: 10px;
+            background-color: #fe932c;
+            border-radius: 10px;
+            transition: top 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05), 
+                        height 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05), 
+                        transform 0.35s cubic-bezier(0.25, 1.3, 0.4, 1.05);
+            transform-origin: center center;
+            z-index: 0;
+            box-shadow: 0 4px 12px rgba(254, 147, 44, 0.25);
+            pointer-events: none;
+        }
+        #org-sidebar-indicator.moving-down {
+            transform: scaleY(1.18) scaleX(0.93);
+            transform-origin: top center;
+        }
+        #org-sidebar-indicator.moving-up {
+            transform: scaleY(1.18) scaleX(0.93);
+            transform-origin: bottom center;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-container": "#d4aa71",
+                        "surface-muted": "#F8FAFC",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "warning-gold": "#FBBF24",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary-container": "#fe932c",
+                        "surface": "#f8f9ff",
+                        "primary-container": "#064e3b",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ebbf85",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#404944",
+                        "on-secondary-container": "#663500",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "deep-forest": "#042F2E",
+                        "outline": "#707974",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#bfc9c3",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "success-green": "#10B981",
+                        "tertiary": "#422900",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#003527",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#5f4112",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#80bea6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#5c3e0f",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "Cairo", "sans-serif"],
+                        "body-md": ["Libre Franklin", "Cairo", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "Cairo", "sans-serif"],
+                        "body-lg": ["Libre Franklin", "Cairo", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Be Vietnam Pro', sans-serif; }
+        /* Wheel responsive scaling — kept from original */
+        @media (max-width: 600px) {
+            .wheel-canvas-container.spinning .wheel-wrapper { transform: scale(0.9); }
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+            .wheel-canvas-container.spinning .wheel-wrapper { transform: scale(1.3); }
+        }
+        @media (min-width: 901px) {
+            .wheel-canvas-container.spinning .wheel-wrapper { transform: scale(1.6); }
+        }
+        
+        /* Tab panels */
+        .org-tab-content { display: none; }
+        .org-tab-content.active { display: block; }
+        /* Legacy tab buttons (hidden — sidebar replaces) */
+        .org-tab-btn { display: none; }
+        
+        /* Modals */
+        .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1200; align-items: center; justify-content: center; }
+        .admin-modal.active { display: flex; }
+        .modal-card { background: #fff; border-radius: 16px; padding: 28px; max-width: 600px; width: 95%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid rgba(191, 201, 195, 0.3); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(191, 201, 195, 0.2); }
+        .modal-title { font-size: 1.1rem; font-weight: 800; color: #003527; }
+        .modal-close { cursor: pointer; font-size: 1.5rem; color: #6b7280; line-height: 1; }
+        .modal-close:hover { color: #ef4444; }
+        .modal-body { margin-bottom: 20px; }
+        
+        /* Permission badges */
+        .perm-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(6, 78, 59, 0.08); color: #003527; padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; border: 1px solid rgba(6, 78, 59, 0.15); }
+        
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #bfc9c3; border-radius: 999px; transition: .3s; }
+        .slider:before { content:''; position: absolute; height: 20px; width: 20px; right: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .3s; }
+        input:checked + .slider { background: #003527; }
+        input:checked + .slider:before { transform: translateX(-22px); }
+        
+        /* Tables */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 12px 16px; text-align: right; border-bottom: 1px solid rgba(191, 201, 195, 0.2); font-size: 0.9rem; }
+        .data-table thead tr { background: #003527; color: #fff; }
+        .data-table tbody tr:hover { background: rgba(0, 53, 39, 0.03); }
+        
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-family: 'Cairo', 'Be Vietnam Pro', sans-serif; font-weight: 700; cursor: pointer; transition: all .2s; border: 1.5px solid transparent; padding: 10px 20px; font-size: 0.9rem; }
+        .btn-secondary { background: #fe932c; color: #663500; border-color: #fe932c; }
+        .btn-secondary:hover { background: #ffdcc3; border-color: #ffdcc3; color: #2f1500; }
+        .btn-outline { background: transparent; border-color: #003527; color: #003527; }
+        .btn-outline:hover { background: #003527; color: #fff; }
+        .btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+        .btn-danger { background: #ba1a1a; color: #ffffff; border-color: #ba1a1a; }
+        .btn-danger:hover { background: #ffdad6; color: #93000a; border-color: #ffdad6; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        
+        /* Form controls */
+        .form-control { width: 100%; border: 1px solid rgba(191, 201, 195, 0.5); border-radius: 8px; padding: 10px 14px; font-family: 'Cairo', 'Be Vietnam Pro', sans-serif; font-size: 0.92rem; color: #0b1c30; background: #fff; outline: none; transition: border .2s; }
+        .form-control:focus { border-color: #003527; box-shadow: 0 0 0 2px rgba(0, 53, 39, 0.1); }
+        .form-label { display: block; font-weight: 700; margin-bottom: 5px; color: #0b1c30; font-size: 0.9rem; }
+        .form-group { margin-bottom: 16px; }
+        
+        /* Panel cards */
+        .panel-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.05); border: 1px solid rgba(191, 201, 195, 0.3); }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(191, 201, 195, 0.2); }
+        .panel-title { font-size: 1.05rem; font-weight: 800; color: #003527; }
+        
+        .settings-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px; }
+        @media (max-width: 640px) { .settings-form-grid { grid-template-columns: 1fr; } }
+        .export-columns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        @media (max-width: 480px) { .export-columns-grid { grid-template-columns: 1fr; } }
+        
+        /* Wheel layout */
+        .wheel-layout { display: flex; gap: 30px; flex-wrap: wrap; }
+        .wheel-control-panel { flex: 1; min-width: 280px; }
+        
+        /* Attendance tabs */
+        .attendance-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .att-tab-btn { padding: 8px 20px; border-radius: 8px; font-weight: 700; font-family: 'Cairo', sans-serif; cursor: pointer; background: #eff4ff; color: #003527; border: 1px solid rgba(6, 78, 59, 0.15); transition: all .2s; font-size: 0.88rem; }
+        .att-tab-btn.active { background: #003527; color: #fff; border-color: #003527; }
+        
+        /* Wheel canvas container */
+        .wheel-canvas-container { position: relative; }
+        .wheel-canvas-container.spinning { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+        .wheel-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        
+        /* Sidebar */
+        #org-sidebar { transition: transform 0.3s ease; }
+        @media (max-width: 1023px) { #org-sidebar { transform: translateX(100%); } }
+        #org-sidebar.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Mobile Header -->
+<header class="bg-primary text-white shadow-lg sticky top-0 z-50 lg:hidden" style="background:#003527;">
+    <div class="flex items-center justify-between px-4 py-3">
+        <a href="index.html">
+            <img src="images/logo.png" alt="رواد المستقبل" class="h-10 w-auto" style="filter:brightness(0) invert(1);">
+        </a>
+        <button id="mobile-menu-btn" class="text-white p-2 rounded-lg" style="background:rgba(255,255,255,0.1);" aria-label="القائمة">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<!-- Layout Wrapper -->
+<div class="flex" style="min-height:100vh;">
+
+    <!-- Sidebar -->
+    <aside id="org-sidebar" style="position:fixed;top:0;right:0;bottom:0;width:280px;background:#ffffff;color:#0b1c30;display:flex;flex-direction:column;z-index:40;box-shadow:0 0 40px rgba(0,0,0,0.05);border-left:1px solid rgba(191, 201, 195, 0.3);">
+        <!-- Sidebar Logo -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 18px;border-bottom:1px solid rgba(191, 201, 195, 0.2);">
+            <a href="index.html">
+                <img src="images/logo.png" alt="رواد المستقبل" class="h-12 w-auto bg-white p-1.5 rounded-xl border border-outline-variant/35 shadow-sm">
+            </a>
+            <button id="close-sidebar-btn" style="color:#003527;background:none;border:none;cursor:pointer;padding:4px;" class="lg:hidden" aria-label="إغلاق">
+                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Organizer Info -->
+        <div style="padding:16px 18px;border-bottom:1px solid rgba(191, 201, 195, 0.2);display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:#fe932c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;color:#003527;">م</div>
+            <div style="min-width:0;">
+                <p id="org-sidebar-name" style="font-weight:800;font-size:0.9rem;color:#003527;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">المنظم</p>
+                <p style="color:#404944;font-size:0.75rem;">لوحة التحكم</p>
+            </div>
+        </div>
+
+        <!-- Nav Links (built dynamically) -->
+        <nav id="org-sidebar-nav" style="flex:1;padding:12px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></nav>
+
+        <!-- Logout -->
+        <div style="padding:14px;border-top:1px solid rgba(191, 201, 195, 0.2);">
+            <button id="logout-btn" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;color:#dc2626;background:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.88rem;transition:background .2s;" onmouseover="this.style.background='rgba(239,68,68,0.05)'" onmouseout="this.style.background='none'">
+                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                تسجيل الخروج
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:30;" aria-hidden="true"></div>
+
+    <!-- Main Content Area -->
+    <main style="flex:1;overflow-x:hidden;margin-right:0;" id="org-main-content">
+        <!-- Top Bar (desktop) -->
+        <div style="display:none;background:#fff;border-bottom:1px solid #f0f0f0;padding:16px 32px;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,0.06);align-items:center;justify-content:space-between;" id="org-topbar">
+            <div>
+                <h1 id="org-welcome-msg" style="font-size:1.2rem;font-weight:900;color:#003527;margin:0;">مرحباً بك كمنظم!</h1>
+                <p style="color:#9ca3af;font-size:0.85rem;margin:2px 0 0;">يمكنك استخدام الأدوات الممنوحة لك من قبل المشرف العام.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="permissions-container"></div>
+        </div>
+
+        <!-- Hidden org-tabs-container for JS compatibility -->
+        <div id="org-tabs-container" style="display:none;"></div>
+
+        <!-- Page Content -->
+        <div style="padding:24px 20px;max-width:1200px;margin:0 auto;" id="org-page-content">
+
+            <!-- Announcements Banner Container -->
+            <div id="org-announcements-container" class="hidden mb-6"></div>
+
+            <!-- Mobile welcome banner -->
+            <div style="background:#003527;border-radius:16px;padding:20px;color:#fff;margin-bottom:20px;" id="org-mobile-banner">
+                <p id="org-welcome-msg-mobile" style="font-size:1.1rem;font-weight:900;margin:0;">مرحباً بك كمنظم!</p>
+                <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin:6px 0 10px;">يمكنك استخدام الأدوات الممنوحة لك من المشرف العام.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;" id="permissions-container-mobile"></div>
+            </div>
+
+            <!-- Tab 1: Lucky Wheel -->
+            <div id="tab-lucky-wheel" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;"><span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.35rem;margin-left:4px;">casino</span> لوحة عجلة الحظ للمشارك</h2>
+                    <div class="wheel-layout" style="justify-content:center;">
+                        <div class="wheel-control-panel" style="max-width:500px;margin:0 auto;width:100%;">
+                            <div class="form-group">
+                                <label for="spin-student-select" class="form-label">اختر الطالب المستهدف <span style="color:#ef4444;">*</span></label>
+                                <div style="position: relative; margin-bottom: 10px;">
+                                    <input type="text" id="spin-student-search" class="form-control" placeholder="اكتب اسم الطالب للبحث السريع..." oninput="loadWheelStudents(this.value)" style="padding-right: 36px; width: 100%;">
+                                    <span class="material-symbols-outlined" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.2rem; pointer-events: none;">search</span>
+                                </div>
+                                <select id="spin-student-select" class="form-control" onchange="onStudentSelectChange()">
+                                    <option value="" disabled selected>اختر طالباً من قائمتك</option>
+                                </select>
+                            </div>
+                            <div id="selected-student-stats" style="margin-top:20px;padding:15px;background:#f0faf7;border-radius:12px;display:none;margin-bottom:20px;">
+                                <h4 style="color:#003527;font-weight:700;margin-bottom:10px;" id="selected-student-name">--</h4>
+                                <p style="font-size:0.9rem;margin-bottom:5px;">المسار الحالي: <strong id="selected-student-div">--</strong></p>
+                                <p style="font-size:0.9rem;margin-bottom:5px;display:none;">النجوم الحالية: <strong id="selected-student-stars">0</strong> <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.1rem;">star</span></p>
+                                <p style="font-size:0.9rem;margin-bottom:5px;display:none;">اللفات السابقة: <strong id="selected-student-spins">0</strong> <span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.1rem;">casino</span></p>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:10px;">
+                                <button id="go-to-wheel-btn" class="btn btn-secondary" style="width:100%;padding:12px;" disabled onclick="goToWheelPage()">الانتقال لصفحة العجلة <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-right:4px;">casino</span></button>
+                                <a href="edit-wheel.html" class="btn btn-outline" style="width:100%;padding:10px;text-align:center;justify-content:center;"><span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px;">settings</span> تعديل قيم وجوائز العجلة</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden wheel canvas (shown fullscreen when spinning) -->
+                    <div class="wheel-canvas-container" id="wheel-canvas-container" style="display:none;">
+                        <div class="wheel-wrapper" style="position: relative;">
+                            <!-- Physical Pointer/Arrow -->
+                            <div id="org-wheel-pointer" class="absolute -top-3 left-1/2 w-12 h-12 z-20 flex items-center justify-center origin-top pointer-events-none" style="transform: translate(-50%, -10%) rotate(0deg); transition: transform 0.08s ease-out; position: absolute;">
+                                <span class="material-symbols-outlined text-5xl text-secondary-container icon-filled" style="font-variation-settings: 'FILL' 1; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));">arrow_drop_down</span>
+                            </div>
+                            <canvas id="wheel-canvas" width="500" height="500" style="border-radius:50%;border:8px solid #003527;background:#fff;"></canvas>
+                            <div style="display:flex;gap:12px;margin-top:10px;">
+                                <button id="spin-btn" class="btn btn-secondary" style="padding:12px 30px;font-size:1rem;" onclick="spinWheel()"><span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-left:4px;">casino</span> لف العجلة!</button>
+                                <button class="btn btn-outline" style="padding:12px 20px;color:#fff;border-color:rgba(255,255,255,0.5);" onclick="closeFullscreenWheel()">✖ إغلاق</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Tab 2: Registrations Management -->
+            <div id="tab-registrations" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;"><span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.35rem;margin-left:4px;">assignment</span> إدارة قبول وتسجيل الطلاب</h2>
+                    <div id="org-registration-table-wrapper"></div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Surveys Management -->
+            <div id="tab-surveys" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;"><span class="material-symbols-outlined align-middle icon-blue" style="font-size:1.35rem;margin-left:4px;">bar_chart</span> نظام الاستبيانات</h2>
+                    <div id="org-surveys-wrapper"></div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Attendance Management -->
+            <div id="tab-attendance" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;">
+                        <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0;"><span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.35rem;margin-left:4px;">calendar_month</span> دفتر التحضير والغياب اليومي</h2>
+                        <button class="btn btn-outline btn-sm" id="org-export-attendance-btn" onclick="exportOrgAttendanceToExcel()"><span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px;">download</span> تصدير لـ Excel</button>
+                    </div>
+                    <div class="attendance-tabs" id="org-attendance-program-tabs" style="margin-bottom:20px;"></div>
+                    <div style="background:#f8faf8;border-radius:12px;border:1px solid #e5e7eb;padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+                        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <label for="org-attendance-date" style="font-weight:700;font-size:0.9rem;white-space:nowrap;">التاريخ:</label>
+                                <input type="date" id="org-attendance-date" class="form-control" style="width:160px;" onchange="loadOrgAttendanceSection()">
+                            </div>
+                            <input type="text" id="org-attendance-search" class="form-control" placeholder="بحث باسم الطالب..." oninput="filterOrgAttendanceTable()" style="width:200px;">
+                        </div>
+                        <div style="display:flex;gap:16px;font-weight:700;font-size:0.9rem;" id="org-attendance-summary">
+                            <span style="color:#16a34a;">الحاضرين: <span id="org-att-present-count">0</span></span>
+                            <span style="color:#dc2626;">الغائبين: <span id="org-att-absent-count">0</span></span>
+                            <span style="color:#374151;">نسبة الحضور: <span id="org-att-ratio">0%</span></span>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الطالب</th>
+                                    <th>المسار</th>
+                                    <th>المرحلة</th>
+                                    <th style="text-align:center;width:300px;">حالة الحضور والغياب</th>
+                                </tr>
+                            </thead>
+                            <tbody id="org-attendance-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:20px;border-top:1px solid #e5e7eb;padding-top:16px;text-align:left;">
+                        <button class="btn btn-secondary" style="padding:12px 30px;" onclick="saveOrgAttendance()"><span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-left:4px;">save</span> حفظ تغييرات التحضير</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Leaderboard / Students Ranking -->
+            <div id="tab-leaderboard" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;"><span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.35rem;margin-left:4px;">emoji_events</span> الترتيب العام للطلاب حسب عدد النجوم</h2>
+                    <div id="org-leaderboard-wrapper"></div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Registration Settings -->
+            <div id="tab-reg-settings" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;"><span class="material-symbols-outlined align-middle" style="font-size:1.35rem;margin-left:4px;">settings</span> إعدادات استمارة التسجيل</h2>
+                    <!-- Questions Card -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title"><span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.2rem;margin-left:4px;">assignment</span> تخصيص أسئلة استمارة التسجيل الإضافية</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="openOrgAddQuestionModal()">إضافة سؤال جديد ＋</button>
+                        </div>
+                        <div style="overflow-x:auto;margin-top:10px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>نص السؤال</th><th>نوع الإجابة</th><th>الخيارات المتاحة</th>
+                                        <th style="text-align:center;">إجباري؟</th><th style="text-align:center;">الحالة</th><th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="org-questions-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Popup Card -->
+                    <div class="panel-card" style="margin-top:24px;">
+                        <div class="panel-header">
+                            <h3 class="panel-title"><span class="material-symbols-outlined align-middle icon-orange" style="font-size:1.2rem;margin-left:4px;">campaign</span> الإعلان المنبثق لاستمارة التسجيل (Popup)</h3>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr;gap:15px;direction:rtl;">
+                            <div style="display:flex;align-items:center;gap:10px;background:#f0faf7;padding:15px;border-radius:8px;border:1px solid #b3d4ca;">
+                                <label class="switch">
+                                    <input type="checkbox" id="org-settings-popup-enabled">
+                                    <span class="slider"></span>
+                                </label>
+                                <span style="font-weight:700;">تفعيل ظهور الإعلان المنبثق للطلاب عند فتح صفحة التسجيل</span>
+                            </div>
+                            <div>
+                                <label for="org-settings-popup-title" class="form-label">عنوان الإعلان</label>
+                                <input type="text" id="org-settings-popup-title" class="form-control" placeholder="مثال: تنويه هام بخصوص مواعيد البداية">
+                            </div>
+                            <div>
+                                <label for="org-settings-popup-content" class="form-label">محتوى الإعلان</label>
+                                <textarea id="org-settings-popup-content" class="form-control" style="height:120px;" placeholder="اكتب التعليمات أو الإعلان هنا..."></textarea>
+                            </div>
+                            <div style="text-align:left;">
+                                <button class="btn btn-secondary" id="org-save-popup-settings-btn" onclick="saveOrgPopupSettings()" style="padding:8px 25px;">حفظ إعدادات المنبثقة <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-right:4px;">save</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Capacity Card -->
+                    <div class="panel-card" style="margin-top:24px;">
+                        <div class="panel-header">
+                            <h3 class="panel-title">🚫 سعة البرامج والتسجيل التلقائي (الحد الأقصى)</h3>
+                        </div>
+                        <div class="settings-form-grid">
+                            <div>
+                                <label for="org-settings-qimam-limit" class="form-label">الحد الأقصى لمسار قِمَمْ (الابتدائي)</label>
+                                <input type="number" id="org-settings-qimam-limit" class="form-control" placeholder="مثال: 50 (اتركه فارغاً ليكون غير محدود)" min="0">
+                            </div>
+                            <div>
+                                <label for="org-settings-hamat-limit" class="form-label">الحد الأقصى لمسار هَامات (المتوسط/الثانوي)</label>
+                                <input type="number" id="org-settings-hamat-limit" class="form-control" placeholder="مثال: 50 (اتركه فارغاً ليكون غير محدود)" min="0">
+                            </div>
+                            <div style="grid-column:span 2;text-align:left;border-top:1px solid #e5e7eb;padding-top:15px;">
+                                <button class="btn btn-secondary" id="org-save-limits-settings-btn" onclick="saveOrgLimitsSettings()" style="padding:8px 25px;">حفظ حدود التسجيل <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-right:4px;">save</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Policy Card -->
+                    <div class="panel-card" style="margin-top:24px;">
+                        <div class="panel-header">
+                            <h3 class="panel-title"><span class="material-symbols-outlined align-middle icon-blue" style="font-size:1.2rem;margin-left:4px;">description</span> إدارة بنود الإقرار وشروط التسجيل</h3>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr;gap:15px;direction:rtl;">
+                            <div>
+                                <label for="org-settings-policy-title" class="form-label">عنوان قائمة الشروط</label>
+                                <input type="text" id="org-settings-policy-title" class="form-control" placeholder="مثال: شروط وبنود التسجيل في برنامج رواد المستقبل:">
+                            </div>
+                            <div>
+                                <label for="org-settings-policy-agree-text" class="form-label">نص التعهد والموافقة</label>
+                                <input type="text" id="org-settings-policy-agree-text" class="form-control" placeholder="مثال: أقر بصفتي ولي أمر الطالب المذكور، بموافقتي على كافة الشروط...">
+                            </div>
+                            <div style="border-top:1px solid #e5e7eb;padding-top:15px;">
+                                <label class="form-label">بنود الشروط والتعهدات الحالية:</label>
+                                <div id="org-settings-policy-rules-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:15px;"></div>
+                                <div style="display:flex;gap:10px;">
+                                    <input type="text" id="org-settings-policy-new-rule" class="form-control" placeholder="اكتب بنداً جديداً لإضافته..." style="flex:1;">
+                                    <button type="button" class="btn btn-secondary" onclick="addOrgPolicyRule()" style="white-space:nowrap;padding:8px 25px;height:42px;">إضافة بند ＋</button>
+                                </div>
+                            </div>
+                            <div style="text-align:left;border-top:1px solid #e5e7eb;padding-top:15px;">
+                                <button class="btn btn-secondary" onclick="saveOrgPolicySettings()" style="padding:8px 25px;">حفظ بنود الإقرار <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-right:4px;">save</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 7: Announcements Management -->
+            <div id="tab-announcements" class="org-tab-content">
+                <div style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e5e7eb;padding:28px;">
+                    <h2 style="font-size:1.15rem;font-weight:900;color:#003527;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;">
+                        <span class="material-symbols-outlined align-middle icon-orange" style="font-size:1.35rem;margin-left:4px;">campaign</span> إدارة ونشر الإعلانات العامة
+                    </h2>
+                    
+                    <!-- New Announcement Card -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title"><span class="material-symbols-outlined align-middle icon-orange" style="font-size:1.2rem;margin-left:4px;">add_box</span> إصدار إعلان جديد</h3>
+                        </div>
+                        <form id="org-announcement-form" style="display:grid;grid-template-columns:1fr;gap:15px;direction:rtl;margin-top:15px;" onsubmit="event.preventDefault(); saveOrgAnnouncement();">
+                            <div>
+                                <label for="org-announcement-title" class="form-label">عنوان الإعلان (شريط التنبيه)</label>
+                                <input type="text" id="org-announcement-title" required class="form-control" placeholder="مثال: تنويه هام بخصوص الصلاة اليوم">
+                            </div>
+                            
+                            <div>
+                                <label for="org-announcement-content" class="form-label">تفاصيل الإعلان (يظهر داخل النافذة المنبثقة عند النقر)</label>
+                                <textarea id="org-announcement-content" required class="form-control" style="height:120px;" placeholder="اكتب تفاصيل الإعلان الكاملة هنا..."></textarea>
+                            </div>
+                            
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;direction:rtl;">
+                                <div>
+                                    <label for="org-announcement-start-date" class="form-label">تاريخ البداية (من تاريخ)</label>
+                                    <input type="date" id="org-announcement-start-date" class="form-control">
+                                </div>
+                                <div>
+                                    <label for="org-announcement-end-date" class="form-label">تاريخ النهاية (إلى تاريخ)</label>
+                                    <input type="date" id="org-announcement-end-date" class="form-control">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="org-announcement-target" class="form-label">الفئة المستهدفة</label>
+                                <select id="org-announcement-target" required class="form-control" style="font-weight:bold;">
+                                    <option value="all">الجميع (منظمون ومشاركون)</option>
+                                    <option value="organizers">المنظمون فقط</option>
+                                    <option value="participants">المشاركون (الطلاب) فقط</option>
+                                </select>
+                            </div>
+                            
+                            <div style="text-align:left;border-top:1px solid #e5e7eb;padding-top:15px;">
+                                <button type="submit" class="btn btn-secondary" style="padding:8px 25px;">
+                                    نشر الإعلان <span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-right:4px;">campaign</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Active Announcements Card -->
+                    <div class="panel-card" style="margin-top:24px;">
+                        <div class="panel-header">
+                            <h3 class="panel-title"><span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.2rem;margin-left:4px;">campaign</span> الإعلانات النشطة حالياً</h3>
+                        </div>
+                        <div style="overflow-x:auto;margin-top:10px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>تاريخ النشر</th>
+                                        <th>العنوان</th>
+                                        <th>الفترة (من - إلى)</th>
+                                        <th>المستهدف</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="org-announcements-tbody">
+                                    <!-- Injected dynamically via JS -->
+                                    <tr>
+                                        <td colspan="4" class="no-data">لا توجد إعلانات نشطة حالياً</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /page content -->
+    </main>
+</div><!-- /flex wrapper -->
+
+    <!-- Detailed Modal View for Health notes / Notes -->
+    <div class="admin-modal" id="org-student-detail-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="org-modal-title">تفاصيل إضافية</h3>
+                <span class="modal-close" onclick="closeOrgDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="org-modal-body-content">
+                <!-- Injected via JS -->
+            </div>
+            <div style="text-align:left;">
+                <button class="btn btn-outline" onclick="closeOrgDetailModal()">إغلاق</button>
+            </div>
+        </div>
+    <!-- Announcement Detail Modal -->
+    <div class="admin-modal" id="org-announcement-modal" style="display:none;align-items:center;justify-content:center;z-index:1300;">
+        <div class="modal-card" style="max-width:500px;width:90%;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="org-announcement-modal-title"><span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.35rem;margin-left:4px;">campaign</span> تفاصيل الإعلان</h3>
+                <span class="modal-close" onclick="closeOrgAnnouncementModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="text-align:right;direction:rtl;">
+                <p id="org-announcement-modal-content" class="text-sm font-semibold text-on-surface-variant leading-relaxed whitespace-pre-wrap"></p>
+            </div>
+            <div style="text-align:left;display:flex;justify-content:flex-end;gap:10px;padding:15px;border-top:1px solid #e5e7eb;">
+                <button class="btn btn-outline" onclick="closeOrgAnnouncementModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel Export Columns Selector Modal -->
+    <div class="admin-modal" id="org-export-columns-modal" style="display:none;align-items:center;justify-content:center;z-index:1300;">
+        <div class="modal-card" style="max-width:500px;width:90%;">
+            <div class="modal-header">
+                <h3 class="modal-title"><span class="material-symbols-outlined align-middle icon-blue" style="font-size:1.35rem;margin-left:4px;">bar_chart</span> تحديد الأعمدة للتصدير لـ Excel</h3>
+                <span class="modal-close" onclick="closeOrgExportModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="text-align:right;direction:rtl;">
+                <div style="margin-bottom:15px;">
+                    <label style="font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#003527;">
+                        <input type="checkbox" id="org-export-select-all-cols" checked style="width:18px;height:18px;accent-color:#003527;">
+                        تحديد الكل / إلغاء التحديد
+                    </label>
+                </div>
+                <div id="org-export-columns-list" class="export-columns-grid" style="max-height:250px;overflow-y:auto;border:1px solid #e5e7eb;border-radius:8px;padding:15px;background:#f0faf7;"></div>
+            </div>
+            <div style="text-align:left;display:flex;justify-content:flex-end;gap:10px;padding:15px;border-top:1px solid #e5e7eb;">
+                <button class="btn btn-outline" onclick="closeOrgExportModal()">إلغاء</button>
+                <button class="btn btn-secondary" id="btn-org-confirm-export">تصدير <span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-right:4px;">download</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Question Modal -->
+    <div class="admin-modal" id="org-question-modal" style="display:none;align-items:center;justify-content:center;z-index:1300;">
+        <div class="modal-card" style="max-width:500px;width:90%;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="org-question-modal-title">إضافة سؤال جديد</h3>
+                <span class="modal-close" onclick="closeOrgQuestionModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="text-align:right;direction:rtl;">
+                <input type="hidden" id="org-modal-question-id">
+                <div class="form-group">
+                    <label for="org-question-text" class="form-label">نص السؤال <span style="color:#ef4444;">*</span></label>
+                    <input type="text" id="org-question-text" class="form-control" placeholder="مثال: هل تعاني من أي أمراض مزمنة؟" required>
+                </div>
+                <div class="form-group">
+                    <label for="org-question-type" class="form-label">نوع الإجابة <span style="color:#ef4444;">*</span></label>
+                    <select id="org-question-type" class="form-control" onchange="onOrgQuestionTypeChange()" required>
+                        <option value="text">نص مفتوح (مكتوب)</option>
+                        <option value="select">خيارات متعددة (قائمة منسدلة)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="org-question-options-group" style="display:none;">
+                    <label for="org-question-options" class="form-label">الخيارات المتاحة (افصل بين الخيارات بفاصلة ٫) <span style="color:#ef4444;">*</span></label>
+                    <input type="text" id="org-question-options" class="form-control" placeholder="مثال: نعم، لا، أحياناً">
+                </div>
+                
+                <div class="form-group" style="margin-top: 15px; margin-bottom: 10px;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="org-question-required" style="width: 18px; height: 18px; accent-color: var(--primary-color);">
+                        <span style="font-weight: 700; color: var(--text-dark);">سؤال إجباري (يمنع التسجيل بدون إجابة)</span>
+                    </label>
+                </div>
+
+                <div class="form-group" style="margin-top: 10px;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="org-question-status" checked style="width: 18px; height: 18px; accent-color: var(--primary-color);">
+                        <span style="font-weight: 700; color: var(--text-dark);">تفعيل السؤال في استمارة التسجيل</span>
+                    </label>
+                </div>
+            </div>
+            <div style="text-align: left; display: flex; justify-content: flex-end; gap: 10px; padding: 15px; border-top: 1px solid var(--border-color);">
+                <button class="btn btn-outline" onclick="closeOrgQuestionModal()">إلغاء</button>
+                <button class="btn btn-secondary" onclick="saveOrgQuestion()" style="padding: 6px 20px;">حفظ السؤال <span class="material-symbols-outlined align-middle icon-filled" style="font-size:1.1rem;margin-right:4px;">save</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة لبرنامج رواد المستقبل © 2026</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <!-- We will reuse dashboard logic to prevent code duplication, but custom loaded for permissions -->
+    <script src="js/admin.js"></script>
+    <script>
+        const defaultWheelValues = [10, 15, 20, 30, 50, 75, 100, 150, 10, 25, 40, 50, 75, 100, 120, 150];
+        let cachedWheelValues = [];
+        let registrationsData = [];
+
+        function getWheelValues() {
+            return (cachedWheelValues && cachedWheelValues.length > 0) ? cachedWheelValues : defaultWheelValues;
+        }
+
+        function getWheelColors(length) {
+            const baseColors = ['#065446', '#FADCAC', '#03322a', '#e3be8c'];
+            const colors = [];
+            for (let i = 0; i < length; i++) {
+                colors.push(baseColors[i % baseColors.length]);
+            }
+            return colors;
+        }
+
+        let startAngle = 0;
+        let lastSectorIndex = -1;
+        let spinTimeout = null;
+        let spinAngleStart = 10;
+        let spinTime = 0;
+        let spinTimeTotal = 0;
+        let canvas, ctx;
+
+        let organizerInfo = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Guard
+            const isLoggedIn = sessionStorage.getItem('organizerLoggedIn') === 'true' || localStorage.getItem('organizerLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const email = sessionStorage.getItem('organizerEmail') || localStorage.getItem('organizerEmail');
+            const name = sessionStorage.getItem('organizerName') || localStorage.getItem('organizerName');
+            let perms = JSON.parse(sessionStorage.getItem('organizerPermissions') || localStorage.getItem('organizerPermissions') || '[]');
+
+            // Check organizer permissions from database (sync with latest DB permissions)
+            // Skip this for the super admin who always has all permissions
+            const isAdmin = sessionStorage.getItem('adminLoggedIn') === 'true' || localStorage.getItem('adminLoggedIn') === 'true';
+            if (!isAdmin) {
+                try {
+                    const organizers = await db.get('organizers') || [];
+                    const orgRecord = organizers.find(o => o.email && o.email.toLowerCase() === (email || '').toLowerCase());
+                    if (orgRecord && orgRecord.permissions) {
+                        // Use the DB permissions as the source of truth for accepted organizers
+                        if (orgRecord.status === 'accepted') {
+                            perms = orgRecord.permissions;
+                            sessionStorage.setItem('organizerPermissions', JSON.stringify(perms));
+                            if (localStorage.getItem('organizerPermissions')) {
+                                localStorage.setItem('organizerPermissions', JSON.stringify(perms));
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.error('Error syncing organizer permissions from DB:', e);
+                }
+            }
+
+            organizerInfo = { email, name, perms };
+
+            // Update UI elements
+            document.getElementById('org-welcome-msg').textContent = `مرحباً بك كمنظم: ${name}!`;
+            const mobileMsg = document.getElementById('org-welcome-msg-mobile');
+            if (mobileMsg) mobileMsg.textContent = `مرحباً بك، ${name}!`;
+            const sidebarName = document.getElementById('org-sidebar-name');
+            if (sidebarName) sidebarName.textContent = name || 'المنظم';
+
+            // Show top bar on desktop
+            const topBar = document.getElementById('org-topbar');
+            if (topBar) topBar.style.display = 'flex';
+
+            // Show sidebar on desktop by default
+            const sidebar = document.getElementById('org-sidebar');
+            if (sidebar && window.innerWidth >= 1024) {
+                sidebar.style.transform = 'translateX(0)';
+                sidebar.style.position = 'sticky';
+                sidebar.style.height = '100vh';
+                sidebar.style.top = '0';
+                document.getElementById('org-main-content').style.marginRight = '0';
+            }
+
+            // Display permissions badges
+            const permContainer = document.getElementById('permissions-container');
+            permContainer.innerHTML = '';
+            const permContainerMobile = document.getElementById('permissions-container-mobile');
+            if (permContainerMobile) permContainerMobile.innerHTML = '';
+
+            const permLabels = {
+                'qimam_stars': 'نجوم برنامج قمم <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:0.95rem;margin-right:2px;">star</span>',
+                'hamat_stars': 'نجوم برنامج هامات <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:0.95rem;margin-right:2px;">star</span>',
+                'registration': 'إدارة التسجيل <span class="material-symbols-outlined align-middle icon-teal" style="font-size:0.95rem;margin-right:2px;">assignment</span>',
+                'surveys': 'إدارة الاستبيانات <span class="material-symbols-outlined align-middle icon-blue" style="font-size:0.95rem;margin-right:2px;">bar_chart</span>',
+                'attendance': 'دفتر التحضير والغياب <span class="material-symbols-outlined align-middle icon-orange" style="font-size:0.95rem;margin-right:2px;">description</span>',
+                'announcements': 'إصدار الإعلانات <span class="material-symbols-outlined align-middle icon-orange" style="font-size:0.95rem;margin-right:2px;">campaign</span>'
+            };
+
+            perms.forEach(p => {
+                if (permLabels[p]) {
+                    const badge = document.createElement('span');
+                    badge.className = 'perm-badge';
+                    badge.innerHTML = permLabels[p];
+                    permContainer.appendChild(badge);
+                    if (permContainerMobile) {
+                        const badge2 = badge.cloneNode(true);
+                        badge2.style.background = 'rgba(255,255,255,0.2)';
+                        badge2.style.color = '#fff';
+                        badge2.style.border = '1px solid rgba(255,255,255,0.3)';
+                        permContainerMobile.appendChild(badge2);
+                    }
+                }
+            });
+
+            // Pre-load wheel values
+            cachedWheelValues = await db.get('wheel_values') || defaultWheelValues;
+
+            // Pre-load registrations to memory cache
+            registrationsData = await db.get('registrations') || [];
+
+            // Build dynamic tabs based on permissions
+            await buildTabs();
+
+            // Setup Lucky Wheel Canvas
+            canvas = document.getElementById("wheel-canvas");
+            ctx = canvas.getContext("2d");
+            drawWheel();
+
+            // Background click to dismiss fullscreen wheel
+            const container = document.querySelector('.wheel-canvas-container');
+            if (container) {
+                container.addEventListener('click', (e) => {
+                    if (e.target === container && container.classList.contains('spinning')) {
+                        // Only allow dismissing if not spinning
+                        const spinBtn = document.getElementById('spin-btn');
+                        if (spinBtn && !spinBtn.disabled) {
+                            container.classList.remove('spinning');
+                        }
+                    }
+                });
+            }
+
+            // Load students list in Lucky Wheel selector
+            await loadWheelStudents();
+
+            // Background silent sync with Google Sheets on load after 3 seconds
+            setTimeout(async () => {
+                if (typeof window.syncWithGoogleSheets === 'function') {
+                    const updatedRegs = await window.syncWithGoogleSheets({ silent: true });
+                    if (updatedRegs) {
+                        registrationsData = updatedRegs;
+                        const activeTab = document.querySelector('.org-tab-content.active');
+                        if (activeTab && activeTab.id === 'tab-registrations') {
+                            await loadRegistrationsSection();
+                        }
+                    }
+                }
+            }, 3000);
+
+            // Handle logout
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                sessionStorage.clear();
+                localStorage.removeItem('organizerLoggedIn');
+                localStorage.removeItem('organizerEmail');
+                localStorage.removeItem('organizerName');
+                localStorage.removeItem('organizerPermissions');
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminEmail');
+                window.location.href = 'login.html';
+            });
+        });
+
+        // ---- helper: create sidebar nav link ----
+        function createSidebarLink({ id, icon, label, tabId, onActivate }) {
+            const a = document.createElement('button');
+            a.id = id;
+            a.dataset.tabId = tabId;
+            a.className = 'org-sidebar-link';
+            a.style.cssText = 'width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:none;background:none;color:#404944;cursor:pointer;font-family:"Cairo",sans-serif;font-weight:600;font-size:0.9rem;text-align:right;transition:all .2s;';
+            a.innerHTML = `<span class="material-symbols-outlined" style="font-size:1.2rem;">${icon}</span><span>${label}</span>`;
+            a.onmouseover = () => { if (!a.classList.contains('active')) { a.style.background = 'rgba(0,0,0,0.04)'; a.style.color = '#003527'; } };
+            a.onmouseout  = () => { if (!a.classList.contains('active')) { a.style.background = 'none'; a.style.color = '#404944'; } };
+            a.onclick = onActivate;
+            return a;
+        }
+
+        async function buildTabs() {
+            const tabsContainer = document.getElementById('org-tabs-container');
+            tabsContainer.innerHTML = '';
+            const sidebarNav = document.getElementById('org-sidebar-nav');
+            if (sidebarNav) {
+                sidebarNav.innerHTML = '';
+                sidebarNav.style.position = 'relative';
+                const ind = document.createElement('div');
+                ind.id = 'org-sidebar-indicator';
+                sidebarNav.appendChild(ind);
+            }
+
+            const perms = organizerInfo.perms;
+            let firstActive = '';
+
+            // 1. Wheel (available if has qimam_stars or hamat_stars)
+            if (perms.includes('qimam_stars') || perms.includes('hamat_stars')) {
+                const btn = document.createElement('button');
+                btn.className = 'org-tab-btn';
+                btn.id = 'btn-tab-wheel';
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle icon-filled icon-orange" style="font-size:1.1rem;margin-left:6px;">casino</span> عجلة الحظ للمشاركين';
+                btn.onclick = () => showTab('lucky-wheel');
+                tabsContainer.appendChild(btn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-wheel', icon: 'casino', label: 'عجلة الحظ', tabId: 'lucky-wheel', onActivate: () => showTab('lucky-wheel') }));
+                if (!firstActive) firstActive = 'lucky-wheel';
+            }
+
+            // 2. Registrations
+            if (perms.includes('registration')) {
+                const btn = document.createElement('button');
+                btn.className = 'org-tab-btn';
+                btn.id = 'btn-tab-regs';
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.1rem;margin-left:6px;">assignment</span> إدارة التسجيلات';
+                btn.onclick = async () => { showTab('registrations'); await loadRegistrationsSection(); };
+                tabsContainer.appendChild(btn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-regs', icon: 'group', label: 'إدارة التسجيلات', tabId: 'registrations', onActivate: async () => { showTab('registrations'); await loadRegistrationsSection(); } }));
+                if (!firstActive) firstActive = 'registrations';
+
+                // Registration Settings
+                const settingsBtn = document.createElement('button');
+                settingsBtn.className = 'org-tab-btn';
+                settingsBtn.id = 'btn-tab-reg-settings';
+                settingsBtn.innerHTML = '<span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:6px;">settings</span> إعدادات التسجيل';
+                settingsBtn.onclick = async () => { showTab('reg-settings'); await loadOrgRegistrationSettings(); };
+                tabsContainer.appendChild(settingsBtn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-reg-settings', icon: 'settings', label: 'إعدادات التسجيل', tabId: 'reg-settings', onActivate: async () => { showTab('reg-settings'); await loadOrgRegistrationSettings(); } }));
+            }
+
+            // 3. Surveys
+            if (perms.includes('surveys')) {
+                const btn = document.createElement('button');
+                btn.className = 'org-tab-btn';
+                btn.id = 'btn-tab-surveys';
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle icon-blue" style="font-size:1.1rem;margin-left:6px;">bar_chart</span> إدارة الاستبيانات';
+                btn.onclick = async () => { showTab('surveys'); await loadSurveysSection(); };
+                tabsContainer.appendChild(btn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-surveys', icon: 'quiz', label: 'إدارة الاستبيانات', tabId: 'surveys', onActivate: async () => { showTab('surveys'); await loadSurveysSection(); } }));
+                if (!firstActive) firstActive = 'surveys';
+            }
+
+            // 4. Attendance
+            if (perms.includes('attendance_qimam') || perms.includes('attendance_hamat')) {
+                const btn = document.createElement('button');
+                btn.className = 'org-tab-btn';
+                btn.id = 'btn-tab-attendance';
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.1rem;margin-left:6px;">calendar_month</span> دفتر التحضير والغياب';
+                btn.onclick = async () => { showTab('attendance'); await loadOrgAttendanceSection(); };
+                tabsContainer.appendChild(btn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-attendance', icon: 'calendar_today', label: 'دفتر التحضير', tabId: 'attendance', onActivate: async () => { showTab('attendance'); await loadOrgAttendanceSection(); } }));
+                if (!firstActive) firstActive = 'attendance';
+            }
+
+            // 4.5. Announcements (available if has announcements permission)
+            if (perms.includes('announcements')) {
+                const btn = document.createElement('button');
+                btn.className = 'org-tab-btn';
+                btn.id = 'btn-tab-announcements';
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle icon-orange" style="font-size:1.1rem;margin-left:6px;">campaign</span> إدارة الإعلانات';
+                btn.onclick = async () => { showTab('announcements'); await loadOrgAnnouncementsSection(); };
+                tabsContainer.appendChild(btn);
+                if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-announcements', icon: 'campaign', label: 'إدارة الإعلانات', tabId: 'announcements', onActivate: async () => { showTab('announcements'); await loadOrgAnnouncementsSection(); } }));
+                if (!firstActive) firstActive = 'announcements';
+            }
+
+            // 5. Leaderboard / Ranking (always visible to all organizers once logged in)
+            const leaderboardBtn = document.createElement('button');
+            leaderboardBtn.className = 'org-tab-btn';
+            leaderboardBtn.id = 'btn-tab-leaderboard';
+            leaderboardBtn.innerHTML = '<span class="material-symbols-outlined align-middle icon-filled icon-gold" style="font-size:1.1rem;margin-left:6px;">emoji_events</span> ترتيب الطلاب';
+            leaderboardBtn.onclick = async () => { showTab('leaderboard'); await loadLeaderboardSection(); if (typeof window.triggerCelebrationAnimation === 'function') window.triggerCelebrationAnimation(); };
+            tabsContainer.appendChild(leaderboardBtn);
+            if (sidebarNav) sidebarNav.appendChild(createSidebarLink({ id: 'sl-leaderboard', icon: 'emoji_events', label: 'ترتيب الطلاب', tabId: 'leaderboard', onActivate: async () => { showTab('leaderboard'); await loadLeaderboardSection(); if (typeof window.triggerCelebrationAnimation === 'function') window.triggerCelebrationAnimation(); } }));
+            if (!firstActive) firstActive = 'leaderboard';
+
+            // Divider + home link in sidebar
+            if (sidebarNav) {
+                const div = document.createElement('div');
+                div.style.cssText = 'height:1px;background:rgba(191,201,195,0.2);margin:8px 4px;';
+                sidebarNav.appendChild(div);
+                sidebarNav.appendChild(createSidebarLink({ id: 'sl-home', icon: 'home', label: 'الصفحة الرئيسية', tabId: '', onActivate: () => { window.location.href = 'index.html'; } }));
+            }
+
+            // Activate first tab
+            if (firstActive) {
+                showTab(firstActive);
+                if (firstActive === 'registrations') await loadRegistrationsSection();
+                if (firstActive === 'surveys') await loadSurveysSection();
+                if (firstActive === 'attendance') await loadOrgAttendanceSection();
+                if (firstActive === 'reg-settings') await loadOrgRegistrationSettings();
+                if (firstActive === 'announcements') await loadOrgAnnouncementsSection();
+                if (firstActive === 'leaderboard') {
+                    await loadLeaderboardSection();
+                    if (typeof window.triggerCelebrationAnimation === 'function') window.triggerCelebrationAnimation();
+                }
+            } else {
+                tabsContainer.innerHTML = '<p style="color:#dc2626;font-weight:700;">ليس لديك أي صلاحيات نشطة حالياً. يرجى التواصل مع المشرف العام.</p>';
+            }
+        }
+
+        let previousOrgActiveIndex = 0;
+        
+        function getOrgLinkIndex(link) {
+            const links = Array.from(document.querySelectorAll('.org-sidebar-link'));
+            return links.indexOf(link);
+        }
+        
+        function updateOrgSidebarIndicator(activeLink, isInitial = false) {
+            const indicator = document.getElementById('org-sidebar-indicator');
+            if (!indicator || !activeLink) return;
+            
+            const newActiveIndex = getOrgLinkIndex(activeLink);
+            
+            // تطبيق تأثير التمدد السائل عند الانتقال (Stretch Liquid Effect)
+            if (!isInitial && newActiveIndex !== previousOrgActiveIndex && previousOrgActiveIndex !== -1) {
+                const isMovingDown = newActiveIndex > previousOrgActiveIndex;
+                indicator.classList.remove('moving-up', 'moving-down');
+                indicator.classList.add(isMovingDown ? 'moving-down' : 'moving-up');
+                
+                setTimeout(() => {
+                    indicator.classList.remove('moving-up', 'moving-down');
+                }, 350);
+            }
+            
+            previousOrgActiveIndex = newActiveIndex;
+            
+            // حساب الموقع الفعلي للرابط المحدد بالنسبة للقائمة
+            const navMenu = activeLink.parentNode;
+            const navRect = navMenu.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            
+            const top = linkRect.top - navRect.top + navMenu.scrollTop;
+            const height = linkRect.height;
+            
+            indicator.style.top = `${top}px`;
+            indicator.style.height = `${height}px`;
+        }
+
+        function showTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.org-tab-content').forEach(c => c.classList.remove('active'));
+            // Deactivate all buttons
+            document.querySelectorAll('.org-tab-btn').forEach(b => b.classList.remove('active'));
+            // Deactivate all sidebar links
+            document.querySelectorAll('.org-sidebar-link').forEach(l => {
+                l.classList.remove('active');
+                l.style.background = 'none';
+                l.style.color = '#404944';
+                l.style.fontWeight = '600';
+                l.style.borderRight = 'none';
+            });
+
+            const tabMap = {
+                'lucky-wheel':   { panel: 'tab-lucky-wheel',   legacyBtn: 'btn-tab-wheel',         sidebarLink: 'sl-wheel' },
+                'registrations': { panel: 'tab-registrations', legacyBtn: 'btn-tab-regs',          sidebarLink: 'sl-regs' },
+                'reg-settings':  { panel: 'tab-reg-settings',  legacyBtn: 'btn-tab-reg-settings',  sidebarLink: 'sl-reg-settings' },
+                'surveys':       { panel: 'tab-surveys',        legacyBtn: 'btn-tab-surveys',       sidebarLink: 'sl-surveys' },
+                'attendance':    { panel: 'tab-attendance',     legacyBtn: 'btn-tab-attendance',    sidebarLink: 'sl-attendance' },
+                'leaderboard':   { panel: 'tab-leaderboard',    legacyBtn: 'btn-tab-leaderboard',   sidebarLink: 'sl-leaderboard' },
+                'announcements': { panel: 'tab-announcements', legacyBtn: 'btn-tab-announcements', sidebarLink: 'sl-announcements' },
+            };
+
+            const mapping = tabMap[tabId];
+            if (!mapping) return;
+
+            // Activate panel
+            const panel = document.getElementById(mapping.panel);
+            if (panel) panel.classList.add('active');
+
+            // Activate legacy btn
+            const legacyBtn = document.getElementById(mapping.legacyBtn);
+            if (legacyBtn) legacyBtn.classList.add('active');
+
+            // Activate sidebar link
+            const sidebarLink = document.getElementById(mapping.sidebarLink);
+            if (sidebarLink) {
+                sidebarLink.classList.add('active');
+                sidebarLink.style.background = 'none';
+                sidebarLink.style.color = '#003527';
+                sidebarLink.style.fontWeight = '700';
+                sidebarLink.style.borderRight = 'none';
+                
+                // تحديث موضع المؤشر السائل
+                setTimeout(() => {
+                    updateOrgSidebarIndicator(sidebarLink);
+                }, 50);
+            }
+
+            // Close mobile sidebar after nav
+            if (window.innerWidth < 1024) {
+                const sidebar = document.getElementById('org-sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                if (sidebar) sidebar.classList.remove('open');
+                if (overlay) overlay.style.display = 'none';
+            }
+        }
+
+        // تحديث موضع المؤشر السائل بالمنظم عند تغيير حجم الشاشة
+        window.addEventListener('resize', () => {
+            const currentOrgActiveLink = document.querySelector('.org-sidebar-link.active');
+            if (currentOrgActiveLink) {
+                updateOrgSidebarIndicator(currentOrgActiveLink, true);
+            }
+        });
+
+        // --- Lucky Wheel Canvas Drawings ---
+        function drawWheel() {
+            if (!ctx) return;
+            const wVals = getWheelValues();
+            const wColors = getWheelColors(wVals.length);
+            const wArc = Math.PI / (wVals.length / 2);
+            const outsideRadius = 170;
+            const textRadius = 130;
+            const insideRadius = 40;
+
+            ctx.clearRect(0, 0, 360, 360);
+
+            ctx.strokeStyle = "#fff";
+            ctx.lineWidth = 2;
+
+            for (let i = 0; i < wVals.length; i++) {
+                const angle = startAngle + i * wArc;
+                ctx.fillStyle = wColors[i];
+
+                ctx.beginPath();
+                ctx.arc(180, 180, outsideRadius, angle, angle + wArc, false);
+                ctx.arc(180, 180, insideRadius, angle + wArc, angle, true);
+                ctx.stroke();
+                ctx.fill();
+
+                ctx.save();
+                ctx.fillStyle = "#fff";
+                ctx.translate(180, 180);
+                ctx.rotate(angle + wArc / 2);
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.font = 'bold 15px Cairo';
+                const text = wVals[i].toString();
+                ctx.fillText(text, 150, 0);
+                ctx.restore();
+            }
+        }
+
+        async function loadWheelStudents(searchQuery = '') {
+            const select = document.getElementById('spin-student-select');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="" disabled selected>اختر طالباً من قائمتك</option>';
+
+            registrationsData = await db.get('registrations') || [];
+            const perms = organizerInfo.perms;
+            const q = searchQuery.toLowerCase().trim();
+
+            // Filter students based on permissions and search query
+            const filtered = registrationsData.filter(student => {
+                if (!student.isConfirmed) return false;
+                const matchesPerm = (student.division === 'قمم' && perms.includes('qimam_stars')) ||
+                                    (student.division === 'هامات' && perms.includes('hamat_stars'));
+                if (!matchesPerm) return false;
+                
+                if (q) {
+                    return student.name.toLowerCase().includes(q);
+                }
+                return true;
+            });
+
+            filtered.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = `${s.name} (${s.division === 'قمم' ? 'قمم' : 'هامات'})`;
+                if (String(s.id) === String(currentValue)) {
+                    opt.selected = true;
+                }
+                select.appendChild(opt);
+            });
+        }
+
+        async function onStudentSelectChange() {
+            const select = document.getElementById('spin-student-select');
+            const studentId = select.value;
+
+            if (!studentId) return;
+
+            const registrations = await db.get('registrations') || [];
+            const student = registrations.find(r => String(r.id) === String(studentId));
+
+            if (student) {
+                document.getElementById('selected-student-stats').style.display = 'block';
+                document.getElementById('selected-student-name').textContent = student.name;
+                document.getElementById('selected-student-div').textContent = student.division === 'قمم' ? 'قمم (الابتدائي)' : 'هامات (المتوسط/الثانوي)';
+                document.getElementById('selected-student-stars').textContent = student.stars || 0;
+                document.getElementById('selected-student-spins').textContent = student.spins || 0;
+                
+                const goBtn = document.getElementById('go-to-wheel-btn');
+                if (goBtn) goBtn.disabled = false;
+            }
+        }
+
+        function goToWheelPage() {
+            const select = document.getElementById('spin-student-select');
+            const studentId = select.value;
+            if (studentId) {
+                window.location.href = `wheel.html?studentId=${studentId}`;
+            }
+        }
+
+        async function toggleLeaderboardVisibility(checked) {
+            await db.set('show_leaderboard', checked);
+            await renderOrgTable();
+            if (typeof showAlert === 'function') {
+                showAlert('تحديث الإعدادات', checked ? 'تم تفعيل إظهار الترتيب للجميع' : 'تم إخفاء الترتيب عن الجميع', 'success');
+            }
+        }
+
+        // Web Audio API Synthesizer for Mechanical Click
+        let audioCtx = null;
+        function playTickSound() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle'; // triangle waves have a nice mechanical plucky quality
+                osc.frequency.setValueAtTime(850, audioCtx.currentTime); // high frequency pluck
+                osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.035);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch(e) {
+                console.warn("Audio Synthesizer Error:", e);
+            }
+        }
+
+        function wobblePointer(direction = -1) {
+            const pointer = document.getElementById("org-wheel-pointer");
+            if (!pointer) return;
+            
+            // Wobble direction: rotate pointer by 20deg and release it
+            pointer.style.transform = `translate(-50%, -10%) rotate(${direction * 20}deg)`;
+            setTimeout(() => {
+                if (pointer) pointer.style.transform = 'translate(-50%, -10%) rotate(0deg)';
+            }, 60);
+        }
+
+        function spinWheel() {
+            document.getElementById('spin-btn').disabled = true;
+            document.getElementById('spin-student-select').disabled = true;
+            document.getElementById('win-announcement').style.display = 'none';
+
+            // Reset sector index tracker for this spin
+            lastSectorIndex = -1;
+
+            // Scale up the wheel container dynamically on spin click
+            const container = document.querySelector('.wheel-canvas-container');
+            if (container) {
+                container.classList.add('spinning');
+            }
+
+            spinAngleStart = Math.random() * 10 + 10;
+            spinTime = 0;
+            spinTimeTotal = Math.random() * 3000 + 4000;
+            rotateWheel();
+        }
+
+        function rotateWheel() {
+            spinTime += 30;
+            if (spinTime >= spinTimeTotal) {
+                stopRotateWheel();
+                return;
+            }
+            const spinAngle = spinAngleStart - easeOut(spinTime, 0, spinAngleStart, spinTimeTotal);
+            startAngle += (spinAngle * Math.PI / 180);
+            drawWheel();
+
+            // Physical ticking and pointer wobble calculations
+            const wVals = getWheelValues();
+            const wArc = Math.PI / (wVals.length / 2);
+            const currentSectorIndex = Math.floor(startAngle / wArc);
+            if (currentSectorIndex !== lastSectorIndex) {
+                lastSectorIndex = currentSectorIndex;
+                playTickSound();
+                wobblePointer(-1);
+            }
+
+            spinTimeout = setTimeout(rotateWheel, 30);
+        }
+
+        async function stopRotateWheel() {
+            clearTimeout(spinTimeout);
+            const wVals = getWheelValues();
+            const wArc = Math.PI / (wVals.length / 2);
+            const degrees = startAngle * 180 / Math.PI + 90;
+            const arcd = wArc * 180 / Math.PI;
+            const index = Math.floor((360 - degrees % 360) / arcd);
+            
+            // Landed value
+            const finalIndex = (index + wVals.length) % wVals.length;
+            const wonStars = wVals[finalIndex];
+
+            // Update database
+            const studentId = document.getElementById('spin-student-select').value;
+            const registrations = await db.get('registrations') || [];
+            const studentIndex = registrations.findIndex(r => String(r.id) === String(studentId));
+
+            if (studentIndex !== -1) {
+                const student = registrations[studentIndex];
+                student.stars = (student.stars || 0) + wonStars;
+                student.spins = (student.spins || 0) + 1;
+
+                registrations[studentIndex] = student;
+                await db.set('registrations', registrations);
+                registrationsData = registrations; // sync cache
+
+                // Update UI Stats
+                document.getElementById('selected-student-stars').textContent = student.stars;
+                document.getElementById('selected-student-spins').textContent = student.spins;
+
+                // Announcement pop-up
+                document.getElementById('winner-student-name').textContent = student.name;
+                document.getElementById('win-stars-val').textContent = wonStars;
+                document.getElementById('win-announcement').style.display = 'block';
+
+                showAlert('ربح نقاط!', `حصل الطالب ${student.name} على ${wonStars} نجمة إضافية!`, 'success');
+            }
+
+            // Re-enable selectors
+            document.getElementById('spin-btn').disabled = false;
+            document.getElementById('spin-student-select').disabled = false;
+        }
+
+        window.closeFullscreenWheel = function() {
+            const container = document.querySelector('.wheel-canvas-container');
+            if (container) {
+                container.classList.remove('spinning');
+            }
+        };
+
+        function easeOut(t, b, c, d) {
+            const ts = (t /= d) * t;
+            const tc = ts * t;
+            return b + c * (tc + -3 * ts + 3 * t);
+        }
+
+        // --- Permissions Sections Loaders ---
+        async function loadRegistrationsSection() {
+            // Renders standard student registrations management interface in 'org-registration-table-wrapper'
+            // We can inject dashboard table logic here, but with limits matching the permission
+            const wrapper = document.getElementById('org-registration-table-wrapper');
+            wrapper.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; background:var(--primary-bg); padding:10px 15px; border-radius:10px; border:1px solid var(--border-color); width: fit-content;">
+                    <label class="switch-container" style="cursor:pointer; font-weight:700; color:var(--primary-dark); display:flex; align-items:center; gap:8px; margin:0;">
+                        <input type="checkbox" id="org-toggle-leaderboard" onchange="toggleLeaderboardVisibility(this.checked)" style="width:18px; height:18px; accent-color:var(--primary-color);">
+                        إظهار الترتيب ولوحة الصدارة للطلاب والمنظمين <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.1rem;margin-right:4px;">emoji_events</span>
+                    </label>
+                </div>
+                <div class="table-controls flex flex-col md:flex-row gap-4 mb-5 justify-between items-stretch md:items-center">
+                    <div class="relative w-full md:max-w-[400px] flex-1">
+                        <input type="text" id="org-search-input" class="form-control w-full" placeholder="البحث باسم الطالب..." oninput="filterOrgTable()" style="padding-right:32px; width:100%;">
+                        <span class="material-symbols-outlined" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; pointer-events: none;">search</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 items-center w-full md:w-auto">
+                        <button class="btn btn-secondary flex-1 sm:flex-none justify-center" id="org-export-registrations-btn" onclick="openOrgExportColumnsModal()"><span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px;">download</span> تصدير إلى Excel</button>
+                        <button class="btn btn-outline flex-1 sm:flex-none justify-center" id="org-sync-sheets-btn" onclick="syncSheetsFromOrganizer()"><span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px;">sync</span> مزامنة مع Excel</button>
+                        <select id="org-stage-filter" class="form-control flex-1 sm:flex-none" style="width:140px;" onchange="filterOrgTable()">
+                            <option value="">جميع المراحل</option>
+                            <option value="ابتدائي">ابتدائي</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="ثانوي">ثانوي</option>
+                        </select>
+                        <select id="org-division-filter" class="form-control flex-1 sm:flex-none" style="width:140px;" onchange="filterOrgTable()">
+                            <option value="">جميع المسارات</option>
+                            <option value="قمم">قمم</option>
+                            <option value="هامات">هامات</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="data-table" style="width:100%; border-collapse:collapse;" id="org-students-table">
+                        <thead>
+                            <tr style="background-color: var(--primary-color); color: var(--white); text-align:right;">
+                                <th style="padding:12px;">اسم الطالب</th>
+                                <th style="padding:12px;">العمر</th>
+                                <th style="padding:12px;">الجوال</th>
+                                <th style="padding:12px;">المسار</th>
+                                <th style="padding:12px;">المرحلة</th>
+                                <th style="padding:12px; text-align:center;">تأكيد الاشتراك</th>
+                                <th style="padding:12px;">كود التفعيل</th>
+                                <th style="padding:12px;">المبلغ المدفوع</th>
+                                <th style="padding:12px; text-align:center;">تم الدفع</th>
+                                <th style="padding:12px;">الملاحظات</th>
+                                <th style="padding:12px;">الترتيب <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;">emoji_events</span></th>
+                                <th style="padding:12px;">النجوم <span class="material-symbols-outlined align-middle icon-gold icon-filled" style="font-size:1.15rem;">star</span></th>
+                                <th style="padding:12px;">اللفات <span class="material-symbols-outlined align-middle icon-orange icon-filled" style="font-size:1.15rem;">casino</span></th>
+                                <th style="padding:12px;">الحضور <span class="material-symbols-outlined align-middle icon-teal" style="font-size:1.15rem;">calendar_today</span></th>
+                                <th style="padding:12px; text-align:center;">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="org-students-tbody">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            await renderOrgTable();
+            
+            // Set toggle checkbox state
+            const isLeaderboardVisible = await db.get('show_leaderboard') !== false;
+            const checkbox = document.getElementById('org-toggle-leaderboard');
+            if (checkbox) checkbox.checked = isLeaderboardVisible;
+        }
+
+        async function renderOrgTable() {
+            const tbody = document.getElementById('org-students-tbody');
+            if (!tbody) return;
+
+            const registrations = await db.get('registrations') || [];
+            registrationsData = registrations; // sync cache
+            const attendanceLogs = await db.get('attendance_logs') || [];
+            tbody.innerHTML = '';
+
+            if (registrations.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد تسجيلات لعرضها.</td></tr>`;
+                return;
+            }
+
+            const showLeaderboard = await db.get('show_leaderboard') !== false;
+
+            registrations.forEach(r => {
+                // Calculate rank
+                const allInDiv = registrations.filter(x => x.division === r.division);
+                allInDiv.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+                const rankIndex = allInDiv.findIndex(x => String(x.id) === String(r.id));
+                const rank = rankIndex !== -1 ? rankIndex + 1 : '--';
+                const displayRank = showLeaderboard ? rank : 'مخفي';
+
+                // Calculate attendance
+                const attDays = attendanceLogs.filter(l => String(l.studentId) === String(r.id) && l.status === 'present').length;
+
+                const paidAmountInput = `
+                    <input type="number" class="form-control" style="width: 70px; padding: 4px; font-size: 0.85rem; text-align: center;" value="${r.paidAmount || 0}" min="0" onchange="updateStudentPaidAmount(${r.id}, this.value)">
+                `;
+
+                const paymentStatusButton = r.isPaid
+                    ? `<button class="btn btn-sm" style="background-color: #2d6a4f; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.8rem; cursor: pointer; font-weight: 700;" onclick="toggleStudentPaymentStatus(${r.id})">تم الدفع ✓</button>`
+                    : `<button class="btn btn-sm btn-outline" style="border: 1px solid #d90429; color: #d90429; background: transparent; border-radius: 4px; padding: 4px 8px; font-size: 0.8rem; cursor: pointer; font-weight: 700;" onclick="toggleStudentPaymentStatus(${r.id})">تم الدفع؟</button>`;
+
+                const phoneDisplay = `
+                    <div style="font-size:0.85rem; line-height: 1.2;">
+                        ${r.parentPhone ? `<div>ولي: ${r.parentPhone}</div>` : ''}
+                        ${r.studentPhone ? `<div>طالب: ${r.studentPhone}</div>` : ''}
+                        ${!r.parentPhone && !r.studentPhone ? '<span style="color:var(--text-muted)">-</span>' : ''}
+                    </div>
+                `;
+
+                const confirmStatusButton = r.isConfirmed
+                    ? `<button class="btn btn-sm" style="background-color: #0c8872; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.8rem; cursor: pointer; font-weight: 700;" onclick="toggleStudentConfirmation(${r.id})">مؤكد ✓</button>`
+                    : `<button class="btn btn-sm btn-outline" style="border: 1px solid #dc2626; color: #dc2626; background: transparent; border-radius: 4px; padding: 4px 8px; font-size: 0.8rem; cursor: pointer; font-weight: 700;" onclick="toggleStudentConfirmation(${r.id})">تأكيد الآن ⏳</button>`;
+
+                const activationCodeHtml = r.isConfirmed
+                    ? `<span style="font-weight: 700; letter-spacing: 1px; color: var(--primary-color);">${r.activationCode || '--'}</span>`
+                    : `<span style="color: var(--text-muted); font-size: 0.85rem;">بانتظار التأكيد</span>`;
+
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-id', r.id);
+                tr.style.borderBottom = '1px solid var(--border-color)';
+                tr.innerHTML = `
+                    <td style="padding:12px; font-weight:600;">${r.name}</td>
+                    <td style="padding:12px;">${r.age}</td>
+                    <td style="padding:12px;">${phoneDisplay}</td>
+                    <td style="padding:12px;"><span class="badge ${r.division === 'قمم' ? 'open' : 'closed'}" style="background-color: ${r.division === 'قمم' ? 'rgba(45,106,79,0.12)' : 'rgba(212,175,55,0.12)'}; color: ${r.division === 'قمم' ? 'var(--primary-color)' : 'var(--secondary-hover)'};">${r.division}</span></td>
+                    <td style="padding:12px;">${r.stage}</td>
+                    <td style="padding:12px; text-align:center;">${confirmStatusButton}</td>
+                    <td style="padding:12px; font-weight:700; letter-spacing:1px;">${activationCodeHtml}</td>
+                    <td style="padding:12px;">${paidAmountInput}</td>
+                    <td style="padding:12px; text-align:center;">${paymentStatusButton}</td>
+                    <td style="padding:12px;">
+                        <input type="text" class="form-control" style="width: 120px; padding: 4px; font-size: 0.85rem;" value="${r.notes || ''}" placeholder="ملاحظات..." onchange="updateStudentNotes(${r.id}, this.value)">
+                    </td>
+                    <td style="padding:12px; font-weight:700; text-align:center;">${displayRank}</td>
+                    <td style="padding:12px; font-weight:700; text-align:center; background-color: rgba(6, 84, 70, 0.12); color: #065446;">${r.stars || 0}</td>
+                    <td style="padding:12px; font-weight:700;">${r.spins || 0}</td>
+                    <td style="padding:12px; font-weight:700; text-align:center; background-color: rgba(250, 220, 172, 0.4); color: #73531b;">${attDays} أيام</td>
+                    <td style="padding:12px; text-align:center;">
+                        <button class="action-icon action-view" title="عرض التفاصيل الكاملة" onclick="viewOrgStudentFullDetails(${r.id})">👁️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterOrgTable() {
+            const q = document.getElementById('org-search-input').value.toLowerCase().trim();
+            const stage = document.getElementById('org-stage-filter').value;
+            const div = document.getElementById('org-division-filter').value;
+
+            const rows = document.querySelectorAll('#org-students-tbody tr');
+
+            rows.forEach(row => {
+                const rId = row.getAttribute('data-id');
+                const reg = registrationsData.find(item => String(item.id) === String(rId));
+
+                if (reg) {
+                    const matchesSearch = reg.name.toLowerCase().includes(q);
+                    const matchesStage = !stage || reg.stage === stage;
+                    const matchesDiv = !div || reg.division === div;
+
+                    if (matchesSearch && matchesStage && matchesDiv) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // --- Surveys Organizer Management Interface ---
+        async function loadSurveysSection() {
+            const wrapper = document.getElementById('org-surveys-wrapper');
+            wrapper.innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; gap:30px; margin-top:15px;">
+                    <!-- Create Survey Form -->
+                    <div style="flex:1; min-width:320px; background-color:var(--primary-bg); border-radius:16px; padding:25px; border:1px solid var(--border-color);">
+                        <h3 style="color:var(--primary-dark); margin-bottom:20px; font-weight:700;">➕ إنشاء استبيان جديد</h3>
+                        <form id="org-create-survey-form" onsubmit="createSurvey(event)">
+                            <div class="form-group">
+                                <label class="form-label">عنوان الاستبيان <span>*</span></label>
+                                <input type="text" id="survey-title" class="form-control" placeholder="مثال: استبيان تقييم اللقاء الأسبوعي الأول" required>
+                            </div>
+                            <div class="form-group" style="margin-top:15px;">
+                                <label class="form-label">مدة صلاحية الاستبيان بالدقائق <span>*</span></label>
+                                <input type="number" id="survey-duration" class="form-control" placeholder="مثال: 60" min="1" required>
+                            </div>
+                            
+                            <div id="survey-questions-build-container" style="margin-top:25px;">
+                                <h4 style="color:var(--primary-dark); font-weight:700; margin-bottom:10px;">الأسئلة:</h4>
+                                <!-- Questions will be built here -->
+                            </div>
+
+                            <button type="button" class="btn btn-outline" style="width:100%; margin-top:15px; background-color:var(--white);" onclick="addNewQuestionToSurvey()">➕ إضافة سؤال</button>
+                            <button type="submit" class="btn btn-secondary" style="width:100%; margin-top:15px; padding:12px;">🚀 إصدار الاستبيان للطلاب</button>
+                        </form>
+                    </div>
+
+                    <!-- Existing Surveys Stats -->
+                    <div style="flex:1; min-width:320px;">
+                        <h3 style="color:var(--primary-dark); margin-bottom:20px; font-weight:700;">📈 الاستبيانات المصدرة</h3>
+                        <div id="org-surveys-stats-container">
+                            <!-- Surveys list stats -->
+                        </div>
+                    </div>
+                </div>
+            `;
+            await renderSurveysList();
+        }
+
+        let tempQuestions = [];
+
+        function addNewQuestionToSurvey() {
+            const container = document.getElementById('survey-questions-build-container');
+            const qId = Date.now() + Math.random().toString(36).substr(2, 5);
+            
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'survey-question-builder';
+            questionDiv.style.backgroundColor = 'var(--white)';
+            questionDiv.style.border = '1px solid var(--border-color)';
+            questionDiv.style.borderRadius = '8px';
+            questionDiv.style.padding = '15px';
+            questionDiv.style.marginTop = '15px';
+            questionDiv.setAttribute('id', `qbuilder-${qId}`);
+
+            questionDiv.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span style="font-weight:700; color:var(--primary-color);">سؤال جديد</span>
+                    <span style="color:var(--danger-color); cursor:pointer; font-weight:bold; font-size:0.9rem;" onclick="removeQuestionFromBuilder('${qId}')">✕ حذف السؤال</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size:0.85rem;">نص السؤال <span>*</span></label>
+                    <input type="text" class="form-control q-text" placeholder="اكتب السؤال هنا..." required>
+                </div>
+                <div class="form-group" style="margin-top:10px;">
+                    <label class="form-label" style="font-size:0.85rem;">نوع الإجابة <span>*</span></label>
+                    <select class="form-control q-type" onchange="onQuestionTypeChange(this, '${qId}')" required>
+                        <option value="text">نص مفتوح (كتابة)</option>
+                        <option value="choice">اختيار من متعدد</option>
+                    </select>
+                </div>
+                <div class="q-options-container" id="opts-${qId}" style="display:none; margin-top:10px; padding:10px; background-color:var(--primary-bg); border-radius:6px;">
+                    <label class="form-label" style="font-size:0.8rem;">خيارات الإجابة (تفصل بفاصلة كوما ,) <span>*</span></label>
+                    <input type="text" class="form-control q-options-input" placeholder="مثال: ممتاز, جيد جداً, مقبول">
+                </div>
+            `;
+            container.appendChild(questionDiv);
+        }
+
+        function removeQuestionFromBuilder(qId) {
+            const div = document.getElementById(`qbuilder-${qId}`);
+            if (div) div.remove();
+        }
+
+        function onQuestionTypeChange(selectEl, qId) {
+            const optsContainer = document.getElementById(`opts-${qId}`);
+            if (selectEl.value === 'choice') {
+                optsContainer.style.display = 'block';
+                optsContainer.querySelector('.q-options-input').setAttribute('required', 'true');
+            } else {
+                optsContainer.style.display = 'none';
+                optsContainer.querySelector('.q-options-input').removeAttribute('required');
+            }
+        }
+
+        async function createSurvey(e) {
+            e.preventDefault();
+            const title = document.getElementById('survey-title').value.trim();
+            const duration = parseInt(document.getElementById('survey-duration').value);
+
+            const qBuilders = document.querySelectorAll('.survey-question-builder');
+            if (qBuilders.length === 0) {
+                showAlert('لا توجد أسئلة', 'يرجى إضافة سؤال واحد على الأقل للاستبيان.', 'error');
+                return;
+            }
+
+            const questions = [];
+            let valid = true;
+
+            qBuilders.forEach(qb => {
+                const text = qb.querySelector('.q-text').value.trim();
+                const type = qb.querySelector('.q-type').value;
+                let options = [];
+
+                if (type === 'choice') {
+                    const optInput = qb.querySelector('.q-options-input').value.trim();
+                    options = optInput.split(',').map(o => o.trim()).filter(o => o.length > 0);
+                    if (options.length < 2) {
+                        valid = false;
+                        showAlert('خيارات غير كافية', 'يرجى كتابة خيارين على الأقل مفصولين بفاصلة لأسئلة الاختيار من متعدد.', 'error');
+                    }
+                }
+
+                questions.push({
+                    id: Date.now() + Math.random().toString(36).substr(2, 5),
+                    text: text,
+                    type: type,
+                    options: options
+                });
+            });
+
+            if (!valid) return;
+
+            // Save survey
+            const surveys = await db.get('surveys') || [];
+            const now = new Date();
+            const expiresAt = new Date(now.getTime() + duration * 60000).toISOString();
+
+            const newSurvey = {
+                id: Date.now(),
+                title: title,
+                durationMinutes: duration,
+                createdAt: now.toISOString(),
+                expiresAt: expiresAt,
+                questions: questions,
+                responses: [],
+                createdBy: organizerInfo.name
+            };
+
+            surveys.push(newSurvey);
+            await db.set('surveys', surveys);
+
+            showAlert('تم النشر', 'تم إصدار الاستبيان بنجاح وهو متاح للمشاركين الآن.', 'success');
+            
+            // Reload surveys list
+            await loadSurveysSection();
+        }
+
+        async function renderSurveysList() {
+            const container = document.getElementById('org-surveys-stats-container');
+            if (!container) return;
+
+            const surveys = await db.get('surveys') || [];
+            container.innerHTML = '';
+
+            if (surveys.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px; background-color:var(--white); border-radius:12px; border:1px solid var(--border-color);">لا توجد استبيانات مصدرة حالياً.</p>`;
+                return;
+            }
+
+            const now = new Date();
+
+            surveys.forEach(s => {
+                const expiresDate = new Date(s.expiresAt);
+                const isActive = expiresDate > now;
+                const statusBadge = isActive ? '<span class="badge open" style="background-color:rgba(45,106,79,0.1); color:var(--primary-color)">نشط</span>' : '<span class="badge closed" style="background-color:rgba(217,4,41,0.1); color:var(--danger-color)">منتهي</span>';
+
+                const card = document.createElement('div');
+                card.style.backgroundColor = 'var(--white)';
+                card.style.border = '1px solid var(--border-color)';
+                card.style.borderRadius = '12px';
+                card.style.padding = '18px';
+                card.style.marginBottom = '15px';
+                card.style.boxShadow = '0 4px 10px rgba(0,0,0,0.02)';
+
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="font-weight:700; color:var(--primary-dark);">${s.title}</h4>
+                        ${statusBadge}
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
+                        <span>تاريخ النشر: ${new Date(s.createdAt).toLocaleTimeString('ar-SA')}</span>
+                        <span style="margin-right:15px;">الردود: ${s.responses ? s.responses.length : 0} حل</span>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button class="btn btn-outline" style="flex:1; padding:6px 12px; font-size:0.85rem;" onclick="viewSurveyResponses(${s.id})">🔍 استعراض الردود</button>
+                        <button class="btn btn-outline" style="padding:6px 12px; border-color:var(--danger-color); color:var(--danger-color); font-size:0.85rem;" onclick="deleteSurvey(${s.id})">حذف</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function deleteSurvey(surveyId) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذا الاستبيان وجميع إجاباته؟')) {
+                const surveys = await db.get('surveys') || [];
+                const filtered = surveys.filter(s => String(s.id) !== String(surveyId));
+                await db.set('surveys', filtered);
+                showAlert('تم الحذف', 'تم حذف الاستبيان بنجاح.', 'success');
+                await renderSurveysList();
+            }
+        }
+
+        async function viewSurveyResponses(surveyId) {
+            const surveys = await db.get('surveys') || [];
+            const survey = surveys.find(s => String(s.id) === String(surveyId));
+
+            if (!survey) return;
+
+            let responsesHtml = `
+                <div style="margin-top:20px; border-top:2px solid var(--border-color); padding-top:20px;">
+                    <h3 style="color:var(--primary-dark); margin-bottom:15px; font-weight:700;">📊 الردود على استبيان: ${survey.title}</h3>
+            `;
+
+            if (!survey.responses || survey.responses.length === 0) {
+                responsesHtml += `<p style="color:var(--text-muted); text-align:center; padding:15px;">لم يقم أي طالب بالحل بعد.</p></div>`;
+                showAlert('لا توجد ردود', 'لا تتوفر أي إجابات لهذا الاستبيان حالياً.', 'error');
+                return;
+            }
+
+            survey.responses.forEach(resp => {
+                responsesHtml += `
+                    <div style="background-color:var(--primary-bg); border:1px solid var(--border-color); padding:15px; border-radius:10px; margin-bottom:15px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem; font-weight:700; color:var(--primary-dark);">
+                            <span>الطالب: ${resp.studentName} (كود: ${resp.studentCode})</span>
+                            <span style="font-weight:normal; font-size:0.8rem; color:var(--text-muted);">${new Date(resp.submittedAt).toLocaleTimeString('ar-SA')}</span>
+                        </div>
+                        <ul style="padding-right:15px; list-style-type:disc; font-size:0.9rem;">
+                `;
+
+                survey.questions.forEach(q => {
+                    const ans = resp.answers[q.id] || 'لم يجب';
+                    responsesHtml += `
+                        <li style="margin-bottom:5px;">
+                            <strong>السؤال:</strong> ${q.text} <br>
+                            <span style="color:var(--primary-color); font-weight:600;">الإجابة:</span> ${ans}
+                        </li>
+                    `;
+                });
+
+                responsesHtml += `</ul></div>`;
+            });
+
+            responsesHtml += `</div>`;
+
+            // Append detailed views to wrapper
+            const detailContainerId = 'survey-details-view-box';
+            let detailBox = document.getElementById(detailContainerId);
+            if (!detailBox) {
+                detailBox = document.createElement('div');
+                detailBox.setAttribute('id', detailContainerId);
+                document.getElementById('org-surveys-wrapper').appendChild(detailBox);
+            }
+            detailBox.innerHTML = responsesHtml;
+            detailBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Attendance Management ---
+        window.activeOrgAttendanceTab = '';
+
+        async function loadOrgAttendanceSection() {
+            const dateInput = document.getElementById('org-attendance-date');
+            if (dateInput && !dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+
+            // Dynamically build program switcher tabs based on organizer permissions
+            const tabsContainer = document.getElementById('org-attendance-program-tabs');
+            if (tabsContainer) {
+                tabsContainer.innerHTML = '';
+                const perms = organizerInfo.perms;
+                const tabs = [];
+                if (perms.includes('attendance_qimam')) tabs.push({ id: 'قمم', label: 'مسار قِمَمْ (الابتدائي) 🌟' });
+                if (perms.includes('attendance_hamat')) tabs.push({ id: 'هامات', label: 'مسار هَامات (المتوسط/الثانوي) 🏆' });
+                
+                // If activeOrgAttendanceTab is not set or not in valid tabs, pick the first one
+                if (!window.activeOrgAttendanceTab || !tabs.some(t => t.id === window.activeOrgAttendanceTab)) {
+                    window.activeOrgAttendanceTab = tabs.length > 0 ? tabs[0].id : '';
+                }
+                
+                if (tabs.length > 1) {
+                    tabs.forEach(tab => {
+                        const btn = document.createElement('button');
+                        btn.className = `attendance-tab-btn ${window.activeOrgAttendanceTab === tab.id ? 'active' : ''}`;
+                        btn.textContent = tab.label;
+                        btn.onclick = async () => {
+                            window.activeOrgAttendanceTab = tab.id;
+                            await loadOrgAttendanceSection();
+                        };
+                        tabsContainer.appendChild(btn);
+                    });
+                    tabsContainer.style.display = 'flex';
+                } else {
+                    tabsContainer.style.display = 'none'; // Only one program, no switcher tabs needed
+                }
+            }
+
+            await renderOrgAttendanceTable();
+        }
+
+        async function renderOrgAttendanceTable() {
+            const tbody = document.getElementById('org-attendance-tbody');
+            if (!tbody) return;
+
+            const dateVal = document.getElementById('org-attendance-date').value;
+            if (!dateVal) return;
+
+            const registrations = await db.get('registrations') || [];
+            registrationsData = registrations; // sync cache
+            const attendanceLogs = await db.get('attendance_logs') || [];
+            const perms = organizerInfo.perms;
+
+            const activeProgram = window.activeOrgAttendanceTab;
+
+            // Filter students based on active program, permissions, and confirmation
+            const filtered = registrations.filter(student => {
+                if (!student.isConfirmed) return false;
+                if (student.division === 'قمم' && !perms.includes('attendance_qimam')) return false;
+                if (student.division === 'هامات' && !perms.includes('attendance_hamat')) return false;
+                if (activeProgram && student.division !== activeProgram) return false;
+                return true;
+            });
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد تسجيلات مطابقة لصلاحياتك حالياً.</td></tr>`;
+                updateOrgAttendanceSummary(0, 0);
+                return;
+            }
+
+            let presentCount = 0;
+            let absentCount = 0;
+
+            filtered.forEach(student => {
+                const log = attendanceLogs.find(l => l.date === dateVal && String(l.studentId) === String(student.id));
+                const status = log ? log.status : 'unset';
+
+                if (status === 'present') presentCount++;
+                if (status === 'absent') absentCount++;
+
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-id', student.id);
+                tr.style.borderBottom = '1px solid var(--border-color)';
+
+                tr.innerHTML = `
+                    <td style="padding:12px; font-weight:600;">${student.name}</td>
+                    <td style="padding:12px;"><span class="badge ${student.division === 'قمم' ? 'open' : 'closed'}" style="background-color: ${student.division === 'قمم' ? 'rgba(45,106,79,0.12)' : 'rgba(212,175,55,0.12)'}; color: ${student.division === 'قمم' ? 'var(--primary-color)' : 'var(--secondary-hover)'};">${student.division}</span></td>
+                    <td style="padding:12px;">${student.stage}</td>
+                    <td style="padding:12px; text-align:center;">
+                        <div class="attendance-btn-group" style="display:flex; justify-content:center; gap:8px;">
+                            <label class="att-status-label" style="cursor:pointer; margin:0;">
+                                <input type="radio" name="status-${student.id}" value="present" ${status === 'present' ? 'checked' : ''} style="display:none;" onchange="recalculateOrgAttendanceSummary()">
+                                <span class="att-status-btn btn-present" style="padding:6px 14px; border-radius:6px; font-weight:bold; border:1px solid var(--border-color); background-color:var(--white); color:var(--text-muted); display:inline-block; transition:all 0.2s;">حاضر ✓</span>
+                            </label>
+                            <label class="att-status-label" style="cursor:pointer; margin:0;">
+                                <input type="radio" name="status-${student.id}" value="absent" ${status === 'absent' ? 'checked' : ''} style="display:none;" onchange="recalculateOrgAttendanceSummary()">
+                                <span class="att-status-btn btn-absent" style="padding:6px 14px; border-radius:6px; font-weight:bold; border:1px solid var(--border-color); background-color:var(--white); color:var(--text-muted); display:inline-block; transition:all 0.2s;">غائب ✕</span>
+                            </label>
+                            <label class="att-status-label" style="cursor:pointer; margin:0;">
+                                <input type="radio" name="status-${student.id}" value="unset" ${status === 'unset' ? 'checked' : ''} style="display:none;" onchange="recalculateOrgAttendanceSummary()">
+                                <span class="att-status-btn btn-unset" style="padding:6px 14px; border-radius:6px; font-weight:bold; border:1px solid var(--border-color); background-color:var(--white); color:var(--text-muted); display:inline-block; transition:all 0.2s;">لم يتم</span>
+                            </label>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateOrgAttendanceSummary(presentCount, absentCount);
+        }
+
+        function filterOrgAttendanceTable() {
+            const q = document.getElementById('org-attendance-search').value.toLowerCase().trim();
+            const tbody = document.getElementById('org-attendance-tbody');
+            if (!tbody) return;
+
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                const nameCell = row.querySelector('td:first-child');
+                if (nameCell) {
+                    const name = nameCell.textContent.toLowerCase();
+                    if (name.includes(q)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function updateOrgAttendanceSummary(present, absent) {
+            const tbody = document.getElementById('org-attendance-tbody');
+            if (!tbody) return;
+
+            const rows = tbody.querySelectorAll('tr');
+            const total = rows.length;
+
+            document.getElementById('org-att-present-count').textContent = present;
+            document.getElementById('org-att-absent-count').textContent = absent;
+
+            const ratio = total > 0 ? Math.round((present / total) * 100) : 0;
+            document.getElementById('org-att-ratio').textContent = `${ratio}%`;
+        }
+
+        function recalculateOrgAttendanceSummary() {
+            const tbody = document.getElementById('org-attendance-tbody');
+            if (!tbody) return;
+
+            let present = 0;
+            let absent = 0;
+
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                const checkedRadio = row.querySelector('input[type="radio"]:checked');
+                if (checkedRadio) {
+                    if (checkedRadio.value === 'present') present++;
+                    if (checkedRadio.value === 'absent') absent++;
+                }
+            });
+
+            updateOrgAttendanceSummary(present, absent);
+        }
+
+        async function saveOrgAttendance() {
+            const dateVal = document.getElementById('org-attendance-date').value;
+            if (!dateVal) {
+                showAlert('خطأ', 'يرجى تحديد التاريخ أولاً.', 'error');
+                return;
+            }
+
+            const tbody = document.getElementById('org-attendance-tbody');
+            if (!tbody) return;
+
+            const rows = tbody.querySelectorAll('tr');
+            if (rows.length === 0) return;
+
+            const registrations = await db.get('registrations') || [];
+            let attendanceLogs = await db.get('attendance_logs') || [];
+            const perms = organizerInfo.perms;
+
+            rows.forEach(row => {
+                const studentId = row.getAttribute('data-id');
+                if (!studentId) return;
+
+                const checkedRadio = row.querySelector('input[type="radio"]:checked');
+                if (!checkedRadio) return;
+
+                const status = checkedRadio.value;
+                const student = registrations.find(r => String(r.id) === String(studentId));
+
+                if (!student) return;
+
+                // Make sure organizer has permission to save for this student division
+                if (student.division === 'قمم' && !perms.includes('attendance_qimam')) return;
+                if (student.division === 'هامات' && !perms.includes('attendance_hamat')) return;
+
+                // Remove existing log for this student and date
+                attendanceLogs = attendanceLogs.filter(l => !(l.date === dateVal && String(l.studentId) === String(studentId)));
+
+                if (status !== 'unset') {
+                     attendanceLogs.push({
+                         date: dateVal,
+                         studentId: student.id,
+                         studentName: student.name,
+                         division: student.division,
+                         status: status,
+                         recordedBy: 'المنظم (' + (organizerInfo.name || 'مجهول') + ')',
+                         recordedAt: new Date().toISOString()
+                     });
+                }
+            });
+
+            await db.set('attendance_logs', attendanceLogs);
+            showAlert('تم حفظ التحضير', 'تم تسجيل وتحديث حضور الطلاب بنجاح.', 'success');
+
+            await renderOrgAttendanceTable();
+        }
+
+        async function exportOrgAttendanceToExcel() {
+            const dateVal = document.getElementById('org-attendance-date').value;
+            if (!dateVal) {
+                showAlert('خطأ', 'يرجى تحديد التاريخ أولاً لتصدير التقرير.', 'error');
+                return;
+            }
+
+            const registrations = await db.get('registrations') || [];
+            const attendanceLogs = await db.get('attendance_logs') || [];
+            const perms = organizerInfo.perms;
+            const hasQimam = perms.includes('attendance_qimam');
+            const hasHamat = perms.includes('attendance_hamat');
+            const filtered = registrations.filter(student => {
+                if (hasQimam && !hasHamat && student.division !== 'قمم') return false;
+                if (hasHamat && !hasQimam && student.division !== 'هامات') return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                showAlert('لا توجد بيانات', 'لا توجد سجلات طلاب للتصدير.', 'error');
+                return;
+            }
+
+            const formatted = filtered.map((r, idx) => {
+                const log = attendanceLogs.find(l => l.date === dateVal && String(l.studentId) === String(r.id));
+                let statusText = 'لم يحضر بعد';
+                if (log) {
+                    statusText = log.status === 'present' ? 'حاضر' : 'غائب';
+                }
+                return {
+                    "م": idx + 1,
+                    "اسم الطالب": r.name,
+                    "المسار": r.division,
+                    "المرحلة الدراسية": r.stage,
+                    "تاريخ التحضير": dateVal,
+                    "حالة الحضور": statusText,
+                    "سجل بواسطة": log ? (log.recordedBy || 'النظام') : '--',
+                    "وقت التسجيل": log ? new Date(log.recordedAt).toLocaleTimeString('ar-SA') : '--'
+                };
+            });
+
+            if (typeof XLSX === 'undefined') {
+                showAlert('خطأ', 'مكتبة SheetJS غير محملة بعد، يرجى الانتظار أو التحقق من اتصال الإنترنت.', 'error');
+                return;
+            }
+
+            const worksheet = XLSX.utils.json_to_sheet(formatted);
+            if (!worksheet['!views']) worksheet['!views'] = [];
+            worksheet['!views'].push({ RTL: true });
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "تحضير الطلاب");
+            XLSX.writeFile(workbook, `Attendance_Report_Org_${dateVal}.xlsx`);
+        }
+
+        // --- Leaderboard / Students Ranking Section ---
+        let currentLeaderboardFilter = 'all'; // 'all', 'قمم', 'هامات'
+        
+        async function loadLeaderboardSection() {
+            const wrapper = document.getElementById('org-leaderboard-wrapper');
+            if (!wrapper) return;
+            
+            wrapper.innerHTML = `
+                <!-- Podium for top 3 -->
+                <div class="podium-wrapper" id="org-leaderboard-podium" style="margin-top: 25px;">
+                    <!-- Dynamic rendering -->
+                </div>
+                <div class="table-controls flex flex-col md:flex-row gap-4 mb-5 justify-between items-stretch md:items-center bg-[var(--primary-bg)] p-4 rounded-xl border border-[var(--border-color)]">
+                    <div class="relative w-full md:max-w-[400px] flex-1">
+                        <input type="text" id="org-leaderboard-search" class="form-control w-full" placeholder="البحث باسم الطالب..." oninput="filterOrgLeaderboard()">
+                    </div>
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                        <button class="btn btn-outline active flex-1 sm:flex-none py-2 px-4 text-[0.9rem]" id="btn-lbl-all" onclick="setLeaderboardFilter('all')">الجميع</button>
+                        <button class="btn btn-outline flex-1 sm:flex-none py-2 px-4 text-[0.9rem]" id="btn-lbl-qimam" onclick="setLeaderboardFilter('قمم')">مسار قمم 🌟</button>
+                        <button class="btn btn-outline flex-1 sm:flex-none py-2 px-4 text-[0.9rem]" id="btn-lbl-hamat" onclick="setLeaderboardFilter('هامات')">مسار هامات 🏆</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="data-table" style="width:100%; border-collapse:collapse;" id="org-leaderboard-table">
+                        <thead>
+                            <tr style="background-color: var(--primary-color); color: var(--white); text-align:right;">
+                                <th style="padding:12px; text-align:center; width:80px;">الترتيب</th>
+                                <th style="padding:12px;">اسم الطالب</th>
+                                <th style="padding:12px;">المسار</th>
+                                <th style="padding:12px;">المرحلة</th>
+                                <th style="padding:12px; text-align:center; width:120px;">النجوم 🌟</th>
+                                <th style="padding:12px; text-align:center; width:120px;">اللفات 🎡</th>
+                            </tr>
+                        </thead>
+                        <tbody id="org-leaderboard-tbody">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            await renderOrgLeaderboard();
+        }
+
+        async function setLeaderboardFilter(filterValue) {
+            currentLeaderboardFilter = filterValue;
+            
+            // Toggle active classes on buttons
+            document.getElementById('btn-lbl-all').classList.remove('active');
+            document.getElementById('btn-lbl-qimam').classList.remove('active');
+            document.getElementById('btn-lbl-hamat').classList.remove('active');
+            
+            if (filterValue === 'all') {
+                document.getElementById('btn-lbl-all').classList.add('active');
+            } else if (filterValue === 'قمم') {
+                document.getElementById('btn-lbl-qimam').classList.add('active');
+            } else if (filterValue === 'هامات') {
+                document.getElementById('btn-lbl-hamat').classList.add('active');
+            }
+            
+            await renderOrgLeaderboard();
+        }
+
+        async function renderOrgLeaderboard() {
+            const tbody = document.getElementById('org-leaderboard-tbody');
+            if (!tbody) return;
+
+            const registrations = await db.get('registrations') || [];
+            registrationsData = registrations; // sync cache
+            tbody.innerHTML = '';
+
+            const podiumContainer = document.getElementById('org-leaderboard-podium');
+            if (podiumContainer) podiumContainer.innerHTML = '';
+
+            let filtered = registrations.filter(r => r.isConfirmed);
+            if (currentLeaderboardFilter !== 'all') {
+                filtered = filtered.filter(r => r.division === currentLeaderboardFilter);
+            }
+
+            // Sort students descending by stars count
+            filtered.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد تسجيلات لعرضها.</td></tr>`;
+                return;
+            }
+
+            // Extract top 3 for podium
+            const podiumStudents = filtered.slice(0, 3);
+            const remainingStudents = filtered.slice(3);
+
+            if (podiumContainer && podiumStudents.length > 0) {
+                const medalEmojis = ['🥇', '🥈', '🥉'];
+                const cardClasses = ['first', 'second', 'third'];
+                
+                podiumStudents.forEach((student, idx) => {
+                    const stepWrapper = document.createElement('div');
+                    stepWrapper.className = `podium-step-wrapper podium-${cardClasses[idx]}`;
+                    
+                    stepWrapper.innerHTML = `
+                        <div class="podium-user-card">
+                            <div class="podium-avatar">${medalEmojis[idx]}</div>
+                            <div class="podium-name" title="${student.name}">${student.name}</div>
+                            <div class="podium-stars">🌟 ${student.stars || 0}</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;">${student.spins || 0} لفة</div>
+                        </div>
+                        <div class="podium-block">
+                            <div class="podium-number">${idx === 0 ? '1' : idx === 1 ? '2' : '3'}</div>
+                        </div>
+                    `;
+                    podiumContainer.appendChild(stepWrapper);
+                });
+            }
+
+            // Render all in the table (starts from rank 1)
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد تسجيلات لعرضها.</td></tr>`;
+            } else {
+                filtered.forEach((r, idx) => {
+                    const rank = idx + 1;
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-id', r.id);
+                    tr.style.borderBottom = '1px solid var(--border-color)';
+                    
+                    tr.innerHTML = `
+                        <td style="padding:12px; text-align:center;">
+                            <span class="badge" style="width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold; background-color:var(--primary-bg); color:var(--primary-color);">${rank}</span>
+                        </td>
+                        <td style="padding:12px; font-weight:600;">${r.name}</td>
+                        <td style="padding:12px;"><span class="badge ${r.division === 'قمم' ? 'open' : 'closed'}" style="background-color: ${r.division === 'قمم' ? 'rgba(45,106,79,0.12)' : 'rgba(212,175,55,0.12)'}; color: ${r.division === 'قمم' ? 'var(--primary-color)' : 'var(--secondary-hover)'};">${r.division}</span></td>
+                        <td style="padding:12px;">${r.stage}</td>
+                        <td style="padding:12px; font-weight:700; text-align:center; background-color: rgba(6, 84, 70, 0.12); color: #065446;">🌟 ${r.stars || 0}</td>
+                        <td style="padding:12px; font-weight:700; text-align:center; color: var(--text-muted);">${r.spins || 0}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        function filterOrgLeaderboard() {
+            const q = document.getElementById('org-leaderboard-search').value.toLowerCase().trim();
+            const tbody = document.getElementById('org-leaderboard-tbody');
+            if (!tbody) return;
+
+            const rows = tbody.querySelectorAll('tr');
+
+            rows.forEach(row => {
+                const rId = row.getAttribute('data-id');
+                const reg = registrationsData.find(item => String(item.id) === String(rId));
+
+                if (reg) {
+                    const matchesSearch = reg.name.toLowerCase().includes(q);
+                    if (matchesSearch) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // --- Organizer Registration Settings, Popup and Excel Export ---
+
+        const standardColumns = [
+            { id: 'name', label: 'الاسم الرباعي' },
+            { id: 'age', label: 'العمر' },
+            { id: 'stage', label: 'المرحلة الدراسية' },
+            { id: 'residence', label: 'السكن / الحي' },
+            { id: 'studentPhone', label: 'جوال الطالب' },
+            { id: 'parentPhone', label: 'جوال ولي الأمر' },
+            { id: 'healthIssues', label: 'المشاكل الصحية' },
+            { id: 'division', label: 'المسار' },
+            { id: 'activationCode', label: 'كود التفعيل' },
+            { id: 'paidAmount', label: 'الاشتراك المدفوع' },
+            { id: 'isPaid', label: 'حالة الدفع' },
+            { id: 'notes', label: 'الملاحظات' },
+            { id: 'stars', label: 'عدد النجوم' },
+            { id: 'spins', label: 'عدد اللفات' },
+            { id: 'attendanceDays', label: 'أيام الحضور' },
+            { id: 'date', label: 'تاريخ التسجيل' }
+        ];
+
+        async function loadOrgRegistrationSettings() {
+            // Popup Announcement Sync
+            const popup = await db.get('registration_popup');
+            if (popup) {
+                document.getElementById('org-settings-popup-enabled').checked = !!popup.enabled;
+                document.getElementById('org-settings-popup-title').value = popup.title || '';
+                document.getElementById('org-settings-popup-content').value = popup.content || '';
+            } else {
+                document.getElementById('org-settings-popup-enabled').checked = false;
+                document.getElementById('org-settings-popup-title').value = '';
+                document.getElementById('org-settings-popup-content').value = '';
+            }
+
+            await renderOrgQuestionsTable();
+            await loadOrgPolicySettings();
+            await loadOrgLimitsSettings();
+        }
+
+        // --- Policy and Acknowledgment Management for Organizers ---
+        let activeOrgPolicyRules = [];
+
+        async function loadOrgPolicySettings() {
+            const policy = await db.get('registration_policy');
+            const defaultRules = [
+                "التزام الطالب التام بحضور الأنشطة الأسبوعية واللقاءات المقررة في المواعيد المحددة.",
+                "المحافظة على السلوك القويم والآداب الإسلامية العامة، واحترام الزملاء والمشرفين القائمين على البرنامج.",
+                "التعاون والمشاركة الفعالة في الأنشطة المهارية، الفكرية والرياضية الفردية والجماعية.",
+                "سداد مبلغ الاشتراك الرمزي المخصص لكل مسار للمساهمة في تغطية تكاليف الأنشطة والمستلزمات.",
+                "يحق لإدارة البرنامج اتخاذ الإجراءات التربوية المناسبة في حال تكرار الغياب بدون عذر مقبول أو الإخلال بالنظام.",
+                "موافقة ولي الأمر على تصوير لقطات من مشاركات الطالب لاستخدامها في التقارير الدورية والفيديوهات التوثيقية للبرنامج."
+            ];
+
+            const title = policy ? (policy.title || "شروط وبنود التسجيل في برنامج رواد المستقبل:") : "شروط وبنود التسجيل في برنامج رواد المستقبل:";
+            const agreeText = policy ? (policy.agreeText || "أقر بصفتي ولي أمر الطالب المذكور، بموافقتي على كافة الشروط والالتزامات الواردة أعلاه والالتزام بمتطلباتها. *") : "أقر بصفتي ولي أمر الطالب المذكور، بموافقتي على كافة الشروط والالتزامات الواردة أعلاه والالتزام بمتطلباتها. *";
+            activeOrgPolicyRules = policy ? (policy.rules || defaultRules) : defaultRules;
+
+            if (document.getElementById('org-settings-policy-title')) {
+                document.getElementById('org-settings-policy-title').value = title;
+            }
+            if (document.getElementById('org-settings-policy-agree-text')) {
+                document.getElementById('org-settings-policy-agree-text').value = agreeText;
+            }
+
+            renderOrgPolicyRulesList();
+        }
+
+        function renderOrgPolicyRulesList() {
+            const listEl = document.getElementById('org-settings-policy-rules-list');
+            if (!listEl) return;
+
+            listEl.innerHTML = '';
+            activeOrgPolicyRules.forEach((rule, idx) => {
+                const div = document.createElement('div');
+                div.style.display = 'flex';
+                div.style.alignItems = 'center';
+                div.style.gap = '10px';
+                div.style.backgroundColor = 'var(--white)';
+                div.style.padding = '8px 12px';
+                div.style.borderRadius = '6px';
+                div.style.border = '1px solid var(--border-color)';
+
+                div.innerHTML = `
+                    <span style="font-weight: bold; color: var(--primary-color); min-width: 20px;">${idx + 1}.</span>
+                    <span style="flex: 1; font-size: 0.9rem; color: var(--text-dark);">${rule}</span>
+                    <button type="button" class="action-icon action-delete" title="حذف البند" onclick="deleteOrgPolicyRule(${idx})" style="border: none; background: transparent; cursor: pointer; color: var(--danger-color); font-size: 1.1rem; width: auto; height: auto; display: inline-flex; align-items: center; justify-content: center;">🗑️</button>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        window.addOrgPolicyRule = function() {
+            const input = document.getElementById('org-settings-policy-new-rule');
+            if (!input) return;
+            
+            const val = input.value.trim();
+            if (!val) {
+                showAlert('خطأ في المدخلات', 'يرجى كتابة نص البند أولاً.', 'error');
+                return;
+            }
+
+            activeOrgPolicyRules.push(val);
+            input.value = '';
+            renderOrgPolicyRulesList();
+        };
+
+        window.deleteOrgPolicyRule = function(idx) {
+            activeOrgPolicyRules.splice(idx, 1);
+            renderOrgPolicyRulesList();
+        };
+
+        window.saveOrgPolicySettings = async function() {
+            const title = document.getElementById('org-settings-policy-title').value.trim();
+            const agreeText = document.getElementById('org-settings-policy-agree-text').value.trim();
+
+            if (!title || !agreeText) {
+                showAlert('خطأ في البيانات', 'يجب إدخال عنوان الشروط ونص التعهد والموافقة.', 'error');
+                return;
+            }
+
+            if (activeOrgPolicyRules.length === 0) {
+                showAlert('شروط فارغة', 'يرجى إدراج بند شروط واحد على الأقل.', 'error');
+                return;
+            }
+
+            const policy = {
+                title: title,
+                agreeText: agreeText,
+                rules: activeOrgPolicyRules
+            };
+
+            await db.set('registration_policy', policy);
+            showAlert('تم حفظ الإقرار', 'تم تحديث شروط وبنود الإقرار والتعهد بنجاح.', 'success');
+        };
+
+        // --- Capacity Limits Management for Organizers ---
+        async function loadOrgLimitsSettings() {
+            const limits = await db.get('registration_limits') || { qimam: '', hamat: '' };
+            if (document.getElementById('org-settings-qimam-limit')) {
+                document.getElementById('org-settings-qimam-limit').value = limits.qimam !== undefined ? limits.qimam : '';
+            }
+            if (document.getElementById('org-settings-hamat-limit')) {
+                document.getElementById('org-settings-hamat-limit').value = limits.hamat !== undefined ? limits.hamat : '';
+            }
+        }
+
+        window.saveOrgLimitsSettings = async function() {
+            const qimamInput = document.getElementById('org-settings-qimam-limit');
+            const hamatInput = document.getElementById('org-settings-hamat-limit');
+            if (!qimamInput || !hamatInput) return;
+
+            const qimamVal = qimamInput.value.trim();
+            const hamatVal = hamatInput.value.trim();
+
+            const limits = {
+                qimam: qimamVal !== '' ? parseInt(qimamVal) : '',
+                hamat: hamatVal !== '' ? parseInt(hamatVal) : ''
+            };
+
+            if ((qimamVal !== '' && (isNaN(limits.qimam) || limits.qimam < 0)) ||
+                (hamatVal !== '' && (isNaN(limits.hamat) || limits.hamat < 0))) {
+                showAlert('خطأ في البيانات', 'يرجى إدخال أرقام صحيحة أكبر من أو تساوي الصفر.', 'error');
+                return;
+            }
+
+            await db.set('registration_limits', limits);
+            showAlert('تم حفظ حدود التسجيل', 'تم تحديث سعة البرامج بنجاح.', 'success');
+        };
+
+        async function renderOrgQuestionsTable() {
+            const tbody = document.getElementById('org-questions-tbody');
+            if (!tbody) return;
+
+            const questions = await db.get('registration_questions') || [];
+            tbody.innerHTML = '';
+
+            if (questions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="no-data">لا توجد أسئلة مضافة حالياً.</td></tr>`;
+                return;
+            }
+
+            questions.forEach(q => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid var(--border-color)';
+
+                const typeText = q.type === 'text' ? 'نص مفتوح' : 'خيارات متعددة';
+                const optionsText = q.type === 'select' ? (q.options || []).join('٫ ') : '<span class="text-muted">-</span>';
+                const requiredText = q.required ? '<span style="color:var(--danger-color); font-weight:bold;">نعم</span>' : 'لا';
+                const statusBadge = q.status !== 'disabled'
+                    ? '<span class="badge badge-success">نشط</span>'
+                    : '<span class="badge badge-danger">معطل</span>';
+
+                tr.innerHTML = `
+                    <td style="padding:12px; font-weight:700;">${q.text}</td>
+                    <td style="padding:12px;">${typeText}</td>
+                    <td style="padding:12px;">${optionsText}</td>
+                    <td style="padding:12px; text-align:center;">${requiredText}</td>
+                    <td style="padding:12px; text-align:center;">${statusBadge}</td>
+                    <td style="padding:12px;">
+                        <div style="display:flex; gap:5px;">
+                            <button class="action-icon action-view" title="تعديل السؤال" onclick="openOrgEditQuestionModal('${q.id}')">✏️</button>
+                            <button class="action-icon action-delete" title="حذف السؤال" onclick="deleteOrgQuestion('${q.id}')">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.openOrgAddQuestionModal = function() {
+            const modal = document.getElementById('org-question-modal');
+            if (!modal) return;
+            
+            document.getElementById('org-question-modal-title').textContent = 'إضافة سؤال جديد';
+            document.getElementById('org-modal-question-id').value = '';
+            document.getElementById('org-question-text').value = '';
+            document.getElementById('org-question-type').value = 'text';
+            document.getElementById('org-question-options').value = '';
+            document.getElementById('org-question-required').checked = false;
+            document.getElementById('org-question-status').checked = true;
+            
+            document.getElementById('org-question-options-group').style.display = 'none';
+            
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 50);
+        };
+
+        window.closeOrgQuestionModal = function() {
+            const modal = document.getElementById('org-question-modal');
+            if (modal) {
+                modal.classList.remove('show');
+                setTimeout(() => modal.style.display = 'none', 300);
+            }
+        };
+
+        window.openOrgEditQuestionModal = async function(id) {
+            const questions = await db.get('registration_questions') || [];
+            const q = questions.find(item => String(item.id) === String(id));
+            if (!q) return;
+
+            const modal = document.getElementById('org-question-modal');
+            if (!modal) return;
+
+            document.getElementById('org-question-modal-title').textContent = 'تعديل السؤال';
+            document.getElementById('org-modal-question-id').value = q.id;
+            document.getElementById('org-question-text').value = q.text;
+            document.getElementById('org-question-type').value = q.type;
+            document.getElementById('org-question-options').value = q.type === 'select' ? (q.options || []).join('٫ ') : '';
+            document.getElementById('org-question-required').checked = !!q.required;
+            document.getElementById('org-question-status').checked = q.status !== 'disabled';
+
+            window.onOrgQuestionTypeChange();
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 50);
+        };
+
+        window.onOrgQuestionTypeChange = function() {
+            const type = document.getElementById('org-question-type').value;
+            const optsGroup = document.getElementById('org-question-options-group');
+            if (type === 'select') {
+                optsGroup.style.display = 'block';
+            } else {
+                optsGroup.style.display = 'none';
+            }
+        };
+
+        window.saveOrgQuestion = async function() {
+            const id = document.getElementById('org-modal-question-id').value;
+            const text = document.getElementById('org-question-text').value.trim();
+            const type = document.getElementById('org-question-type').value;
+            const optionsStr = document.getElementById('org-question-options').value.trim();
+            const required = document.getElementById('org-question-required').checked;
+            const active = document.getElementById('org-question-status').checked;
+
+            if (!text) {
+                showAlert('خطأ في المدخلات', 'يرجى إدخال نص السؤال.', 'error');
+                return;
+            }
+
+            let options = [];
+            if (type === 'select') {
+                if (!optionsStr) {
+                    showAlert('خطأ في المدخلات', 'يرجى إدخال الخيارات المتاحة لأسئلة الاختيار المتعدد.', 'error');
+                    return;
+                }
+                options = optionsStr.split(/[،,٫]/).map(o => o.trim()).filter(o => o.length > 0);
+                if (options.length < 2) {
+                    showAlert('خطأ في المدخلات', 'يرجى إدخال خيارين على الأقل.', 'error');
+                    return;
+                }
+            }
+
+            const questions = await db.get('registration_questions') || [];
+            const status = active ? 'active' : 'disabled';
+
+            if (id) {
+                const idx = questions.findIndex(q => String(q.id) === String(id));
+                if (idx !== -1) {
+                    questions[idx] = {
+                        id: questions[idx].id,
+                        text,
+                        type,
+                        options,
+                        required,
+                        status
+                    };
+                }
+            } else {
+                questions.push({
+                    id: Date.now(),
+                    text,
+                    type,
+                    options,
+                    required,
+                    status
+                });
+            }
+
+            await db.set('registration_questions', questions);
+            showAlert('تم حفظ السؤال', 'تم حفظ التعديلات على أسئلة استمارة التسجيل بنجاح.', 'success');
+            closeOrgQuestionModal();
+            await renderOrgQuestionsTable();
+        };
+
+        window.deleteOrgQuestion = async function(id) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذا السؤال نهائياً؟ قد يؤدي هذا لعدم ظهور إجاباته في التفاصيل.')) {
+                const questions = await db.get('registration_questions') || [];
+                const filtered = questions.filter(q => String(q.id) !== String(id));
+                await db.set('registration_questions', filtered);
+                showAlert('تم حذف السؤال', 'تم إزالة السؤال بنجاح.', 'success');
+                await renderOrgQuestionsTable();
+            }
+        };
+
+        window.saveOrgPopupSettings = async function() {
+            const enabled = document.getElementById('org-settings-popup-enabled').checked;
+            const title = document.getElementById('org-settings-popup-title').value.trim();
+            const content = document.getElementById('org-settings-popup-content').value.trim();
+
+            if (enabled && (!title || !content)) {
+                showAlert('خطأ في البيانات', 'في حال تفعيل الإعلان المنبثق، يجب إدخال العنوان والمحتوى.', 'error');
+                return;
+            }
+
+            const popup = { enabled, title, content };
+            await db.set('registration_popup', popup);
+            showAlert('تم حفظ الإعلان', 'تم تحديث إعدادات الإعلان المنبثق بنجاح.', 'success');
+        };
+
+        window.openOrgExportColumnsModal = async function() {
+            const modal = document.getElementById('org-export-columns-modal');
+            const listContainer = document.getElementById('org-export-columns-list');
+            if (!modal || !listContainer) return;
+
+            listContainer.innerHTML = '';
+
+            standardColumns.forEach(col => {
+                listContainer.innerHTML += `
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" class="org-export-col-checkbox" data-id="${col.id}" data-type="standard" checked style="width: 16px; height: 16px; accent-color: var(--primary-color);">
+                        <span>${col.label}</span>
+                    </label>
+                `;
+            });
+
+            const questions = await db.get('registration_questions') || [];
+            const activeQuestions = questions.filter(q => q.status !== 'disabled');
+            activeQuestions.forEach(q => {
+                listContainer.innerHTML += `
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" class="org-export-col-checkbox" data-id="${q.id}" data-type="custom" checked style="width: 16px; height: 16px; accent-color: var(--primary-color);">
+                        <span>السؤال: ${q.text}</span>
+                    </label>
+                `;
+            });
+
+            const selectAllCheckbox = document.getElementById('org-export-select-all-cols');
+            if (selectAllCheckbox) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.onclick = () => {
+                    const checkboxes = listContainer.querySelectorAll('.org-export-col-checkbox');
+                    checkboxes.forEach(cb => cb.checked = selectAllCheckbox.checked);
+                };
+            }
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 50);
+        };
+
+        window.closeOrgExportModal = function() {
+            const modal = document.getElementById('org-export-columns-modal');
+            if (modal) {
+                modal.classList.remove('show');
+                setTimeout(() => modal.style.display = 'none', 300);
+            }
+        };
+
+        const btnOrgConfirmExport = document.getElementById('btn-org-confirm-export');
+        if (btnOrgConfirmExport) {
+            btnOrgConfirmExport.onclick = async () => {
+                const checkboxes = document.querySelectorAll('.org-export-col-checkbox:checked');
+                if (checkboxes.length === 0) {
+                    showAlert('تحديد الأعمدة', 'يرجى اختيار عمود واحد على الأقل للتصدير.', 'error');
+                    return;
+                }
+
+                const selectedCols = Array.from(checkboxes).map(cb => ({
+                    id: cb.getAttribute('data-id'),
+                    type: cb.getAttribute('data-type')
+                }));
+
+                await performOrgExcelExport(selectedCols);
+                closeOrgExportModal();
+            };
+        }
+
+        async function performOrgExcelExport(selectedCols) {
+            const registrations = [...registrationsData];
+            const attendanceLogs = await db.get('attendance_logs') || [];
+            const questions = await db.get('registration_questions') || [];
+
+            const exportData = registrations.map((student, idx) => {
+                const row = {};
+                
+                selectedCols.forEach(col => {
+                    if (col.type === 'standard') {
+                        const matchedCol = standardColumns.find(sc => sc.id === col.id);
+                        const colLabel = matchedCol ? matchedCol.label : col.id;
+                        
+                        let val = '';
+                        if (col.id === 'date') {
+                            val = new Date(student.date).toLocaleDateString('ar-SA');
+                        } else if (col.id === 'isPaid') {
+                            val = student.isPaid ? 'تم الدفع' : 'غير مدفوع';
+                        } else if (col.id === 'attendanceDays') {
+                            val = attendanceLogs.filter(l => String(l.studentId) === String(student.id) && l.status === 'present').length;
+                        } else {
+                            val = student[col.id] !== undefined ? student[col.id] : '';
+                        }
+                        row[colLabel] = val;
+                    } else if (col.type === 'custom') {
+                        const q = questions.find(item => String(item.id) === String(col.id));
+                        const colLabel = q ? `سؤال: ${q.text}` : `سؤال ${col.id}`;
+                        const val = (student.answers && student.answers[col.id] !== undefined) ? student.answers[col.id] : '';
+                        row[colLabel] = val;
+                    }
+                });
+
+                return row;
+            });
+
+            if (typeof XLSX === 'undefined') {
+                showAlert('خطأ', 'مكتبة Excel غير جاهزة.', 'error');
+                return;
+            }
+
+            const worksheet = XLSX.utils.json_to_sheet(exportData);
+            if (!worksheet['!views']) worksheet['!views'] = [];
+            worksheet['!views'].push({ RTL: true });
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "الطلاب المسجلين");
+            XLSX.writeFile(workbook, `Future_Rowad_Registrations_${new Date().toISOString().split('T')[0]}.xlsx`);
+
+            showAlert('تم التصدير بنجاح', 'تم تحميل ملف Excel بنجاح.', 'success');
+        }
+
+        window.viewOrgStudentFullDetails = async function(studentId) {
+            const student = registrationsData.find(r => r.id === studentId);
+            if (student) {
+                const regDate = new Date(student.date).toLocaleString('ar-SA');
+                
+                let customAnswersHtml = '';
+                const questions = await db.get('registration_questions') || [];
+                const activeQuestions = questions.filter(q => q.status !== 'disabled');
+                if (activeQuestions.length > 0) {
+                    customAnswersHtml = `
+                        <div style="grid-column: span 2; border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 10px;">
+                            <h4 style="margin: 0 0 10px 0; color: var(--primary-dark); font-weight: 800;">إجابات الأسئلة الإضافية:</h4>
+                            <div class="responsive-details-grid" style="gap: 10px;">
+                    `;
+                    activeQuestions.forEach(q => {
+                        const ans = (student.answers && student.answers[q.id] !== undefined) ? student.answers[q.id] : '<span style="color: var(--text-muted)">لم يُجب</span>';
+                        customAnswersHtml += `<p style="grid-column: span 2;"><strong>${q.text}:</strong> ${ans}</p>`;
+                    });
+                    customAnswersHtml += `
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const detailModal = document.getElementById('org-student-detail-modal');
+                const modalTitle = document.getElementById('org-modal-title');
+                const modalBody = document.getElementById('org-modal-body-content');
+
+                if (detailModal && modalTitle && modalBody) {
+                    modalTitle.textContent = 'تفاصيل استمارة تسجيل الطالب';
+                    modalBody.innerHTML = `
+                        <div class="responsive-details-grid">
+                            <p style="grid-column: span 2;"><strong>الاسم الرباعي:</strong> ${student.name}</p>
+                            <p><strong>العمر:</strong> ${student.age} سنة</p>
+                            <p><strong>المرحلة الدراسية:</strong> ${student.stage}</p>
+                            <p><strong>السكن/الحي:</strong> ${student.residence}</p>
+                            <p><strong>المسار المختار:</strong> ${student.division}</p>
+                            <p><strong>جوال الطالب:</strong> ${student.studentPhone || 'غير مدرج'}</p>
+                            <p><strong>جوال ولي الأمر:</strong> ${student.parentPhone}</p>
+                            <p><strong>كود التفعيل (سرّي):</strong> <span style="font-weight: 700; color: var(--primary-color); letter-spacing: 1px;">${student.activationCode || '--'}</span></p>
+                            <p><strong>الاشتراك:</strong> ${(student.paidAmount > 0 || student.isPaid) ? 'مشترك' : 'بدون'}</p>
+                            <p><strong>المبلغ المدفوع:</strong> ${student.paidAmount || 0} ريال</p>
+                            <p><strong>حالة الدفع:</strong> ${student.isPaid ? '<span style="color: var(--success-color); font-weight: bold;">تم الدفع ✓</span>' : '<span style="color: var(--danger-color); font-weight: bold;">غير مدفوع</span>'}</p>
+                            <p><strong>النجوم الحالية:</strong> <span style="font-weight: 700; color: var(--secondary-hover);">🌟 ${student.stars || 0}</span></p>
+                            <p><strong>عدد اللفات:</strong> 🎡 ${student.spins || 0}</p>
+                            <p style="grid-column: span 2; margin-top: 5px;"><strong>الملاحظات:</strong> <br><span style="color: var(--primary-color); font-weight: 600;">${student.notes || 'لا يوجد ملاحظات'}</span></p>
+                            <p style="grid-column: span 2; margin-top: 5px;"><strong>المشاكل الصحية:</strong> <br><span style="color: var(--danger-color);">${student.healthIssues || 'لا يوجد'}</span></p>
+                            ${customAnswersHtml}
+                            <p style="grid-column: span 2; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 10px;"><strong>تاريخ تعبئة الاستمارة:</strong> ${regDate}</p>
+                        </div>
+                    `;
+                    detailModal.classList.add('show');
+                }
+            }
+        };
+
+        window.closeOrgDetailModal = function() {
+            const modal = document.getElementById('org-student-detail-modal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        };
+
+        // Global function bindings
+        window.renderOrgTable = renderOrgTable;
+        window.loadOrgRegistrationSettings = loadOrgRegistrationSettings;
+        window.renderOrgQuestionsTable = renderOrgQuestionsTable;
+        window.openOrgAddQuestionModal = openOrgAddQuestionModal;
+        window.closeOrgQuestionModal = closeOrgQuestionModal;
+        window.openOrgEditQuestionModal = openOrgEditQuestionModal;
+        window.onOrgQuestionTypeChange = onOrgQuestionTypeChange;
+        window.saveOrgQuestion = saveOrgQuestion;
+        window.deleteOrgQuestion = deleteOrgQuestion;
+        window.saveOrgPopupSettings = saveOrgPopupSettings;
+        window.openOrgExportColumnsModal = openOrgExportColumnsModal;
+        window.closeOrgExportModal = closeOrgExportModal;
+        window.performOrgExcelExport = performOrgExcelExport;
+        window.viewOrgStudentFullDetails = viewOrgStudentFullDetails;
+        window.closeOrgDetailModal = closeOrgDetailModal;
+        window.toggleLeaderboardVisibility = toggleLeaderboardVisibility;
+        window.loadWheelStudents = loadWheelStudents;
+        window.onStudentSelectChange = onStudentSelectChange;
+        window.goToWheelPage = goToWheelPage;
+        window.spinWheel = spinWheel;
+        window.closeFullscreenWheel = closeFullscreenWheel;
+        window.filterOrgTable = filterOrgTable;
+        window.addNewQuestionToSurvey = addNewQuestionToSurvey;
+        window.removeQuestionFromBuilder = removeQuestionFromBuilder;
+        window.onQuestionTypeChange = onQuestionTypeChange;
+        window.createSurvey = createSurvey;
+        window.deleteSurvey = deleteSurvey;
+        window.viewSurveyResponses = viewSurveyResponses;
+        window.loadOrgAttendanceSection = loadOrgAttendanceSection;
+        window.filterOrgAttendanceTable = filterOrgAttendanceTable;
+        window.saveOrgAttendance = saveOrgAttendance;
+        window.exportOrgAttendanceToExcel = exportOrgAttendanceToExcel;
+        window.setLeaderboardFilter = setLeaderboardFilter;
+        window.filterOrgLeaderboard = filterOrgLeaderboard;
+        window.loadOrgPolicySettings = loadOrgPolicySettings;
+        window.renderOrgPolicyRulesList = renderOrgPolicyRulesList;
+        window.addOrgPolicyRule = addOrgPolicyRule;
+        window.deleteOrgPolicyRule = deleteOrgPolicyRule;
+        window.saveOrgPolicySettings = saveOrgPolicySettings;
+        // --- Announcements real-time listener for Organizer ---
+        let currentAnnouncement = null;
+
+        function closeOrgAnnouncementModal() {
+            const modal = document.getElementById('org-announcement-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+            }
+        }
+
+        function openOrgAnnouncementModal() {
+            if (!currentAnnouncement) return;
+            const modal = document.getElementById('org-announcement-modal');
+            const titleEl = document.getElementById('org-announcement-modal-title');
+            const contentEl = document.getElementById('org-announcement-modal-content');
+            if (modal && titleEl && contentEl) {
+                titleEl.textContent = currentAnnouncement.title;
+                contentEl.textContent = currentAnnouncement.content;
+                modal.style.display = 'flex';
+                setTimeout(() => modal.classList.add('active'), 50);
+            }
+        }
+
+        function renderOrgAnnouncementsTable(list) {
+            const tbody = document.getElementById('org-announcements-tbody');
+            if (!tbody) return;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="no-data" style="text-align:center;padding:20px;color:var(--text-muted);">لا توجد إعلانات نشطة حالياً.</td></tr>`;
+                return;
+            }
+
+            list.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            tbody.innerHTML = list.map(ann => {
+                const dateStr = new Date(ann.date).toLocaleString('ar-SA', {
+                    year: 'numeric', month: 'short', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+
+                let targetText = 'الجميع';
+                if (ann.target === 'organizers') targetText = 'المنظمون فقط';
+                if (ann.target === 'participants') targetText = 'المشاركون فقط';
+
+                let durationText = '<span style="color:#9ca3af;">مفتوح</span>';
+                if (ann.startDate || ann.endDate) {
+                    const start = ann.startDate ? new Date(ann.startDate).toLocaleDateString('ar-SA') : 'مفتوح';
+                    const end = ann.endDate ? new Date(ann.endDate).toLocaleDateString('ar-SA') : 'مفتوح';
+                    durationText = `من ${start} إلى ${end}`;
+                }
+
+                return `
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding:12px; font-weight:700;">${dateStr}</td>
+                        <td style="padding:12px;">${ann.title}</td>
+                        <td style="padding:12px; font-weight:600; color:var(--primary-color);">${durationText}</td>
+                        <td style="padding:12px;">${targetText}</td>
+                        <td style="padding:12px;">
+                            <button class="action-icon action-delete" title="حذف الإعلان" onclick="deleteOrgAnnouncement('${ann.id}')" style="display:inline-flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;">
+                                <span class="material-symbols-outlined icon-orange" style="font-size:1.15rem;">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function saveOrgAnnouncement() {
+            const titleEl = document.getElementById('org-announcement-title');
+            const contentEl = document.getElementById('org-announcement-content');
+            const targetEl = document.getElementById('org-announcement-target');
+            const startDateEl = document.getElementById('org-announcement-start-date');
+            const endDateEl = document.getElementById('org-announcement-end-date');
+
+            if (!titleEl || !contentEl || !targetEl) return;
+
+            const title = titleEl.value.trim();
+            const content = contentEl.value.trim();
+            const target = targetEl.value;
+            const startDate = startDateEl ? startDateEl.value : '';
+            const endDate = endDateEl ? endDateEl.value : '';
+
+            if (!title || !content) {
+                showAlert('خطأ في البيانات', 'يرجى ملء جميع الحقول المطلوبة.', 'error');
+                return;
+            }
+
+            const id = 'ann_' + Date.now();
+            const timestamp = new Date().toISOString();
+
+            const newAnnouncement = {
+                id,
+                title,
+                content,
+                target,
+                startDate,
+                endDate,
+                date: timestamp
+            };
+
+            try {
+                const announcements = await db.get('announcements') || [];
+                announcements.push(newAnnouncement);
+                await db.set('announcements', announcements);
+
+                titleEl.value = '';
+                contentEl.value = '';
+                targetEl.value = 'all';
+                if (startDateEl) startDateEl.value = '';
+                if (endDateEl) endDateEl.value = '';
+
+                showAlert('تم النشر', 'تم نشر الإعلان بنجاح.', 'success');
+            } catch (error) {
+                console.error('Error publishing announcement:', error);
+                showAlert('خطأ', 'فشل نشر الإعلان. يرجى المحاولة مرة أخرى.', 'error');
+            }
+        }
+
+        async function deleteOrgAnnouncement(id) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذا الإعلان نهائياً؟')) {
+                try {
+                    const announcements = await db.get('announcements') || [];
+                    const filtered = announcements.filter(a => a.id !== id);
+                    await db.set('announcements', filtered);
+                    showAlert('تم الحذف', 'تم حذف الإعلان بنجاح.', 'success');
+                } catch (error) {
+                    console.error('Error deleting announcement:', error);
+                    showAlert('خطأ', 'فشل حذف الإعلان.', 'error');
+                }
+            }
+        }
+
+        async function loadOrgAnnouncementsSection() {
+            const list = await db.get('announcements') || [];
+            renderOrgAnnouncementsTable(list);
+        }
+
+        // Register listener for real-time announcements
+        db.listen('announcements', (data) => {
+            const list = Array.isArray(data) ? data : (data ? Object.values(data) : []);
+            
+            // Render table inside Announcements Management tab if it exists
+            renderOrgAnnouncementsTable(list);
+
+            const container = document.getElementById('org-announcements-container');
+            if (!container) return;
+
+            // Filter for organizers and check active period
+            const nowStr = new Date().toISOString().split('T')[0];
+            const orgAnnouncements = list.filter(ann => {
+                const matchesTarget = ann.target === 'all' || ann.target === 'organizers';
+                if (!matchesTarget) return false;
+
+                // Active period check
+                if (ann.startDate && nowStr < ann.startDate) return false;
+                if (ann.endDate && nowStr > ann.endDate) return false;
+
+                return true;
+            });
+
+            if (orgAnnouncements.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                currentAnnouncement = null;
+                return;
+            }
+
+            // Sort by date descending (newest first)
+            orgAnnouncements.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const latest = orgAnnouncements[0];
+            currentAnnouncement = latest;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-[#003527] to-[#064e3b] text-white p-4 rounded-2xl shadow-md flex items-center justify-between gap-4 border border-[#bfc9c3]/20">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#fe932c] text-2xl">campaign</span>
+                        <div class="text-right" style="direction: rtl;">
+                            <span class="bg-[#fe932c]/20 text-[#fe932c] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#fe932c]/30">إعلان هام 📢</span>
+                            <p class="text-sm font-bold mt-1 cursor-pointer hover:underline" onclick="openOrgAnnouncementModal()">${latest.title}</p>
+                        </div>
+                    </div>
+                    <button class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all" onclick="openOrgAnnouncementModal()">التفاصيل 👁️</button>
+                </div>
+            `;
+            container.classList.remove('hidden');
+        });
+
+        window.closeOrgAnnouncementModal = closeOrgAnnouncementModal;
+        window.openOrgAnnouncementModal = openOrgAnnouncementModal;
+        window.saveOrgAnnouncement = saveOrgAnnouncement;
+        window.deleteOrgAnnouncement = deleteOrgAnnouncement;
+        window.loadOrgAnnouncementsSection = loadOrgAnnouncementsSection;
+
+        window.loadOrgLimitsSettings = loadOrgLimitsSettings;
+        window.saveOrgLimitsSettings = saveOrgLimitsSettings;
+
+        async function syncSheetsFromOrganizer() {
+            const btn = document.getElementById('org-sync-sheets-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px; animation: spin 1s linear infinite;">sync</span> جاري المزامنة...`;
+            }
+            if (!document.getElementById('spin-style')) {
+                const style = document.createElement('style');
+                style.id = 'spin-style';
+                style.textContent = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+            try {
+                const updatedRegs = await window.syncWithGoogleSheets({ silent: false });
+                if (updatedRegs) {
+                    registrationsData = updatedRegs;
+                    await loadRegistrationsSection();
+                }
+            } catch (e) {
+                console.error(e);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<span class="material-symbols-outlined align-middle" style="font-size:1.1rem;margin-left:4px;">sync</span> مزامنة مع Excel`;
+                }
+            }
+        }
+        window.syncSheetsFromOrganizer = syncSheetsFromOrganizer;
+    </script>
+
+    <!-- Mobile Sidebar Toggle Script -->
+    <script>
+        (function() {
+            const sidebar  = document.getElementById('org-sidebar');
+            const overlay  = document.getElementById('sidebar-overlay');
+            const openBtn  = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('close-sidebar-btn');
+
+            function openSidebar() {
+                sidebar.classList.add('open');
+                sidebar.style.transform = 'translateX(0)';
+                overlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebar.style.transform = 'translateX(100%)';
+                overlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+
+            if (openBtn)  openBtn.addEventListener('click', openSidebar);
+            if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+            if (overlay)  overlay.addEventListener('click', closeSidebar);
+
+            // On desktop (>=1024px) keep sidebar visible
+            function handleResize() {
+                if (window.innerWidth >= 1024) {
+                    sidebar.style.position = 'sticky';
+                    sidebar.style.transform = 'translateX(0)';
+                    sidebar.style.height = '100vh';
+                    sidebar.style.top = '0';
+                    overlay.style.display = 'none';
+                    document.body.style.overflow = '';
+                } else {
+                    if (!sidebar.classList.contains('open')) {
+                        sidebar.style.position = 'fixed';
+                        sidebar.style.transform = 'translateX(100%)';
+                    }
+                }
+            }
+            window.addEventListener('resize', handleResize);
+            handleResize();
+        })();
+    </script>
+</body>
+</html>
